@@ -161,6 +161,17 @@ function clearMarks(){playing.forEach(e=>e.classList.remove('playing'));playing=
 // 即点即响：把音频提前解码进内存，点击时从“真正出声”的那一刻起播，跳过开头空白
 let actx=null,node=null;const bufs=new Map();
 function getCtx(){if(actx===null){const C=window.AudioContext||window.webkitAudioContext;try{actx=C?new C():false}catch(e){actx=false}try{navigator.audioSession.type='playback'}catch(e){}}return actx||null}
+// 手机切到后台、锁屏或来电之后，这套即点即响的通道有时会“哑掉”（看着在播其实没声）。
+// 每次点击先体检：没在运行，或者时钟不走了，这一下就改用普通方式播放，并把通道重建，下一下恢复。
+let hT=0,hC=0;
+function ctxOK(c){
+  if(c.state!=='running'){try{const p=c.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}hT=0;return false}
+  const now=performance.now(),dead=hT&&now-hT>400&&c.currentTime-hC<0.05;
+  hT=now;hC=c.currentTime;
+  if(dead){try{c.close()}catch(e){}actx=null;hT=0;getCtx();return false}
+  return true;
+}
+document.addEventListener('visibilitychange',()=>{hT=0;if(!document.hidden&&actx&&actx.state!=='running'){try{const p=actx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}});
 function preload(src){
   if(!src)return;const url=src.replace(/#.*$/,''),c=getCtx();if(!c)return;
   if(bufs.has(url)){const v=bufs.get(url);bufs.delete(url);bufs.set(url,v);return}
@@ -181,8 +192,8 @@ function play(src,text,els){
   if(!src){speak(text);return}
   const m=/^(.*)#t=([\d.]+),([\d.]+)$/.exec(src);
   {const c=getCtx(),e=bufs.get(m?m[1]:src);
-   if(c&&e&&e.buf){
-     try{if(c.state!=='running')c.resume();
+   if(c&&e&&e.buf&&ctxOK(c)){
+     try{
        const end=Math.min(m?+m[3]:1e9,e.buf.duration),s0=onset(e,m?+m[2]:0,end),n=c.createBufferSource();
        n.buffer=e.buf;n.connect(c.destination);n.onended=()=>{if(node===n){node=null;clearMarks()}};node=n;n.start(0,s0,Math.max(0.05,end-s0));return}
      catch(err){node=null}
