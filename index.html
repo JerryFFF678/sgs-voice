@@ -57,6 +57,8 @@ h2{font:400 24px/1.1 "Ma Shan Zheng",serif;margin:18px 0 10px;color:var(--mute)}
 .x{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .lines{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .ln{min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;font:16px/1.4 "Noto Serif SC",serif;text-align:start;cursor:pointer}
+.ln{position:relative;padding-right:46px}.ln .spk{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--c);opacity:.75;pointer-events:none}
+.ln.playing .spk{color:#fff;opacity:1}
 .ln b{color:var(--c);margin-right:8px}
 .ln.playing{background:var(--c);color:#fff;border-color:var(--c)}.ln.playing b{color:#fff}
 .ln.death{border-style:dashed}
@@ -120,16 +122,16 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797321769"></script>
-<script src="cards-info.js?v=1797321769"></script>
-<script src="lore.js?v=1797321769"></script>
-<script src="relations.js?v=1797321769"></script>
-<script src="custom.js?v=1797321769"></script>
-<script src="card-effects.js?v=1797321769"></script>
-<script src="hp.js?v=1797321769"></script>
-<script src="guide.js?v=1797321769"></script>
-<script src="explains.js?v=1797321769"></script>
-<script src="pinyin.js?v=1797321769"></script>
+<script src="data.js?v=1797322531"></script>
+<script src="cards-info.js?v=1797322531"></script>
+<script src="lore.js?v=1797322531"></script>
+<script src="relations.js?v=1797322531"></script>
+<script src="custom.js?v=1797322531"></script>
+<script src="card-effects.js?v=1797322531"></script>
+<script src="hp.js?v=1797322531"></script>
+<script src="guide.js?v=1797322531"></script>
+<script src="explains.js?v=1797322531"></script>
+<script src="pinyin.js?v=1797322531"></script>
 </head>
 <body>
 <header>
@@ -314,6 +316,7 @@ function renderList(){
 }
 function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.length?pool:g.lines;return src[Math.floor(Math.random()*src.length)]}
 const HP=window.SGS_HP||{},EX=window.SGS_EX||{};
+const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
@@ -322,7 +325,7 @@ function openSheet(g,tileEl,quiet){
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
   ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}${EX[g.id+'|'+k.name]?`<span class="ex"><i>大白话</i>${esc(EX[g.id+'|'+k.name])}</span>`:''}</p>`).join('')}</div>`:''}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
-  ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}</button>`).join('')}</div>`
+  ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}${SPK}</button>`).join('')}</div>`
   :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}`;
   sh.dataset.id=g.id;sheet.classList.add('open');
   sh.scrollTop=0;
@@ -337,7 +340,7 @@ function openCardSheet(name,img,pts,sub,voice){
   ${LORE.equips[name]&&!voice?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
   ${pts.some(x=>x.includes('(EX)'))?'<p class="hint">标 EX 的是 EX 扩展里的牌，只用标准版加军争时没有这张。</p>':''}
-  ${voice?`<div class="lines">${voice.m?'<button class="ln" data-v="m"><b>男声</b>播放语音</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音</button>':''}</div>`:''}`;
+  ${voice?`<div class="lines">${voice.m?'<button class="ln" data-v="m"><b>男声</b>播放语音${SPK}</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音${SPK}</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音</button>':''}</div>`:''}`;
   sh.dataset.id='';sh.dataset.card=voice?name:'';sheet.classList.add('open');
 }
 function closeSheet(){sheet.classList.remove('open');stop()}
