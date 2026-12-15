@@ -239,6 +239,7 @@ function gdThumbs(h,t){
     return m});
   return out.length?`<div class="gts">${out.join('')}</div>`:'';
 }
+const EQ_SFX='audio/sfx/fx10.mp3';
 function render(){
   renderTabs();
   if(cur==='card'){CARDS.forEach(c=>preload(c[sex]||c.m||c.f||c.g));
@@ -246,7 +247,7 @@ function render(){
     <div class="cards">${CARDS.map((c,i)=>`<div class="cw"><button class="cb" data-c="${i}" aria-label="${esc(c.name)}"><img loading="lazy" src="${esc(c.img)}" alt=""><span>${esc(c.name)}</span></button>${CI.deck[c.name]?`<button class="cn" data-ci="${i}" aria-label="${esc(c.name)}的花色点数">×${CI.deck[c.name].length}</button>`:''}</div>`).join('')}</div>`;
     return;
   }
-  if(cur==='equip'){
+  if(cur==='equip'){preload(EQ_SFX);
     main.innerHTML=`<p class="hint">点装备牌看张数和花色点数</p>`+EQ_TYPES.map(t=>`<h2>${t}</h2><div class="cards">${CI.equips.map((e,i)=>e.type===t?`<div class="cw"><button class="cb eq${e.img?'':' noimg'}" data-e="${i}" aria-label="${esc(e.name)}">${e.img?`<img loading="lazy" src="${esc(e.img)}" alt="">`:`<em>${esc(e.name)}</em>`}<span>${esc(e.name)}</span></button><button class="cn" data-e="${i}" tabindex="-1" aria-hidden="true">×${e.pts.length}</button></div>`:'').join('')}</div>`).join('');
     return;
   }
@@ -319,7 +320,7 @@ main.addEventListener('click',e=>{
   else if(chip){pack=chip.dataset.p;store.set('sgs-pack',pack);query='';render()}
   else if(sx){sex=sx.dataset.sex;store.set('sgs-sex',sex);render()}
   else if(e.target.closest('[data-ci]')){const c=CARDS[e.target.closest('[data-ci]').dataset.ci];openCardSheet(c.name,c.img,CI.deck[c.name],'卡牌',c)}
-  else if(e.target.closest('[data-e]')){const q=CI.equips[e.target.closest('[data-e]').dataset.e];openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null)}
+  else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];play(EQ_SFX,'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null)}
   else if(cb){const c=CARDS[cb.dataset.c];play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
 });
@@ -335,17 +336,17 @@ sheet.addEventListener('click',e=>{
   else if(e.target.id==='shimg'&&g.lines.length){const l=randomLine(g);play(l.audio,l.text,[sh.querySelector(`.ln[data-l="${g.lines.indexOf(l)}"]`)])}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
-stopBtn.addEventListener('click',stop);
+stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;bgm.pause();bgmMark()});
 // ===== 背景音乐 =====
 const BGM=[['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二']];
 const bgmBtn=$('bgmBtn'),bgmMenu=$('bgmMenu'),bgm=new Audio();
 let bgmId=store.get('sgs-bgm','01'),bgmOn=store.get('sgs-bgm-on','1')==='1',bgmVol=+store.get('sgs-bgm-vol','0.35');
 if(!BGM.some(b=>b[0]===bgmId))bgmId='01';
-bgm.preload='none';
+bgm.preload='none';let bgmHalt=false; // 右上角停止键按过之后，音乐停到重新在音乐菜单里选曲为止
 function duck(on){try{bgm.volume=on?Math.min(bgmVol,0.1):bgmVol}catch(e){}}
 function bgmMark(){bgmBtn.classList.toggle('on',bgmOn&&!bgm.paused)}
 function bgmStart(){
-  if(!bgmOn){bgm.pause();bgmMark();return}
+  if(!bgmOn||bgmHalt){bgm.pause();bgmMark();return}
   const src='audio/bgm/'+bgmId+'.mp3';
   if(!bgm.src.endsWith(src))bgm.src=src;
   bgm.loop=bgmId!=='05';duck(playing.length>0);
@@ -358,6 +359,7 @@ function bgmRender(){
 }
 bgmBtn.addEventListener('click',()=>{const open=bgmMenu.hidden;bgmMenu.hidden=!open;bgmBtn.setAttribute('aria-expanded',open);if(open)bgmRender()});
 bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
+  bgmHalt=false;
   if(b.dataset.b==='off'){bgmOn=false}else{bgmOn=true;bgmId=b.dataset.b;store.set('sgs-bgm',bgmId)}
   store.set('sgs-bgm-on',bgmOn?'1':'0');bgmStart();bgmRender()});
 bgmMenu.addEventListener('input',e=>{if(e.target.id!=='bgmVol')return;bgmVol=+e.target.value;store.set('sgs-bgm-vol',bgmVol);duck(playing.length>0)});
