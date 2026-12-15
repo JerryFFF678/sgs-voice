@@ -104,6 +104,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .god .godt.godp{font-size:26px;letter-spacing:1px;line-height:1.45}
 .god img.pay{margin-top:34px;width:min(62vw,270px)}
 .god .godt{font:400 34px/1.2 "Ma Shan Zheng",serif;margin:16px 0 4px;letter-spacing:4px}.god .hint{align-self:auto}
+.sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
+.sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
+rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tapfx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
 .tapfx i{position:absolute;left:0;top:0;display:block}
 .tapfx .ring{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 18px var(--gold);animation:tapring .45s ease-out forwards}
@@ -124,6 +127,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <script src="card-effects.js"></script>
 <script src="hp.js"></script>
 <script src="guide.js"></script>
+<script src="explains.js"></script>
+<script src="pinyin.js"></script>
 </head>
 <body>
 <header>
@@ -228,6 +233,18 @@ document.addEventListener('pointerdown',e=>{
   box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),750);
   b.classList.remove('punch');void b.offsetWidth;b.classList.add('punch');
 },{passive:true});
+// 生僻字注音：内容变化后，自动给表里的字套上 <ruby> 拼音
+{const P=window.SGS_PY||{chars:{},words:{}},ws=Object.keys(P.words).sort((a,b)=>b.length-a.length),cs=Object.keys(P.chars).join('');
+ if(cs||ws.length){
+  const re=new RegExp((ws.length?ws.join('|')+'|':'')+'['+cs+']','g'),rb=(c,y)=>`<ruby>${c}<rt>${y}</rt></ruby>`;
+  const mark=t=>esc(t).replace(re,m=>m.length>1?[...m].map(c=>P.words[m][c]?rb(c,P.words[m][c]):(P.chars[c]?rb(c,P.chars[c]):c)).join(''):rb(m,P.chars[m]));
+  const annotate=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hit=[];
+    while(w.nextNode()){const n=w.currentNode;if(n.parentNode.closest('ruby,script,style,textarea'))continue;re.lastIndex=0;if(re.test(n.nodeValue))hit.push(n)}
+    hit.forEach(n=>{const t=document.createElement('template');t.innerHTML=mark(n.nodeValue);n.replaceWith(t.content)})};
+  const obs=new MutationObserver(()=>{obs.disconnect();try{annotate(main);annotate(sh)}catch(e){}watch()});
+  const watch=()=>{obs.observe(main,{childList:true,subtree:true});obs.observe(sh,{childList:true,subtree:true})};
+  watch();
+ }}
 function speak(text){
   try{const u=new SpeechSynthesisUtterance(String(text).replace(/[（）()]/g,''));u.lang='zh-CN';u.onend=clearMarks;u.onerror=clearMarks;speechSynthesis.speak(u)}
   catch(e){setTimeout(clearMarks,600)}
@@ -293,14 +310,14 @@ function renderList(){
   list.innerHTML=PACKS.map(p=>{const s=gs.filter(g=>g.pack===p);return s.length?`<h2>${p}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');
 }
 function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.length?pool:g.lines;return src[Math.floor(Math.random()*src.length)]}
-const HP=window.SGS_HP||{};
+const HP=window.SGS_HP||{},EX=window.SGS_EX||{};
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
   sh.style.setProperty('--c',facC(g.f));
   sh.innerHTML=`<div class="shh"><img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" id="shimg"><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
-  ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}</p>`).join('')}</div>`:''}
+  ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}${EX[g.id+'|'+k.name]?`<span class="ex"><i>大白话</i>${esc(EX[g.id+'|'+k.name])}</span>`:''}</p>`).join('')}</div>`:''}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
   ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}</button>`).join('')}</div>`
   :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}`;
