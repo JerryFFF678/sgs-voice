@@ -155,7 +155,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .pr>em{font:400 28px/1 "Ma Shan Zheng",serif;color:var(--mute);font-style:normal;text-align:center;padding-top:4px}.pr:first-child>em{color:var(--gold)}
 .pr .pch{width:60px}.pr .pch img{width:60px}
 .pr h4{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pr h4 span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--ink)}.pr h4 span.top{background:var(--gold);color:#1d140d}.pr h4 span.no{background:none;border:1px solid var(--line);color:var(--mute)}
+.pr h4 span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--ink)}.pr h4 span.pbest{background:var(--gold);color:#1d140d}.pr h4 span.no{background:none;border:1px solid var(--line);color:var(--mute)}
 .pbar{height:6px;border-radius:3px;background:var(--line);margin:6px 0;overflow:hidden}.pbar i{display:block;height:100%;background:var(--c)}
 .pr p{margin:0;font-size:15px;line-height:1.6}.pr p.hint{margin:4px 0 0;font-size:13px}
 .pclr{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:14px "Noto Serif SC",serif;cursor:pointer;margin-left:auto}
@@ -458,7 +458,7 @@ function pkUpdate(){
   if(!PS.cands.length){out.innerHTML='<p class="empty">把你拿到的武将加进来，就会排好顺序</p>';return}
   const rs=PS.cands.map(G).filter(Boolean).map(pkScore).sort((a,b)=>b.s-a.s),top=rs[0].s;if(PS.joke)rs.reverse();const sc=r=>PS.joke?-r.s:r.s,jt=sc(rs[0]);
   out.innerHTML=(PS.joke?'<p class="pjoke">检测到神或技能制定者，已开启精准推荐：最好用的排最前面，祝你好运。</p>':'')+(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
-    const tag=i===0?`<span class="top">${PS.joke?'就它了':'首选'}</span>`:sc(r)>=jt-6?'<span>也不错</span>':sc(r)<jt-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
+    const tag=i===0?`<span class="pbest">${PS.joke?'就它了':'首选'}</span>`:sc(r)>=jt-6?'<span>也不错</span>':sc(r)<jt-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
     return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round((PS.joke?110-r.s:r.s)/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${tag.includes('class="no"')?`<p class="pno"><b>不推荐理由</b>${gdLink(r.neg.slice(0,2).join('；')+(r.neg.length?'；':'')+`这局${pkName(rs[0].g)}明显更合适`)}。</p>`:''}${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
     +'<p class="hint">赖神Agent经验之谈<br>输了请找赖神v你50</p>';
 }
