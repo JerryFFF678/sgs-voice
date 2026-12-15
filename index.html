@@ -112,6 +112,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
+.tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
+.tip h4{margin:0 0 6px;font:400 22px/1.2 "Ma Shan Zheng",serif;color:var(--c)}
+.tip p{margin:0;padding:6px 0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px}
+.tip p b{color:var(--mute);font-weight:700;font-size:13px;line-height:1.9}.tip p.hint{display:block;padding:6px 0 0}
 .tapfx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
 .tapfx i{position:absolute;left:0;top:0;display:block}
 .tapfx .ring{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 18px var(--gold);animation:tapring .45s ease-out forwards}
@@ -124,16 +128,17 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797323168"></script>
-<script src="cards-info.js?v=1797323168"></script>
-<script src="lore.js?v=1797323168"></script>
-<script src="relations.js?v=1797323168"></script>
-<script src="custom.js?v=1797323168"></script>
-<script src="card-effects.js?v=1797323168"></script>
-<script src="hp.js?v=1797323168"></script>
-<script src="guide.js?v=1797323168"></script>
-<script src="explains.js?v=1797323168"></script>
-<script src="pinyin.js?v=1797323168"></script>
+<script src="data.js?v=1797326592"></script>
+<script src="cards-info.js?v=1797326592"></script>
+<script src="lore.js?v=1797326592"></script>
+<script src="relations.js?v=1797326592"></script>
+<script src="custom.js?v=1797326592"></script>
+<script src="card-effects.js?v=1797326592"></script>
+<script src="hp.js?v=1797326592"></script>
+<script src="guide.js?v=1797326592"></script>
+<script src="explains.js?v=1797326592"></script>
+<script src="pinyin.js?v=1797326592"></script>
+<script src="tips.js?v=1797326592"></script>
 </head>
 <body>
 <header>
@@ -320,6 +325,11 @@ function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.len
 const HP=window.SGS_HP||{},EX=window.SGS_EX||{};
 const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
+const TIPS=window.SGS_TIPS||{},TIP_LABELS=['适合身份','克制','怕谁','装备','打法'];
+function tipHtml(g){
+  const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
+  return `<div class="tip"><h4>简明攻略</h4>${t.map((x,i)=>x?`<p><b>${TIP_LABELS[i]}</b><span>${gdLink(x)}</span></p>`:'').join('')}${gdThumbs(t[0],t.slice(1).join('\n'))}<p class="hint">经验之谈，仅供参考。</p></div>`;
+}
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
   sh.style.setProperty('--c',facC(g.f));
@@ -328,7 +338,7 @@ function openSheet(g,tileEl,quiet){
   ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}${EX[g.id+'|'+k.name]?`<span class="ex"><i>大白话</i>${esc(EX[g.id+'|'+k.name])}</span>`:''}</p>`).join('')}</div>`:''}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
   ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}${SPK}</button>`).join('')}</div>`
-  :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}`;
+  :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}`;
   sh.dataset.id=g.id;sheet.classList.add('open');
   sh.scrollTop=0;
   if(g.lines.length&&!quiet){const l=randomLine(g);play(l.audio,l.text,[sh.querySelector(`.ln[data-l="${g.lines.indexOf(l)}"]`),tileEl])}
@@ -367,6 +377,8 @@ main.addEventListener('compositionend',e=>{if(e.target.id!=='q')return;query=e.t
 sheet.addEventListener('click',e=>{
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
   const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=CARDS.find(x=>x.name===sh.dataset.card);play(c[vb.dataset.v],c.name,[vb]);return}
+  const gc=e.target.closest('[data-gc]');if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);stop();
+    if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null);return}
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
