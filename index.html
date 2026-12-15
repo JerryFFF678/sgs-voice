@@ -133,6 +133,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .pn{display:flex;flex-wrap:wrap;gap:6px}.pn button{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 17px "Noto Serif SC",serif;cursor:pointer}
 .pn button[aria-pressed=true],.pid button[aria-pressed=true]{background:var(--shu);color:#fff;border-color:var(--shu)}
 .pjk button{width:auto;padding:0 18px}.pjoke{margin:0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--shu) 14%,transparent);color:var(--shu);font-weight:700;font-size:15px}
+.pr p.pno{margin-top:6px;font-size:14px;color:var(--mute)}.pno b{display:inline-block;margin-right:6px;padding:0 7px;border-radius:5px;border:1px solid var(--mute);font-size:12px}
 .pdist{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .pid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pid button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:5px 5px 4px;font:700 15px "Noto Serif SC",serif;cursor:pointer}
@@ -414,7 +415,13 @@ function pkScore(g){
   }
   const s1=(P[1]||n)+(pos===0?`，很适合当${ID}`:pos>0?`，当${ID}也可以`:`，不太适合当${ID}`)+'。';
   const more=f.filter(x=>x.t&&Math.abs(x.w)>=3).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,2).map(x=>x.t);
-  return {g,s,why:s1+(more.length?more.join('；')+'。':''),rel};
+  const KEY={'主公':['tank','耐打'],'忠臣':['save','保人'],'反贼':['burst','爆发'],'内奸':['late','后期']}[ID];
+  const neg=f.filter(x=>x.t&&x.w<0).sort((a,b)=>a.w-b.w).map(x=>x.t);
+  if(pos<0&&fits[0])neg.push(`它更适合当${fits.filter(Boolean).slice(0,2).join('或')}`);
+  if(L&&ID==='忠臣'){const ls=LORD_SK[pkName(L)];if(ls&&ls[0]!==g.f)neg.push(`和主公不同势力，配合不了主公技「${ls[1]}」`)}
+  if(KEY&&!tags.includes(KEY[0]))neg.push(`${ID}最需要${KEY[1]}，它这方面不突出`);
+  if(P[0]<=3)neg.push('整体强度一般');
+  return {g,s,why:s1+(more.length?more.join('；')+'。':''),rel,neg};
 }
 function pkChip(g,extra,attr){return `<button class="pch" ${attr} style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><i>${esc(pkName(g))}</i>${extra||''}</button>`}
 function pkGrid(){
@@ -447,7 +454,7 @@ function pkUpdate(){
   const rs=PS.cands.map(G).filter(Boolean).map(pkScore).sort((a,b)=>b.s-a.s),top=rs[0].s;if(PS.joke)rs.reverse();
   out.innerHTML=(PS.joke?'<p class="pjoke">检测到官羽或赖神，已自动开启反向推荐：最菜的排最前面，祝你好运。</p>':'')+(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
     const tag=i===0?`<span class="top">${PS.joke?'就它了':'首选'}</span>`:r.s>=top-6?'<span>也不错</span>':r.s<top-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
-    return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round(r.s/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
+    return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round(r.s/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${tag.includes('class="no"')&&!PS.joke?`<p class="pno"><b>不推荐理由</b>${gdLink(r.neg.slice(0,2).join('；')+(r.neg.length?'；':'')+`这局${pkName(rs[0].g)}明显更合适`)}。</p>`:''}${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
     +'<p class="hint">按技能、身份适合度、克制关系和人数估算的，经验之谈，仅供参考。点头像看武将详情。</p>';
 }
 function pkRender(){
