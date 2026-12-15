@@ -132,6 +132,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .pk h2{margin:16px 0 8px}.pk h2 small{font:400 13px/1 system-ui,sans-serif;color:var(--mute);margin-left:8px}
 .pn{display:flex;flex-wrap:wrap;gap:6px}.pn button{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 17px "Noto Serif SC",serif;cursor:pointer}
 .pn button[aria-pressed=true],.pid button[aria-pressed=true]{background:var(--shu);color:#fff;border-color:var(--shu)}
+.pjk button{width:auto;padding:0 18px}.pjoke{margin:0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--shu) 14%,transparent);color:var(--shu);font-weight:700;font-size:15px}
 .pdist{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .pid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pid button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:5px 5px 4px;font:700 15px "Noto Serif SC",serif;cursor:pointer}
@@ -382,7 +383,7 @@ const pkRe=new RegExp(D.generals.map(pkName).sort((a,b)=>b.length-a.length).map(
 const pkK={},pkP={};Object.keys(TIPS).forEach(n=>{const t=TIPS[n];pkK[n]=new Set((t[1]||'').match(pkRe)||[]);pkP[n]=new Set((t[2]||'').match(pkRe)||[])});
 const pkCtr=(a,b)=>!!((pkK[a]&&pkK[a].has(b))||(pkP[b]&&pkP[b].has(a)));
 const pkHasLordSk=g=>(g.skills||[]).find(k=>/^(（概述）)?主公技/.test(k.desc));
-const PS={seat:+store.get('sgs-pk-seat','2')||2,n:+store.get('sgs-pk-n','8')||8,id:store.get('sgs-pk-id',''),lord:'',cands:[],tgt:'c',q:'',f:'all'};
+const PS={joke:false,seat:+store.get('sgs-pk-seat','2')||2,n:+store.get('sgs-pk-n','8')||8,id:store.get('sgs-pk-id',''),lord:'',cands:[],tgt:'c',q:'',f:'all'};
 function pkScore(g){
   const n=pkName(g),P=PICK[n]||[3,'',''],tags=(P[2]||'').split(' ').filter(Boolean),ID=PS.id,N=PS.n;
   const fits=((TIPS[n]||[])[0]||'').split(/[、，,\s]+/),pos=fits.indexOf(ID);
@@ -425,6 +426,7 @@ function pkGrid(){
 function pkUpdate(){
   const needLord=PS.id&&PS.id!=='主公';if(!needLord&&PS.tgt==='l')PS.tgt='c';
   const G=id=>D.generals.find(x=>x.id===id);
+  $('pjk').innerHTML=[['1','是'],['0','不是']].map(([v,n])=>`<button data-pj="${v}" aria-pressed="${PS.joke===(v==='1')}">${n}</button>`).join('');
   $('pnum').innerHTML=[4,5,6,7,8,9,10].map(k=>`<button data-pn="${k}" aria-pressed="${PS.n===k}">${k}</button>`).join('');
   const d=PK_DIST[PS.n];$('pdist').textContent=`${PS.n}人局：主公${d[0]}、忠臣${d[1]}、反贼${d[2]}、内奸${d[3]}`+(PS.n>=5?'（主公体力上限+1）':'');
   if(PS.seat>PS.n)PS.seat=PS.n;
@@ -442,14 +444,15 @@ function pkUpdate(){
   const out=$('pres');
   if(!PS.id){out.innerHTML='<p class="empty">先选你的身份</p>';return}
   if(!PS.cands.length){out.innerHTML='<p class="empty">把你拿到的武将加进来，就会排好顺序</p>';return}
-  const rs=PS.cands.map(G).filter(Boolean).map(pkScore).sort((a,b)=>b.s-a.s),top=rs[0].s;
-  out.innerHTML=(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
-    const tag=i===0?'<span class="top">首选</span>':r.s>=top-6?'<span>也不错</span>':r.s<top-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
+  const rs=PS.cands.map(G).filter(Boolean).map(pkScore).sort((a,b)=>b.s-a.s),top=rs[0].s;if(PS.joke)rs.reverse();
+  out.innerHTML=(PS.joke?'<p class="pjoke">检测到官羽或赖神，已自动开启反向推荐：最菜的排最前面，祝你好运。</p>':'')+(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
+    const tag=i===0?`<span class="top">${PS.joke?'就它了':'首选'}</span>`:r.s>=top-6?'<span>也不错</span>':r.s<top-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
     return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round(r.s/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
     +'<p class="hint">按技能、身份适合度、克制关系和人数估算的，经验之谈，仅供参考。点头像看武将详情。</p>';
 }
 function pkRender(){
-  main.innerHTML=`<div class="pk"><h2>几个人玩</h2><div class="pn" id="pnum"></div><p class="pdist" id="pdist"></p>
+  main.innerHTML=`<div class="pk"><h2>你是官羽或赖神吗？</h2><div class="pn pjk" id="pjk"></div>
+  <h2>几个人玩</h2><div class="pn" id="pnum"></div><p class="pdist" id="pdist"></p>
   <h2>我的身份</h2><div class="pid" id="pid"></div>
   <div id="pseatw"><h2>我坐几号位</h2><div class="pn" id="pseat"></div><p class="pdist" id="pseath"></p></div>
   <div id="plordw"><h2>主公选了谁</h2><div id="plord" data-pt="l"></div></div>
@@ -461,7 +464,8 @@ function pkRender(){
 }
 function pkClick(e){
   const q=s=>e.target.closest(s);let b;
-  if(b=q('[data-pn]')){PS.n=+b.dataset.pn;store.set('sgs-pk-n',PS.n)}
+  if(b=q('[data-pj]')){PS.joke=b.dataset.pj==='1'}
+  else if(b=q('[data-pn]')){PS.n=+b.dataset.pn;store.set('sgs-pk-n',PS.n)}
   else if(b=q('[data-ps]')){PS.seat=+b.dataset.ps;store.set('sgs-pk-seat',PS.seat)}
   else if(b=q('[data-pid]')){PS.id=b.dataset.pid;store.set('sgs-pk-id',PS.id);if(PS.id!=='主公'&&!PS.lord)PS.tgt='l'}
   else if(b=q('[data-px]')){const x=b.dataset.px;if(x==='l'){PS.lord='';PS.tgt='l'}else PS.cands=PS.cands.filter(i=>i!==x)}
