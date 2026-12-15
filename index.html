@@ -275,7 +275,7 @@ function render(){
   }
   if(cur==='guide'){
     const G=window.SGS_GUIDE||[];
-    main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,t)}</div>`).join('')}</details>`).join('');
+    main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t,x])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,x?t+'\n'+x:t)}</div>`).join('')}</details>`).join('');
     return;
   }
   const inFac=D.generals.filter(g=>g.f===cur);
