@@ -128,17 +128,17 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797327906"></script>
-<script src="cards-info.js?v=1797327906"></script>
-<script src="lore.js?v=1797327906"></script>
-<script src="relations.js?v=1797327906"></script>
-<script src="custom.js?v=1797327906"></script>
-<script src="card-effects.js?v=1797327906"></script>
-<script src="hp.js?v=1797327906"></script>
-<script src="guide.js?v=1797327906"></script>
-<script src="explains.js?v=1797327906"></script>
-<script src="pinyin.js?v=1797327906"></script>
-<script src="tips.js?v=1797327906"></script>
+<script src="data.js?v=1797327945"></script>
+<script src="cards-info.js?v=1797327945"></script>
+<script src="lore.js?v=1797327945"></script>
+<script src="relations.js?v=1797327945"></script>
+<script src="custom.js?v=1797327945"></script>
+<script src="card-effects.js?v=1797327945"></script>
+<script src="hp.js?v=1797327945"></script>
+<script src="guide.js?v=1797327945"></script>
+<script src="explains.js?v=1797327945"></script>
+<script src="pinyin.js?v=1797327945"></script>
+<script src="tips.js?v=1797327945"></script>
 </head>
 <body>
 <header>
@@ -352,7 +352,7 @@ function openCardSheet(name,img,pts,sub,voice){
   ${LORE.equips[name]&&!voice?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
   ${pts.some(x=>x.includes('(EX)'))?'<p class="hint">标 EX 的是 EX 扩展里的牌，只用标准版加军争时没有这张。</p>':''}
-  ${voice?`<div class="lines">${voice.m?'<button class="ln" data-v="m"><b>男声</b>播放语音${SPK}</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音${SPK}</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音</button>':''}</div>`:''}`;
+  ${voice?`<div class="lines">${voice.m?'<button class="ln" data-v="m"><b>男声</b>播放语音'+SPK+'</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音'+SPK+'</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音'+SPK+'</button>':''}</div>`:''}`;
   sh.dataset.id='';sh.dataset.card=voice?name:'';sheet.classList.add('open');
 }
 function closeSheet(){sheet.classList.remove('open');stop()}
