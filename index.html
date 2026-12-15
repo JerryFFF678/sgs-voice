@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>三国杀语音板</title>
 <meta name="claude:search" content="一个手机上用的三国杀语音板。按魏、蜀、吴、群、神势力和扩展包列出武将原画，点武将弹出台词按钮，点哪句播哪句；另有杀、闪、决斗等卡牌语音（男女声）和击杀播报音效。深色木纹风格，像一块桌游音效按钮板。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,8 @@
 --bg:light-dark(#efe6d4,#17110c);--panel:light-dark(#fbf6ea,#231a12);--ink:light-dark(#2a1d12,#f1e6d2);--mute:light-dark(#7a6650,#a8957c);--line:light-dark(#d9c9aa,#3a2c1e);
 --wei:#2f5fb0;--shu:#c0392b;--wu:#2e8b57;--qun:#8a7a5c;--shen:#b8860b;--card:#a5772e;--gold:#d9a441}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
+button,.g,.cb,.gt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif SC","Songti SC",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 header{background:#1d140d;color:#f4e7cf;padding:14px 12px 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0006}
 .top{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto}
@@ -119,16 +120,16 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797320870"></script>
-<script src="cards-info.js?v=1797320870"></script>
-<script src="lore.js?v=1797320870"></script>
-<script src="relations.js?v=1797320870"></script>
-<script src="custom.js?v=1797320870"></script>
-<script src="card-effects.js?v=1797320870"></script>
-<script src="hp.js?v=1797320870"></script>
-<script src="guide.js?v=1797320870"></script>
-<script src="explains.js?v=1797320870"></script>
-<script src="pinyin.js?v=1797320870"></script>
+<script src="data.js?v=1797321712"></script>
+<script src="cards-info.js?v=1797321712"></script>
+<script src="lore.js?v=1797321712"></script>
+<script src="relations.js?v=1797321712"></script>
+<script src="custom.js?v=1797321712"></script>
+<script src="card-effects.js?v=1797321712"></script>
+<script src="hp.js?v=1797321712"></script>
+<script src="guide.js?v=1797321712"></script>
+<script src="explains.js?v=1797321712"></script>
+<script src="pinyin.js?v=1797321712"></script>
 </head>
 <body>
 <header>
@@ -245,6 +246,9 @@ document.addEventListener('pointerdown',e=>{
   const watch=()=>{obs.observe(main,{childList:true,subtree:true});obs.observe(sh,{childList:true,subtree:true})};
   watch();
  }}
+// 连点时不要触发浏览器的双击放大
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 function speak(text){
   try{const u=new SpeechSynthesisUtterance(String(text).replace(/[（）()]/g,''));u.lang='zh-CN';u.onend=clearMarks;u.onerror=clearMarks;speechSynthesis.speak(u)}
   catch(e){setTimeout(clearMarks,600)}
