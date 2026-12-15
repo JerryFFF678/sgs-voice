@@ -290,6 +290,15 @@ window.SGS_CARDS={
    "img": "img/cards/eq_qilingong.jpg"
   },
   {
+   "name": "灰色背带裤",
+   "type": "防具",
+   "note": "真神自创",
+   "pts": [
+    "♣2"
+   ],
+   "img": "img/cards/eq_huisebeidaiku.jpg"
+  },
+  {
    "name": "八卦阵",
    "type": "防具",
    "note": "",
@@ -326,6 +335,15 @@ window.SGS_CARDS={
     "♣A"
    ],
    "img": "img/cards/eq_baiyinshizi.jpg"
+  },
+  {
+   "name": "暗杀者雪板",
+   "type": "防御马",
+   "note": "真神自创 · 其他角色与你的距离 +5",
+   "pts": [
+    "♥5"
+   ],
+   "img": "img/cards/eq_anshazhexueban.jpg"
   },
   {
    "name": "的卢",
