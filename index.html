@@ -455,7 +455,7 @@ function pkUpdate(){
   out.innerHTML=(PS.joke?'<p class="pjoke">检测到官羽或赖神，已自动开启反向推荐：最菜的排最前面，祝你好运。</p>':'')+(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
     const tag=i===0?`<span class="top">${PS.joke?'就它了':'首选'}</span>`:r.s>=top-6?'<span>也不错</span>':r.s<top-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
     return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round(r.s/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${tag.includes('class="no"')&&!PS.joke?`<p class="pno"><b>不推荐理由</b>${gdLink(r.neg.slice(0,2).join('；')+(r.neg.length?'；':'')+`这局${pkName(rs[0].g)}明显更合适`)}。</p>`:''}${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
-    +'<p class="hint">按技能、身份适合度、克制关系和人数估算的，经验之谈，仅供参考。点头像看武将详情。</p>';
+    +'<p class="hint">赖神Agent经验之谈<br>输了请找赖神v你50</p>';
 }
 function pkRender(){
   main.innerHTML=`<div class="pk"><h2>你是官羽或赖神吗？</h2><div class="pn pjk" id="pjk"></div>
