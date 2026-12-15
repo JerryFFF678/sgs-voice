@@ -129,6 +129,34 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 @keyframes tappunch{0%{transform:scale(1)}35%{transform:scale(.9) rotate(-2deg)}70%{transform:scale(1.06) rotate(1.5deg)}100%{transform:scale(1)}}
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
+.pk h2{margin:16px 0 8px}.pk h2 small{font:400 13px/1 system-ui,sans-serif;color:var(--mute);margin-left:8px}
+.pn{display:flex;flex-wrap:wrap;gap:6px}.pn button{width:46px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 17px "Noto Serif SC",serif;cursor:pointer}
+.pn button[aria-pressed=true],.pid button[aria-pressed=true]{background:var(--shu);color:#fff;border-color:var(--shu)}
+.pdist{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.pid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pid button{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:5px 5px 4px;font:700 15px "Noto Serif SC",serif;cursor:pointer}
+.pid img{width:100%;aspect-ratio:420/572;object-fit:cover;border-radius:6px;display:block;margin-bottom:3px;opacity:.55}.pid button[aria-pressed=true] img{opacity:1}
+.pslot{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;min-height:64px;padding:8px;border:2px dashed var(--line);border-radius:12px;cursor:pointer}
+.pslot.on{border-color:var(--shu);border-style:solid;background:color-mix(in srgb,var(--shu) 8%,transparent)}
+.pslot .hint{margin:0;align-self:center}
+.pch{position:relative;width:56px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.pch img{width:56px;aspect-ratio:12/17;object-fit:cover;border-radius:7px;border:2px solid var(--c);display:block}
+.pch i{display:block;font-style:normal;font-size:11px;line-height:1.25;margin-top:2px}
+.pch b{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;background:#000c;color:#fff;font:700 14px/22px system-ui;text-align:center}
+.ppk{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.ppk .search{width:100%;flex:none}.ppk .chips{margin:8px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+.pgrid .pch{width:auto}.pgrid .pch img{width:100%}.pgrid .pch[aria-pressed=true] img{outline:3px solid var(--gold);outline-offset:-3px;filter:brightness(.6)}
+.pgrid .pch[disabled]{opacity:.35}
+.pres{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:30px 60px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--panel)}
+.pr>em{font:400 28px/1 "Ma Shan Zheng",serif;color:var(--mute);font-style:normal;text-align:center;padding-top:4px}.pr:first-child>em{color:var(--gold)}
+.pr .pch{width:60px}.pr .pch img{width:60px}
+.pr h4{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pr h4 span{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--line);color:var(--ink)}.pr h4 span.top{background:var(--gold);color:#1d140d}.pr h4 span.no{background:none;border:1px solid var(--line);color:var(--mute)}
+.pbar{height:6px;border-radius:3px;background:var(--line);margin:6px 0;overflow:hidden}.pbar i{display:block;height:100%;background:var(--c)}
+.pr p{margin:0;font-size:15px;line-height:1.6}.pr p.hint{margin:4px 0 0;font-size:13px}
+.pclr{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:14px "Noto Serif SC",serif;cursor:pointer;margin-left:auto}
 </style>
 <script src="data.js?v=1797336506"></script>
 <script src="cards-info.js?v=1797336506"></script>
@@ -141,6 +169,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="explains.js?v=1797336506"></script>
 <script src="pinyin.js?v=1797336506"></script>
 <script src="tips.js?v=1797336506"></script>
+<script src="pick.js"></script>
 </head>
 <body>
 <header>
@@ -157,7 +186,7 @@ const D=window.SGS||{generals:[],cards:[],sfx:[]};
 const TABS=[
   {id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
   {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'},
-  {id:'card',name:'卡牌',c:'var(--card)'},{id:'equip',name:'装备',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'god',name:'请神',c:'var(--shen)'}];
+  {id:'card',name:'卡牌',c:'var(--card)'},{id:'equip',name:'装备',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
 const cardKey=c=>((c.m||c.f||'').match(/\/\d+_(.+)_[mf]\.mp3$/)||[])[1];
 const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.g||(c.m?c.m.replace(/_m\.mp3$/,'_g.mp3'):undefined)}));
 if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.name==='闪'))+1,0,{name:'桃',img:'img/cards/tao.jpg',g:'audio/cards/00_tao_g.mp3'});
@@ -305,6 +334,7 @@ function render(){
     main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><img class="pay" src="img/qingshen_pay.png" alt="香火钱二维码" width="594" height="594"><p class="godt godp">5元解锁赖神pro<br>10元解锁赖神max</p><p class="hint">心诚则灵，钱到更灵</p></div>`;
     return;
   }
+  if(cur==='pick'){pkRender();return}
   if(cur==='guide'){
     const G=window.SGS_GUIDE||[];
     main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t,x])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,x?t+'\n'+x:t)}</div>`).join('')}</details>`).join('');
@@ -333,6 +363,104 @@ const TIPS=window.SGS_TIPS||{},TIP_LABELS=['适合身份','克制','怕谁','装
 function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
   return `<div class="tip"><h4>简明攻略</h4>${t.map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}<p class="hint">经验之谈，仅供参考。</p></div>`;
+}
+// ===== 选将助手：按人数、身份、主公武将，给手里的候选武将排序并说理由 =====
+const PICK=window.SGS_PICK||{};
+const pkName=g=>g.name.replace(/（界）$/,'');
+const PK_DIST={4:[1,1,1,1],5:[1,1,2,1],6:[1,1,3,1],7:[1,2,3,1],8:[1,2,4,1],9:[1,3,4,1],10:[1,3,4,2]};
+const PK_IDS=[['主公','zhu'],['忠臣','zhong'],['反贼','fan'],['内奸','nei']];
+const FAC_N={wei:'魏',shu:'蜀',wu:'吴',qun:'群',shen:'神'};
+// 主公技对哪个势力有用：[势力, 技能名, 对反贼是否也算给主公送加成]
+const LORD_SK={'曹操':['wei','护驾'],'刘备':['shu','激将'],'孙权':['wu','救援'],'张角':['qun','黄天'],'袁绍':['qun','血裔',1],'曹丕':['wei','颂威'],'孙策':['wu','制霸'],'董卓':['qun','暴虐',1],'刘禅':['shu','若愚（觉醒后得激将）']};
+const PK_TAG={
+  '主公':{tank:[6,'很耐打，扛得住反贼集火'],late:[3,'后期能力强，越打越稳'],save:[2,'自己能回血']},
+  '忠臣':{save:[8,'能给主公回血补牌，保主很稳'],control:[4,'能控住反贼'],burst:[3,'输出高，能帮主公清场']},
+  '反贼':{burst:[8,'爆发高，适合冲主公'],aoe:[4,'群伤多，适合乱战'],control:[3,'能限制主公和忠臣']},
+  '内奸':{late:[8,'后期强，适合苟到最后'],tank:[4,'耐打，容易活到最后'],aoe:[3,'会搅局，方便控制局势']}};
+// “克制/怕谁”直接从简明攻略（tips.js）里认武将名
+const pkRe=new RegExp(D.generals.map(pkName).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const pkK={},pkP={};Object.keys(TIPS).forEach(n=>{const t=TIPS[n];pkK[n]=new Set((t[1]||'').match(pkRe)||[]);pkP[n]=new Set((t[2]||'').match(pkRe)||[])});
+const pkCtr=(a,b)=>!!((pkK[a]&&pkK[a].has(b))||(pkP[b]&&pkP[b].has(a)));
+const pkHasLordSk=g=>(g.skills||[]).find(k=>/^(（概述）)?主公技/.test(k.desc));
+const PS={n:+store.get('sgs-pk-n','8')||8,id:store.get('sgs-pk-id',''),lord:'',cands:[],tgt:'c',q:'',f:'all'};
+function pkScore(g){
+  const n=pkName(g),P=PICK[n]||[3,'',''],tags=(P[2]||'').split(' ').filter(Boolean),ID=PS.id,N=PS.n;
+  const fits=((TIPS[n]||[])[0]||'').split(/[、，,\s]+/),pos=fits.indexOf(ID);
+  let s=P[0]*8+(pos<0?-10:[16,10,7][pos]||7);const f=[],add=(w,t)=>{s+=w;f.push({w,t})};
+  const tb=PK_TAG[ID]||{};let best=null;tags.forEach(t=>{if(tb[t]&&(!best||tb[t][0]>best[0]))best=tb[t]});if(best)add(best[0],best[1]);
+  if(tags.includes('aoe')&&N>=7&&ID!=='忠臣')add(4,`${N}人局目标多，群伤更赚`);
+  if(ID==='主公'){
+    const ls=pkHasLordSk(g);if(ls)add(8,`自带主公技「${ls.name}」`);
+    const hp=HP[g.id]||4;if(hp<=3)add(-4,`体力只有${hp}，当主公容易被集火`);else add(3,'');
+    if(N>=8&&tags.includes('tank'))add(3,`${N}人局反贼多，耐打更重要`);
+    if(N<=5&&tags.includes('burst'))add(3,'人少局短，能打就行');
+  }
+  if(ID==='忠臣'&&N<=6&&tags.includes('save'))add(4,'这局只有你一个忠臣，保主最要紧');
+  if(ID==='反贼'&&N<=5&&tags.includes('burst'))add(4,'人少局短，适合速攻主公');
+  if(ID==='内奸'&&N<=5&&tags.includes('late'))add(3,'人少，内奸更容易熬到最后');
+  const L=PS.lord&&ID!=='主公'?D.generals.find(x=>x.id===PS.lord):null;let rel='';
+  if(L){const ln=pkName(L),cl=pkCtr(n,ln),lc=pkCtr(ln,n),ls=LORD_SK[ln];
+    if(ID==='反贼'){if(cl)add(14,`克制主公${ln}，正好对着打`);if(lc)add(-12,`怕主公${ln}，打起来吃亏`)}
+    if(ID==='内奸'){if(cl)add(8,`克制主公${ln}，最后单挑有优势`);if(lc)add(-6,`被主公${ln}克制，最后单挑难打`)}
+    if(ls&&ls[0]===g.f){if(ID==='忠臣')add(10,`和主公同是${FAC_N[g.f]}势力，能配合主公技「${ls[1]}」`);else if(ID==='反贼'&&ls[2])add(-6,`你也是${FAC_N[g.f]}势力，会给主公的「${ls[1]}」送加成`)}
+    const me=n.replace(/^神/,'').replace('卧龙诸葛','诸葛亮'),lk=ln.replace(/^神/,'').replace('卧龙诸葛','诸葛亮');
+    const r=(window.SGS_REL||[]).find(r=>(r[0]===lk&&r[1]===me)||(r[1]===lk&&r[0]===me));if(r&&me!==lk)rel=`史上和${ln}：${r[0]===lk?r[2]:r[3]}`;
+  }
+  const s1=(P[1]||n)+(pos===0?`，很适合当${ID}`:pos>0?`，当${ID}也可以`:`，不太适合当${ID}`)+'。';
+  const more=f.filter(x=>x.t&&Math.abs(x.w)>=3).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,2).map(x=>x.t);
+  return {g,s,why:s1+(more.length?more.join('；')+'。':''),rel};
+}
+function pkChip(g,extra,attr){return `<button class="pch" ${attr} style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><i>${esc(pkName(g))}</i>${extra||''}</button>`}
+function pkGrid(){
+  const el=$('pgrid');if(!el)return;
+  const gs=D.generals.filter(g=>(PS.f==='all'||g.f===PS.f)&&(!PS.q||g.name.includes(PS.q)));
+  el.innerHTML=gs.length?gs.map(g=>{const on=PS.tgt==='l'?PS.lord===g.id:PS.cands.includes(g.id),off=PS.tgt==='l'?PS.cands.includes(g.id):PS.lord===g.id&&PS.id!=='主公';
+    return pkChip(g,'',`data-pg="${esc(g.id)}" aria-pressed="${on}"${off?' disabled':''}`)}).join(''):'<p class="empty">没有找到武将</p>';
+}
+function pkUpdate(){
+  const needLord=PS.id&&PS.id!=='主公';if(!needLord&&PS.tgt==='l')PS.tgt='c';
+  const G=id=>D.generals.find(x=>x.id===id);
+  $('pnum').innerHTML=[4,5,6,7,8,9,10].map(k=>`<button data-pn="${k}" aria-pressed="${PS.n===k}">${k}</button>`).join('');
+  const d=PK_DIST[PS.n];$('pdist').textContent=`${PS.n}人局：主公${d[0]}、忠臣${d[1]}、反贼${d[2]}、内奸${d[3]}`+(PS.n>=5?'（主公体力上限+1）':'');
+  $('pid').innerHTML=PK_IDS.map(([n,k])=>`<button data-pid="${n}" aria-pressed="${PS.id===n}"><img src="img/id/${k}.jpg" alt="">${n}</button>`).join('');
+  $('plordw').hidden=!needLord;
+  $('plord').className='pslot'+(PS.tgt==='l'?' on':'');
+  $('plord').innerHTML=PS.lord&&G(PS.lord)?pkChip(G(PS.lord),'<b>×</b>',`data-px="l"`):'<p class="hint">点这里，再在下面点主公选的武将</p>';
+  $('pcand').className='pslot'+(PS.tgt==='c'?' on':'');
+  $('pcand').innerHTML=PS.cands.length?PS.cands.map(id=>pkChip(G(id),'<b>×</b>',`data-px="${esc(id)}"`)).join(''):'<p class="hint">点这里，再在下面点你被发到的武将（可多选）</p>';
+  $('ppkh').textContent=PS.tgt==='l'?'正在选：主公的武将（点一个）':'正在选：我拿到的武将（点一下加入，再点取消）';
+  pkGrid();
+  const out=$('pres');
+  if(!PS.id){out.innerHTML='<p class="empty">先选你的身份</p>';return}
+  if(!PS.cands.length){out.innerHTML='<p class="empty">把你拿到的武将加进来，就会排好顺序</p>';return}
+  const rs=PS.cands.map(G).filter(Boolean).map(pkScore).sort((a,b)=>b.s-a.s),top=rs[0].s;
+  out.innerHTML=(needLord&&!PS.lord?'<p class="hint">还没选主公的武将，下面先不考虑克制关系。</p>':'')+rs.map((r,i)=>{
+    const tag=i===0?'<span class="top">首选</span>':r.s>=top-6?'<span>也不错</span>':r.s<top-20?'<span class="no">不推荐</span>':'<span>可以考虑</span>';
+    return `<div class="pr" style="--c:${facC(r.g.f)}"><em>${i+1}</em>${pkChip(r.g,'',`data-go="${esc(r.g.id)}"`)}<div><h4><b>${esc(pkName(r.g))}</b>${tag}</h4><div class="pbar"><i style="width:${Math.max(8,Math.min(100,Math.round(r.s/85*100)))}%"></i></div><p>${gdLink(r.why)}</p>${r.rel?`<p class="hint">${esc(r.rel)}</p>`:''}</div></div>`}).join('')
+    +'<p class="hint">按技能、身份适合度、克制关系和人数估算的，经验之谈，仅供参考。点头像看武将详情。</p>';
+}
+function pkRender(){
+  main.innerHTML=`<div class="pk"><h2>几个人玩</h2><div class="pn" id="pnum"></div><p class="pdist" id="pdist"></p>
+  <h2>我的身份</h2><div class="pid" id="pid"></div>
+  <div id="plordw"><h2>主公选了谁</h2><div id="plord" data-pt="l"></div></div>
+  <h2 style="display:flex;align-items:center">我拿到的武将<button class="pclr" id="pclr">清空</button></h2><div id="pcand" data-pt="c"></div>
+  <div class="ppk"><p class="hint" id="ppkh"></p><input class="search" id="pq" type="search" placeholder="搜索武将" value="${esc(PS.q)}">
+  <div class="chips">${[['all','全部'],...Object.entries(FAC_N)].map(([k,n])=>`<button class="chip" data-pf="${k}" style="--c:${k==='all'?'var(--card)':facC(k)}" aria-pressed="${PS.f===k}">${n}</button>`).join('')}</div><div class="pgrid" id="pgrid"></div></div>
+  <h2>推荐顺序</h2><div class="pres" id="pres"></div></div>`;
+  pkUpdate();
+}
+function pkClick(e){
+  const q=s=>e.target.closest(s);let b;
+  if(b=q('[data-pn]')){PS.n=+b.dataset.pn;store.set('sgs-pk-n',PS.n)}
+  else if(b=q('[data-pid]')){PS.id=b.dataset.pid;store.set('sgs-pk-id',PS.id);if(PS.id!=='主公'&&!PS.lord)PS.tgt='l'}
+  else if(b=q('[data-px]')){const x=b.dataset.px;if(x==='l'){PS.lord='';PS.tgt='l'}else PS.cands=PS.cands.filter(i=>i!==x)}
+  else if(b=q('[data-pg]')){if(b.disabled)return true;const id=b.dataset.pg;
+    if(PS.tgt==='l'){PS.lord=id;PS.tgt='c'}else PS.cands=PS.cands.includes(id)?PS.cands.filter(i=>i!==id):[...PS.cands,id]}
+  else if(b=q('[data-pf]')){PS.f=b.dataset.pf;main.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-pressed',x===b));pkGrid();return true}
+  else if(q('#pclr')){PS.cands=[];PS.lord='';PS.tgt=PS.id&&PS.id!=='主公'?'l':'c'}
+  else if(b=q('[data-pt]')){PS.tgt=b.dataset.pt}
+  else return false;
+  pkUpdate();return true;
 }
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
@@ -363,6 +491,7 @@ function closeSheet(){sheet.classList.remove('open');stop()}
 
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;query='';store.set('sgs-tab',cur);stop();render();window.scrollTo(0,0)});
 main.addEventListener('click',e=>{
+  if(cur==='pick'&&!e.target.closest('[data-go],[data-gc]')&&pkClick(e))return;
   const t=e.target.closest('.g'),chip=e.target.closest('.chip'),cb=e.target.closest('.cb'),sx=e.target.closest('[data-sex]'),fx=e.target.closest('[data-s]');
   const go=e.target.closest('[data-go]'),gc=e.target.closest('[data-gc]');
   if(go){openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
@@ -376,8 +505,8 @@ main.addEventListener('click',e=>{
   else if(cb){const c=CARDS[cb.dataset.c];play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
 });
-main.addEventListener('input',e=>{if(e.target.id!=='q'||e.isComposing)return;query=e.target.value.trim();renderList()});
-main.addEventListener('compositionend',e=>{if(e.target.id!=='q')return;query=e.target.value.trim();renderList()});
+main.addEventListener('input',e=>{if(e.target.id==='pq'){if(!e.isComposing){PS.q=e.target.value.trim();pkGrid()}return}if(e.target.id!=='q'||e.isComposing)return;query=e.target.value.trim();renderList()});
+main.addEventListener('compositionend',e=>{if(e.target.id==='pq'){PS.q=e.target.value.trim();pkGrid();return}if(e.target.id!=='q')return;query=e.target.value.trim();renderList()});
 sheet.addEventListener('click',e=>{
   if(e.target.closest('img.zm')){zoomImg(e.target.closest('img.zm').src);return}
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
