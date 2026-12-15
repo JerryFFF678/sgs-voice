@@ -59,6 +59,8 @@ h2{font:400 24px/1.1 "Ma Shan Zheng",serif;margin:18px 0 10px;color:var(--mute)}
 .ln{min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;font:16px/1.4 "Noto Serif SC",serif;text-align:start;cursor:pointer}
 .ln{position:relative;padding-right:46px}.ln .spk{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--c);opacity:.75;pointer-events:none}
 .ln.playing .spk{color:#fff;opacity:1}
+.g .spk,.shp .spk{position:absolute;top:5px;right:5px;width:24px;height:24px;padding:4px;border-radius:50%;background:#000a;color:#fff;pointer-events:none}
+.shp{position:relative;display:block}.g.playing .spk{background:var(--gold);color:#1d140d}
 .ln b{color:var(--c);margin-right:8px}
 .ln.playing{background:var(--c);color:#fff;border-color:var(--c)}.ln.playing b{color:#fff}
 .ln.death{border-style:dashed}
@@ -122,16 +124,16 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797322531"></script>
-<script src="cards-info.js?v=1797322531"></script>
-<script src="lore.js?v=1797322531"></script>
-<script src="relations.js?v=1797322531"></script>
-<script src="custom.js?v=1797322531"></script>
-<script src="card-effects.js?v=1797322531"></script>
-<script src="hp.js?v=1797322531"></script>
-<script src="guide.js?v=1797322531"></script>
-<script src="explains.js?v=1797322531"></script>
-<script src="pinyin.js?v=1797322531"></script>
+<script src="data.js?v=1797323002"></script>
+<script src="cards-info.js?v=1797323002"></script>
+<script src="lore.js?v=1797323002"></script>
+<script src="relations.js?v=1797323002"></script>
+<script src="custom.js?v=1797323002"></script>
+<script src="card-effects.js?v=1797323002"></script>
+<script src="hp.js?v=1797323002"></script>
+<script src="guide.js?v=1797323002"></script>
+<script src="explains.js?v=1797323002"></script>
+<script src="pinyin.js?v=1797323002"></script>
 </head>
 <body>
 <header>
@@ -256,7 +258,7 @@ function speak(text){
 }
 
 function renderTabs(){tabs.innerHTML=TABS.map(t=>`<button role="tab" data-id="${t.id}" style="--c:${t.c}" aria-selected="${t.id===cur}">${t.name}</button>`).join('')}
-function tile(g){return `<button class="g" data-id="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><span>${esc(g.name)}</span></button>`}
+function tile(g){return `<button class="g" data-id="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><span>${esc(g.name)}</span>${g.lines.length?SPK:''}</button>`}
 // 攻略里的名字自动变成链接：武将名跳到武将，【牌名】打开卡牌说明
 const gdNames=D.generals.map(g=>[g.name.replace(/（界）$/,''),g]).sort((a,b)=>b[0].length-a[0].length);
 const gdRe=new RegExp('【([^】]+)】|'+gdNames.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
@@ -321,7 +323,7 @@ function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
   sh.style.setProperty('--c',facC(g.f));
-  sh.innerHTML=`<div class="shh"><img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" id="shimg"><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
+  sh.innerHTML=`<div class="shh"><span class="shp"><img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
   ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}${EX[g.id+'|'+k.name]?`<span class="ex"><i>大白话</i>${esc(EX[g.id+'|'+k.name])}</span>`:''}</p>`).join('')}</div>`:''}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
