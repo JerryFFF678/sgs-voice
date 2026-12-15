@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>三国杀语音板</title>
 <meta name="claude:search" content="一个手机上用的三国杀语音板。按魏、蜀、吴、群、神势力和扩展包列出武将原画，点武将弹出台词按钮，点哪句播哪句；另有杀、闪、决斗等卡牌语音（男女声）和击杀播报音效。深色木纹风格，像一块桌游音效按钮板。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,16 +120,16 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797321712"></script>
-<script src="cards-info.js?v=1797321712"></script>
-<script src="lore.js?v=1797321712"></script>
-<script src="relations.js?v=1797321712"></script>
-<script src="custom.js?v=1797321712"></script>
-<script src="card-effects.js?v=1797321712"></script>
-<script src="hp.js?v=1797321712"></script>
-<script src="guide.js?v=1797321712"></script>
-<script src="explains.js?v=1797321712"></script>
-<script src="pinyin.js?v=1797321712"></script>
+<script src="data.js?v=1797321769"></script>
+<script src="cards-info.js?v=1797321769"></script>
+<script src="lore.js?v=1797321769"></script>
+<script src="relations.js?v=1797321769"></script>
+<script src="custom.js?v=1797321769"></script>
+<script src="card-effects.js?v=1797321769"></script>
+<script src="hp.js?v=1797321769"></script>
+<script src="guide.js?v=1797321769"></script>
+<script src="explains.js?v=1797321769"></script>
+<script src="pinyin.js?v=1797321769"></script>
 </head>
 <body>
 <header>
@@ -248,7 +248,6 @@ document.addEventListener('pointerdown',e=>{
  }}
 // 连点时不要触发浏览器的双击放大
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 function speak(text){
   try{const u=new SpeechSynthesisUtterance(String(text).replace(/[（）()]/g,''));u.lang='zh-CN';u.onend=clearMarks;u.onerror=clearMarks;speechSynthesis.speak(u)}
   catch(e){setTimeout(clearMarks,600)}
