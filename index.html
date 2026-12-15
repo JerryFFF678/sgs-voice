@@ -116,6 +116,8 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .tip h4{margin:0 0 6px;font:400 22px/1.2 "Ma Shan Zheng",serif;color:var(--c)}
 .tip .tr{padding:8px 0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;border-top:1px solid var(--line)}
 .tip .tr>b{color:var(--mute);font-weight:700;font-size:13px;line-height:1.9}.tip .tr .gts{margin-top:8px}.tip p.hint{margin:0;padding:6px 0 0}
+#zoom{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%;width:min(100%,calc((100vh - 32px)*320/436));border-radius:14px;box-shadow:0 10px 40px #000}
+.shh img.zm{cursor:zoom-in}
 .tapfx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
 .tapfx i{position:absolute;left:0;top:0;display:block}
 .tapfx .ring{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 18px var(--gold);animation:tapring .45s ease-out forwards}
@@ -128,17 +130,17 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .punch{animation:tappunch .28s ease-out}
 @media (prefers-reduced-motion:reduce){.tapfx{display:none}.punch{animation:none}}
 </style>
-<script src="data.js?v=1797329617"></script>
-<script src="cards-info.js?v=1797329617"></script>
-<script src="lore.js?v=1797329617"></script>
-<script src="relations.js?v=1797329617"></script>
-<script src="custom.js?v=1797329617"></script>
-<script src="card-effects.js?v=1797329617"></script>
-<script src="hp.js?v=1797329617"></script>
-<script src="guide.js?v=1797329617"></script>
-<script src="explains.js?v=1797329617"></script>
-<script src="pinyin.js?v=1797329617"></script>
-<script src="tips.js?v=1797329617"></script>
+<script src="data.js?v=1797329838"></script>
+<script src="cards-info.js?v=1797329838"></script>
+<script src="lore.js?v=1797329838"></script>
+<script src="relations.js?v=1797329838"></script>
+<script src="custom.js?v=1797329838"></script>
+<script src="card-effects.js?v=1797329838"></script>
+<script src="hp.js?v=1797329838"></script>
+<script src="guide.js?v=1797329838"></script>
+<script src="explains.js?v=1797329838"></script>
+<script src="pinyin.js?v=1797329838"></script>
+<script src="tips.js?v=1797329838"></script>
 </head>
 <body>
 <header>
@@ -148,6 +150,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 </header>
 <main id="main"></main>
 <div id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
+<div id="zoom" role="dialog" aria-label="放大的牌面，点任意处关闭"><img alt=""></div>
 <script>
 {
 const D=window.SGS||{generals:[],cards:[],sfx:[]};
@@ -347,7 +350,7 @@ const FX=window.SGS_FX||{};
 function openCardSheet(name,img,pts,sub,voice){
   if(voice){preload(voice.m);preload(voice.f);preload(voice.g)}
   sh.style.setProperty('--c','var(--card)');
-  sh.innerHTML=`<div class="shh">${img?`<img src="${esc(img)}" alt="${esc(name)}">`:`<div class="noart">${esc(name[0])}</div>`}<div><h3>${esc(name)}</h3><p>${esc(sub)}</p><p>牌堆里共 ${pts.length} 张</p></div><button class="x" id="shx" aria-label="关闭">×</button></div>
+  sh.innerHTML=`<div class="shh">${img?`<img class="zm" src="${esc(img)}" alt="${esc(name)}，点击放大">`:`<div class="noart">${esc(name[0])}</div>`}<div><h3>${esc(name)}</h3><p>${esc(sub)}</p><p>牌堆里共 ${pts.length} 张</p></div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${FX[name]?`<p class="cfx"><b>功能</b>${esc(FX[name])}</p>`:''}
   ${LORE.equips[name]&&!voice?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
@@ -375,6 +378,7 @@ main.addEventListener('click',e=>{
 main.addEventListener('input',e=>{if(e.target.id!=='q'||e.isComposing)return;query=e.target.value.trim();renderList()});
 main.addEventListener('compositionend',e=>{if(e.target.id!=='q')return;query=e.target.value.trim();renderList()});
 sheet.addEventListener('click',e=>{
+  if(e.target.closest('img.zm')){zoomImg(e.target.closest('img.zm').src);return}
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
   const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=CARDS.find(x=>x.name===sh.dataset.card);play(c[vb.dataset.v],c.name,[vb]);return}
   const gc=e.target.closest('[data-gc]');if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);stop();
@@ -421,6 +425,8 @@ document.addEventListener('pointerdown',kick,true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(bgmOn)bgmStart()});
 render();
 }
+const zoomEl=document.getElementById('zoom');function zoomImg(src){zoomEl.firstElementChild.src=src;zoomEl.classList.add('on')}
+zoomEl.addEventListener('click',()=>zoomEl.classList.remove('on'));
 </script>
 </body>
 </html>
