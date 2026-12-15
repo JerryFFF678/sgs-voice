@@ -3,7 +3,7 @@
 (function(){
   var S=window.SGS=window.SGS||{generals:[],cards:[],sfx:[]};
   S.generals.unshift({
-    id:"shen_lai",name:"神・赖",f:"shen",pack:"自创",
+    id:"shen_lai",name:"神・赖",f:"shen",pack:"真神",
     skills:[
       {name:"加练",desc:"其他角色的弃牌阶段结束时，你可以用一张手牌替换其本阶段弃置的一张牌。——“诸君歇息，吾独加练。”",
        orig:"在其他玩家的弃牌阶段结束后，你可以用自己的一张手牌替换一张弃牌"},
