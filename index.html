@@ -101,6 +101,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .god{text-align:center;padding:8px 0 24px}.god h2{font-size:40px;color:var(--shen);margin:10px 0 4px}
 .god .gods{margin:0 0 14px;color:var(--mute)}
 .god img{width:min(78vw,340px);height:auto;border-radius:20px;border:4px solid var(--gold);box-shadow:0 0 28px color-mix(in srgb,var(--gold) 60%,transparent);background:#fff}
+.god .godt.godp{font-size:26px;letter-spacing:1px;line-height:1.45}
 .god img.pay{margin-top:34px;width:min(62vw,270px)}
 .god .godt{font:400 34px/1.2 "Ma Shan Zheng",serif;margin:16px 0 4px;letter-spacing:4px}.god .hint{align-self:auto}
 .tapfx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
@@ -269,7 +270,7 @@ function render(){
     return;
   }
   if(cur==='god'){
-    main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><img class="pay" src="img/qingshen_pay.png" alt="香火钱二维码" width="720" height="720"><p class="godt">一元一token</p><p class="hint">香火随缘，概不退款，神不保证显灵</p></div>`;
+    main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><img class="pay" src="img/qingshen_pay.png" alt="香火钱二维码" width="720" height="720"><p class="godt godp">5元解锁赖神pro<br>10元解锁赖神max</p><p class="hint">心诚则灵，钱到更灵</p></div>`;
     return;
   }
   if(cur==='guide'){
