@@ -236,6 +236,15 @@ window.SGS_CARDS={
    "img": "img/cards/eq_guanshifu.jpg"
   },
   {
+   "name": "200斤杠铃",
+   "type": "武器",
+   "note": "真神自创 · 攻击范围 1",
+   "pts": [
+    "♠2"
+   ],
+   "img": "img/cards/eq_200jingangling.jpg"
+  },
+  {
    "name": "青龙偃月刀",
    "type": "武器",
    "note": "攻击范围 3",
