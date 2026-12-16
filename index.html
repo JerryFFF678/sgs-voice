@@ -627,9 +627,9 @@ sheet.addEventListener('click',e=>{
   else if(e.target.id==='shimg'&&g.lines.length){const l=randomLine(g),li=g.lines.indexOf(l);play(lineSrc(g,l),l.text,[groupBtn(g,li),subBtn(li)])}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
-stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;bgm.pause();bgmMark()});
+stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;clearTimeout(shenGap);bgm.pause();bgmMark()});
 // ===== 背景音乐 =====
-const BGM=[['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二']];
+const BGM=[['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二'],['shen','神音循环（神・赖语音随机连播）']];
 const bgmBtn=$('bgmBtn'),bgmMenu=$('bgmMenu'),bgm=new Audio();
 let bgmId=store.get('sgs-bgm','01'),bgmOn=store.get('sgs-bgm-on','1')==='1',bgmVol=+store.get('sgs-bgm-vol','0.35');
 if(!BGM.some(b=>b[0]===bgmId))bgmId='01';
@@ -638,12 +638,41 @@ function duck(on){try{bgm.volume=on?Math.min(bgmVol,0.1):bgmVol}catch(e){}}
 function bgmMark(){bgmBtn.classList.toggle('on',bgmOn&&!bgm.paused)}
 function bgmStart(){
   if(!bgmOn||bgmHalt){bgm.pause();bgmMark();return}
+  if(bgmId==='shen'){
+    // 神音循环：已经在播某条神・赖语音就接着播，否则从洗好的队列里取下一条
+    clearTimeout(shenGap);bgm.loop=false;duck(playing.length>0);
+    if(!shenCur||!bgm.src.endsWith(shenCur)){shenNext();return}
+  }else{
+  clearTimeout(shenGap);shenCur='';
   const src='audio/bgm/'+bgmId+'.mp3';
   if(!bgm.src.endsWith(src))bgm.src=src;
   bgm.loop=bgmId!=='05';duck(playing.length>0);
+  }
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
 bgm.addEventListener('pause',bgmMark);bgm.addEventListener('playing',bgmMark);
+// ===== 神音循环：App 里所有神・赖的声音（武将台词、嘴炮键盘、卡牌神声），每轮重新洗牌，一条接一条循环播 =====
+let shenQ=[],shenCur='',shenGap=0;
+function shenAll(){
+  const a=[],add=x=>{if(x&&typeof x==='string'&&!a.includes(x))a.push(x)};
+  const lai=D.generals.find(g=>g.id==='shen_lai');if(lai)lai.lines.forEach(l=>add(l.audio));
+  (window.SGS_FUN||[]).forEach(x=>add(x.audio));
+  CARDS.forEach(c=>add(c.g));
+  return a;
+}
+function shenNext(){
+  if(!bgmOn||bgmHalt||bgmId!=='shen')return;
+  if(!shenQ.length){
+    shenQ=shenAll();
+    for(let i=shenQ.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shenQ[i],shenQ[j]]=[shenQ[j],shenQ[i]]}
+    if(shenQ.length>1&&shenQ[0]===shenCur)shenQ.push(shenQ.shift()); // 新一轮第一条不和上一条重复
+  }
+  shenCur=shenQ.shift();if(!shenCur)return;
+  bgm.src=shenCur;duck(playing.length>0);
+  const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
+}
+bgm.addEventListener('ended',()=>{if(bgmId==='shen'){clearTimeout(shenGap);shenGap=setTimeout(shenNext,700)}});
+bgm.addEventListener('error',()=>{if(bgmId==='shen'&&bgmOn&&!bgmHalt){clearTimeout(shenGap);shenGap=setTimeout(shenNext,300)}});
 function bgmRender(){
   bgmMenu.innerHTML=`<p>背景音乐</p>`+BGM.map(b=>`<button data-b="${b[0]}" aria-pressed="${bgmOn&&b[0]===bgmId}">${b[1]}</button>`).join('')
   +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button><label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label>`;
@@ -659,7 +688,7 @@ document.addEventListener('click',e=>{if(!bgmMenu.hidden&&!e.target.closest('#bg
 bgmStart();
 const kick=()=>{if(bgmOn&&bgm.paused)bgmStart();document.removeEventListener('pointerdown',kick,true)};
 document.addEventListener('pointerdown',kick,true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(bgmOn)bgmStart()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(shenGap);bgm.pause()}else if(bgmOn)bgmStart()});
 render();
 }
 const zoomEl=document.getElementById('zoom');function zoomImg(src){zoomEl.firstElementChild.src=src;zoomEl.classList.add('on')}
