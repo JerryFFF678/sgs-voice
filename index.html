@@ -57,6 +57,10 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .shh p{margin:0;color:var(--mute);font-size:14px}
 .x{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .lines{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.lg{display:flex;flex-wrap:wrap;gap:6px}.lg>.ln{flex:1;min-width:0}
+.lx{width:44px;border:1px solid var(--line);background:var(--bg);color:var(--c);border-radius:10px;font-size:16px;cursor:pointer}
+.lsub{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding-left:14px;border-left:2px solid var(--line);margin-left:6px}.lsub[hidden]{display:none}
+.ln.sub{min-height:40px;padding-top:7px;padding-bottom:7px;font-size:15px}
 .ln{min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 14px;font:16px/1.4 "Noto Serif SC",serif;text-align:start;cursor:pointer}
 .ln{position:relative;padding-right:46px}.ln .spk{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--c);opacity:.75;pointer-events:none}
 .ln.playing .spk{color:#fff;opacity:1}
@@ -381,6 +385,11 @@ function renderList(){
 const ALT=window.SGS_ALT||{};const altLast={};
 function altOf(g,l){return ALT[g.id+'|'+l.text]||[]}
 function lineSrc(g,l){const a=altOf(g,l);if(!a.length)return l.audio;const p=[l.audio,...a],k=g.id+'|'+l.text;let i=Math.floor(Math.random()*p.length);if(i===altLast[k])i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;altLast[k]=i;return p[i]}
+// 台词按技能分组：每个技能一个按钮，点一下随机一句并把按钮文字换成这句；▾ 展开看全部
+function lineGroups(g){const m=new Map();g.lines.forEach((l,i)=>{const k=l.death?'\u0000死':(l.skill||'');if(!m.has(k))m.set(k,[]);m.get(k).push(i)});return [...m.values()]}
+const grpLast={};
+function groupBtn(g,i){const b=sh.querySelector(`.ln[data-g][data-li~="${i}"]`);if(b){const t=b.querySelector('.lt');if(t)t.textContent=g.lines[i].text}return b}
+function subBtn(i){return sh.querySelector(`.ln.sub[data-l="${i}"]`)}
 function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.length?pool:g.lines;return src[Math.floor(Math.random()*src.length)]}
 const HP=window.SGS_HP||{},EX=window.SGS_EX||{};
 const ZMI='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 15l5.5 5.5M10.5 8v5M8 10.5h5"/></svg>';
@@ -536,11 +545,12 @@ function openSheet(g,tileEl,quiet){
   ${skinHtml(g)}
   ${skHtml(g)}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" ${pAttr(r.g)} alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
-  ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}${altOf(g,l).length?`<i class="vn">${altOf(g,l).length+1}版</i>`:''}${SPK}</button>`).join('')}</div>`
+  ${g.lines.length?`<div class="lines">${lineGroups(g).map((ix,gi)=>{const l=g.lines[ix[0]],many=ix.length>1,vb=i=>altOf(g,g.lines[i]).length?`<i class="vn">${altOf(g,g.lines[i]).length+1}版</i>`:'';
+    return `<div class="lg"><button class="ln${l.death?' death':''}" data-g="${gi}" data-li="${ix.join(' ')}"><b>${esc(l.death?'阵亡':l.skill||'')}</b><span class="lt">${esc(l.text)}</span>${many?`<i class="vn">${ix.length}句</i>`:vb(ix[0])}${SPK}</button>${many?`<button class="lx" data-x="${gi}" aria-expanded="false" aria-label="展开${esc(l.skill||'')}的全部台词">▾</button><div class="lsub" hidden>${ix.map(i=>`<button class="ln sub" data-l="${i}">${esc(g.lines[i].text)}${vb(i)}${SPK}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`
   :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}`;
   sh.dataset.id=g.id;sheet.classList.add('open');
   sh.scrollTop=0;
-  if(g.lines.length&&!quiet){const l=randomLine(g);play(lineSrc(g,l),l.text,[sh.querySelector(`.ln[data-l="${g.lines.indexOf(l)}"]`),tileEl])}
+  if(g.lines.length&&!quiet){const l=randomLine(g),li=g.lines.indexOf(l);play(lineSrc(g,l),l.text,[groupBtn(g,li),subBtn(li),tileEl])}
 }
 const FX=window.SGS_FX||{};
 function openCardSheet(name,img,pts,sub,voice){
@@ -589,8 +599,10 @@ sheet.addEventListener('click',e=>{
   const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
-  if(ln){const l=g.lines[ln.dataset.l];play(lineSrc(g,l),l.text,[ln])}
-  else if(e.target.id==='shimg'&&g.lines.length){const l=randomLine(g);play(lineSrc(g,l),l.text,[sh.querySelector(`.ln[data-l="${g.lines.indexOf(l)}"]`)])}
+  const lx=e.target.closest('.lx');if(lx){const d=lx.nextElementSibling,o=d.hidden;d.hidden=!o;lx.setAttribute('aria-expanded',o);lx.textContent=o?'▴':'▾';return}
+  if(ln&&ln.dataset.g!=null){const ix=ln.dataset.li.split(' ').map(Number),k=g.id+'#'+ln.dataset.g;let j=Math.floor(Math.random()*ix.length);if(ix.length>1&&j===grpLast[k])j=(j+1+Math.floor(Math.random()*(ix.length-1)))%ix.length;grpLast[k]=j;const i=ix[j],l=g.lines[i];play(lineSrc(g,l),l.text,[groupBtn(g,i),subBtn(i)])}
+  else if(ln){const i=+ln.dataset.l,l=g.lines[i];play(lineSrc(g,l),l.text,[ln,groupBtn(g,i)])}
+  else if(e.target.id==='shimg'&&g.lines.length){const l=randomLine(g),li=g.lines.indexOf(l);play(lineSrc(g,l),l.text,[groupBtn(g,li),subBtn(li)])}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;bgm.pause();bgmMark()});
