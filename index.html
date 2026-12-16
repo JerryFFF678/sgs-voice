@@ -197,10 +197,10 @@ const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.
 if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.name==='闪'))+1,0,{name:'桃',img:'img/cards/tao.jpg',g:'audio/cards/00_tao_g.mp3'});
 const CI=window.SGS_CARDS||{deck:{},equips:[]};
 const LORE=window.SGS_LORE||{generals:{},equips:{}};
-// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载失败就退回自带原画
+// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载中先垫自带原画，加载失败就换回自带原画
 const PIC={};
 const pSrc=g=>{if(!(g.id in PIC)){const s=((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>'https://www.sanguosha.cn/storage/uploads/images/'+(x.endsWith('!')?x.slice(0,-1):'skins/'+x)+'.jpg');const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
-const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
+const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" style="background:url(img/${esc(g.id)}.jpg) center/cover" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
 const loreOf=n=>LORE.generals[n.replace('（界）','')]||LORE.generals[n.replace('（界）','').replace(/^神/,'')]||'';
 const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='卧龙诸葛'?'诸葛亮':b};
 const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me?[r[1],r[2]]:r[1]===me?[r[0],r[3]]:null).filter(Boolean).map(([n,t])=>({n,t,g:D.generals.find(x=>pk(x.name)===n&&x.f!=='shen'&&!x.name.startsWith('卧龙'))||D.generals.find(x=>pk(x.name)===n)})).filter(r=>r.g)};
