@@ -109,6 +109,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .god .godt.godp{font-size:26px;letter-spacing:1px;line-height:1.45}
 .god img.pay{margin-top:34px;width:min(62vw,270px)}
 .god .godt{font:400 34px/1.2 "Ma Shan Zheng",serif;margin:16px 0 4px;letter-spacing:4px}.god .hint{align-self:auto}
+.skv{display:flex;gap:6px;margin-top:14px}.skv button{flex:1;padding:7px 0;border:1px solid var(--c);border-radius:8px;background:transparent;color:var(--c);font-size:14px;font-weight:600}.skv button.on{background:var(--c);color:#fff}.skv~.sk{margin-top:8px}.skv~.sk[hidden]{display:none}
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
@@ -489,12 +490,21 @@ function pkClick(e){
   else return false;
   pkUpdate();return true;
 }
+// 技能：有标准版时显示“界限突破 / 标准”切换（文字来自三国杀移动版官网）
+function skList(g,list,pre){return list.map(k=>{const ex=EX[g.id+'|'+pre+k.name];return `<p><b>${esc(k.name)}</b>${esc(k.desc)}${ex?`<span class="ex"><i>大白话</i>${esc(ex)}</span>`:''}</p>`}).join('')}
+function skHtml(g){
+  if(!(g.skills||[]).length)return '';
+  if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
+  const v=store.get('sgs-skv')==='std'?'std':'jie';
+  return `<div class="skv"><button data-skv="jie"${v==='jie'?' class="on"':''}>界限突破</button><button data-skv="std"${v==='std'?' class="on"':''}>标准</button></div>`+
+    `<div class="sk" data-skp="jie"${v==='jie'?'':' hidden'}>${skList(g,g.skills,'')}</div><div class="sk" data-skp="std"${v==='std'?'':' hidden'}>${skList(g,g.skillsStd,'std|')}</div>`;
+}
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
   sh.style.setProperty('--c',facC(g.f));
   sh.innerHTML=`<div class="shh"><span class="shp"><img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
-  ${(g.skills||[]).length?`<div class="sk">${g.skills.map(k=>`<p><b>${esc(k.name)}</b>${esc(k.desc)}${EX[g.id+'|'+k.name]?`<span class="ex"><i>大白话</i>${esc(EX[g.id+'|'+k.name])}</span>`:''}</p>`).join('')}</div>`:''}
+  ${skHtml(g)}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
   ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}${SPK}</button>`).join('')}</div>`
   :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}`;
@@ -541,6 +551,7 @@ sheet.addEventListener('click',e=>{
   const gc=e.target.closest('[data-gc]');if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);stop();
     if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null);return}
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
+  const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
   if(ln){const l=g.lines[ln.dataset.l];play(l.audio,l.text,[ln])}
