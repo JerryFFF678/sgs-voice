@@ -185,6 +185,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="card-voices.js?v=1797408654"></script>
 <script src="equip-voices.js?v=1797408654"></script>
 <script src="voice-alts.js?v=1797408654"></script>
+<script src="more-lines.js"></script>
 <script src="lore.js?v=1797408654"></script>
 <script src="relations.js?v=1797408654"></script>
 <script src="custom.js?v=1797408654"></script>
@@ -210,6 +211,8 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script>
 {
 const D=window.SGS||{generals:[],cards:[],sfx:[]};
+// 其他皮肤的更多台词（more-lines.js）并进各武将，按技能归到同一个按钮里
+{const M=window.SGS_MORE||{};D.generals.forEach(g=>{(M[g.id]||[]).forEach(l=>g.lines.push(l))})}
 const TABS=[
   {id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
   {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'},
@@ -266,6 +269,7 @@ function preload(src){
   const gv=[...bufs.keys()].filter(k=>k.includes('/gv/'));while(gv.length>4)bufs.delete(gv.shift());
   const cv=[...bufs.keys()].filter(k=>k.includes('/cardv/'));while(cv.length>6)bufs.delete(cv.shift());
   const ga=[...bufs.keys()].filter(k=>k.includes('/gva/'));while(ga.length>3)bufs.delete(ga.shift());
+  const gm=[...bufs.keys()].filter(k=>k.includes('/gvm/'));while(gm.length>3)bufs.delete(gm.shift());
 }
 function onset(e,t0,t1){
   if(e.on[t0]!=null)return e.on[t0];
@@ -554,7 +558,7 @@ const skinUrls=g=>((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).
 function skinHtml(g){const u=skinUrls(g);if(!u.length)return '';
   return `<details class="skins"><summary>官网立绘（${u.length}）</summary><div class="skrow">${u.map(s=>`<img loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(s)}" src="${esc(s)}" alt="" onerror="this.remove()">`).join('')}</div></details>`}
 function openSheet(g,tileEl,quiet){
-  if(g.lines[0])preload(g.lines[0].audio);{const a=g.lines.map(l=>altOf(g,l)[0]).find(Boolean);if(a)preload(a)}
+  if(g.lines[0])preload(g.lines[0].audio);{const m=g.lines.find(l=>/\/gvm\//.test(l.audio||''));if(m)preload(m.audio)}{const a=g.lines.map(l=>altOf(g,l)[0]).find(Boolean);if(a)preload(a)}
   sh.style.setProperty('--c',facC(g.f));
   sh.innerHTML=`<div class="shh"><span class="shp"><img ${pAttr(g)} alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
