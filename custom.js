@@ -15,11 +15,11 @@
        orig:"觉醒技，当体力为1时可发动，体力上限变为1（且不可增加），之后每轮可抽4张并不用弃牌，并且每轮有3分钟时间可以询问自己的Agent"}
     ],
     lines:[
-      {skill:"加练",text:"诸君歇息，吾独加练。",audio:"audio/lai/1_jialian.mp3"},
-      {skill:"撸铁",text:"千斤在肩，筋骨自成。",audio:"audio/lai/2_lutie.mp3"},
-      {skill:"刻滑",text:"一刃破雪，万山皆崩。",audio:"audio/lai/3_kehua.mp3"},
-      {skill:"成神",text:"凡躯已尽，神机自现。",audio:"audio/lai/4_chengshen.mp3"},
-      {skill:"阵亡",text:"神机已尽……且容我，再练一组。",audio:"audio/lai/5_zhenwang.mp3",death:true}
+      {skill:"加练",text:"诸君歇息，吾独加练。",audio:"audio/lai/1_jialian_v2.mp3"},
+      {skill:"撸铁",text:"千斤在肩，筋骨自成。",audio:"audio/lai/2_lutie_v2.mp3"},
+      {skill:"刻滑",text:"一刃破雪，万山皆崩。",audio:"audio/lai/3_kehua_v2.mp3"},
+      {skill:"成神",text:"凡躯已尽，神机自现。",audio:"audio/lai/4_chengshen_v2.mp3"},
+      {skill:"阵亡",text:"神机已尽……且容我，再练一组。",audio:"audio/lai/5_zhenwang_v2.mp3",death:true}
     ]
   });
   var L=window.SGS_LORE=window.SGS_LORE||{generals:{},equips:{}};
