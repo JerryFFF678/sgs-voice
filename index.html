@@ -42,6 +42,7 @@ main{max-width:900px;margin:auto;padding:12px 12px 40px}
 h2{font:400 24px/1.1 "Ma Shan Zheng",serif;margin:18px 0 10px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .g{border:0;padding:0;background:var(--c);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:12/17;box-shadow:0 2px 6px #0004}
+img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Ccircle cx='10' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='30' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0.2s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='50' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0.4s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E") center/40px 11px no-repeat}
 .g img{width:100%;height:100%;object-fit:cover;display:block}
 .g span{position:absolute;inset:auto 0 0 0;padding:16px 2px 5px;background:linear-gradient(transparent,#000c);color:#fff;font:700 14px/1.2 "Noto Serif SC",serif;text-align:center}
 .g.playing{outline:4px solid var(--gold);outline-offset:-4px}
@@ -206,10 +207,10 @@ const mPool=c=>c.type?(EV[c.name]||[]):[...(c.m?[['标准',c.m]]:[]),...(CV[c.na
 const lastPick={};
 function pickM(c){const p=mPool(c);if(!p.length)return null;let i=Math.floor(Math.random()*p.length);if(p.length>1&&i===lastPick[c.name])i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;lastPick[c.name]=i;return p[i]}
 const LORE=window.SGS_LORE||{generals:{},equips:{}};
-// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载中先垫自带原画，加载失败就换回自带原画
+// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载中显示三个点，加载失败就换回自带原画
 const PIC={};
 const pSrc=g=>{if(!(g.id in PIC)){const s=((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>'https://www.sanguosha.cn/storage/uploads/images/'+(x.endsWith('!')?x.slice(0,-1):'skins/'+x)+'.jpg');const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
-const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" style="background:url(img/${esc(g.id)}.jpg) center/cover" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
+const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" class="ld" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
 const loreOf=n=>LORE.generals[n.replace('（界）','')]||LORE.generals[n.replace('（界）','').replace(/^神/,'')]||'';
 const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='卧龙诸葛'?'诸葛亮':b};
 const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me?[r[1],r[2]]:r[1]===me?[r[0],r[3]]:null).filter(Boolean).map(([n,t])=>({n,t,g:D.generals.find(x=>pk(x.name)===n&&x.f!=='shen'&&!x.name.startsWith('卧龙'))||D.generals.find(x=>pk(x.name)===n)})).filter(r=>r.g)};
