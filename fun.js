@@ -6,5 +6,6 @@ window.SGS_FUN=[
   {key:"自己人",style:"acc",text:"主公，别开枪，自己人！",audio:"audio/fun/3.mp3"},
   {key:"再烂点",text:"你可以打得再烂一点儿吗？",audio:"audio/fun/4.mp3"},
   {key:"小内",style:"mod",text:"小内，您老悠着点儿！",audio:"audio/fun/5.mp3"},
-  {key:"安乐",text:"风吹鸡蛋壳，牌去人安乐！",audio:"audio/fun/6.mp3"}
+  {key:"安乐",text:"风吹鸡蛋壳，牌去人安乐！",audio:"audio/fun/6.mp3"},
+  {key:"昏君",style:"acc",text:"昏君，昏君呐！",audio:"audio/fun/7.mp3"}
 ];
