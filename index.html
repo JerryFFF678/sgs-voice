@@ -197,6 +197,10 @@ const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.
 if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.name==='闪'))+1,0,{name:'桃',img:'img/cards/tao.jpg',g:'audio/cards/00_tao_g.mp3'});
 const CI=window.SGS_CARDS||{deck:{},equips:[]};
 const LORE=window.SGS_LORE||{generals:{},equips:{}};
+// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载失败就退回自带原画
+const PIC={};
+const pSrc=g=>{if(!(g.id in PIC)){const s=((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>'https://www.sanguosha.cn/storage/uploads/images/'+(x.endsWith('!')?x.slice(0,-1):'skins/'+x)+'.jpg');const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
+const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
 const loreOf=n=>LORE.generals[n.replace('（界）','')]||LORE.generals[n.replace('（界）','').replace(/^神/,'')]||'';
 const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='卧龙诸葛'?'诸葛亮':b};
 const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me?[r[1],r[2]]:r[1]===me?[r[0],r[3]]:null).filter(Boolean).map(([n,t])=>({n,t,g:D.generals.find(x=>pk(x.name)===n&&x.f!=='shen'&&!x.name.startsWith('卧龙'))||D.generals.find(x=>pk(x.name)===n)})).filter(r=>r.g)};
@@ -300,7 +304,7 @@ function speak(text){
 }
 
 function renderTabs(){tabs.innerHTML=TABS.map(t=>`<button role="tab" data-id="${t.id}" style="--c:${t.c}" aria-selected="${t.id===cur}">${t.name}</button>`).join('')}
-function tile(g){return `<button class="g" data-id="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><span>${esc(g.name)}</span></button>`}
+function tile(g){return `<button class="g" data-id="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" ${pAttr(g)} alt=""><span>${esc(g.name)}</span></button>`}
 // 攻略里的名字自动变成链接：武将名跳到武将，【牌名】打开卡牌说明
 const gdNames=D.generals.map(g=>[g.name.replace(/（界）$/,''),g]).sort((a,b)=>b[0].length-a[0].length);
 const gdRe=new RegExp('【([^】]+)】|'+gdNames.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
@@ -314,7 +318,7 @@ function gdThumbs(h,t){
   (h+'\n'+t).replace(gdRe,(m,card)=>{
     const key=card?'c:'+card:m;if(seen.has(key))return m;seen.add(key);
     if(card){const c=CARDS.find(x=>x.name===card)||CI.equips.find(x=>x.name===card);if(c&&c.img)out.push(`<button class="gt" data-gc="${esc(card)}"><img loading="lazy" src="${esc(c.img)}" alt=""><i>${esc(card)}</i></button>`)}
-    else{const g=gdNames.find(x=>x[0]===m)[1];out.push(`<button class="gt" data-go="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><i>${esc(m)}</i></button>`)}
+    else{const g=gdNames.find(x=>x[0]===m)[1];out.push(`<button class="gt" data-go="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" ${pAttr(g)} alt=""><i>${esc(m)}</i></button>`)}
     return m});
   return out.length?`<div class="gts">${out.join('')}</div>`:'';
 }
@@ -431,7 +435,7 @@ function pkScore(g){
     return {g,s,why:j1+(jm.length?jm.join('；')+'。':''),rel,neg:jn};}
   return {g,s,why:s1+(more.length?more.join('；')+'。':''),rel,neg};
 }
-function pkChip(g,extra,attr){return `<button class="pch" ${attr} style="--c:${facC(g.f)}"><img loading="lazy" src="img/${esc(g.id)}.jpg" alt=""><i>${esc(pkName(g))}</i>${extra||''}</button>`}
+function pkChip(g,extra,attr){return `<button class="pch" ${attr} style="--c:${facC(g.f)}"><img loading="lazy" ${pAttr(g)} alt=""><i>${esc(pkName(g))}</i>${extra||''}</button>`}
 function pkGrid(){
   const el=$('pgrid');if(!el)return;
   const gs=D.generals.filter(g=>(PS.f==='all'||g.f===PS.f)&&(!PS.q||g.name.includes(PS.q)));
@@ -509,11 +513,11 @@ function skinHtml(g){const u=skinUrls(g);if(!u.length)return '';
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);
   sh.style.setProperty('--c',facC(g.f));
-  sh.innerHTML=`<div class="shh"><span class="shp"><img src="img/${esc(g.id)}.jpg" alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
+  sh.innerHTML=`<div class="shh"><span class="shp"><img ${pAttr(g)} alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
   ${skinHtml(g)}
   ${skHtml(g)}
-  ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" src="img/${esc(r.g.id)}.jpg" alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
+  ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" ${pAttr(r.g)} alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
   ${g.lines.length?`<div class="lines">${g.lines.map((l,i)=>`<button class="ln${l.death?' death':''}" data-l="${i}"><b>${esc(l.skill||'')}</b>${esc(l.text)}${SPK}</button>`).join('')}</div>`
   :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}`;
   sh.dataset.id=g.id;sheet.classList.add('open');
