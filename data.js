@@ -3,7 +3,7 @@ window.SGS={
  "generals": [
   {
    "id": "wei_jie_caocao",
-   "name": "曹操（界）",
+   "name": "曹操",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -57,7 +57,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_simayi",
-   "name": "司马懿（界）",
+   "name": "司马懿",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -111,7 +111,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_xiahoudun",
-   "name": "夏侯惇（界）",
+   "name": "夏侯惇",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -161,7 +161,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_zhangliao",
-   "name": "张辽（界）",
+   "name": "张辽",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -197,7 +197,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_xuchu",
-   "name": "许褚（界）",
+   "name": "许褚",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -233,7 +233,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_guojia",
-   "name": "郭嘉（界）",
+   "name": "郭嘉",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -287,7 +287,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_zhenji",
-   "name": "甄姬（界）",
+   "name": "甄姬",
    "f": "wei",
    "pack": "标准包",
    "skills": [
@@ -335,7 +335,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_liubei",
-   "name": "刘备（界）",
+   "name": "刘备",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -389,7 +389,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_guanyu",
-   "name": "关羽（界）",
+   "name": "关羽",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -439,7 +439,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_zhangfei",
-   "name": "张飞（界）",
+   "name": "张飞",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -489,7 +489,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_zhugeliang",
-   "name": "诸葛亮（界）",
+   "name": "诸葛亮",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -537,7 +537,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_zhaoyun",
-   "name": "赵云（界）",
+   "name": "赵云",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -587,7 +587,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_machao",
-   "name": "马超（界）",
+   "name": "马超",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -631,7 +631,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_huangyueying",
-   "name": "黄月英（界）",
+   "name": "黄月英",
    "f": "shu",
    "pack": "标准包",
    "skills": [
@@ -685,7 +685,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_sunquan",
-   "name": "孙权（界）",
+   "name": "孙权",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -739,7 +739,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_ganning",
-   "name": "甘宁（界）",
+   "name": "甘宁",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -789,7 +789,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_lvmeng",
-   "name": "吕蒙（界）",
+   "name": "吕蒙",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -859,7 +859,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_huanggai",
-   "name": "黄盖（界）",
+   "name": "黄盖",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -909,7 +909,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_zhouyu",
-   "name": "周瑜（界）",
+   "name": "周瑜",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -963,7 +963,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_daqiao",
-   "name": "大乔（界）",
+   "name": "大乔",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -1017,7 +1017,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_luxun",
-   "name": "陆逊（界）",
+   "name": "陆逊",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -1071,7 +1071,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_sunshangxiang",
-   "name": "孙尚香（界）",
+   "name": "孙尚香",
    "f": "wu",
    "pack": "标准包",
    "skills": [
@@ -1125,7 +1125,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_huatuo",
-   "name": "华佗（界）",
+   "name": "华佗",
    "f": "qun",
    "pack": "标准包",
    "skills": [
@@ -1189,7 +1189,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_lvbu",
-   "name": "吕布（界）",
+   "name": "吕布",
    "f": "qun",
    "pack": "标准包",
    "skills": [
@@ -1244,7 +1244,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_diaochan",
-   "name": "貂蝉（界）",
+   "name": "貂蝉",
    "f": "qun",
    "pack": "标准包",
    "skills": [
@@ -1298,7 +1298,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_huaxiong",
-   "name": "华雄（界）",
+   "name": "华雄",
    "f": "qun",
    "pack": "标准包",
    "skills": [
@@ -1344,7 +1344,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_xiahouyuan",
-   "name": "夏侯渊（界）",
+   "name": "夏侯渊",
    "f": "wei",
    "pack": "风",
    "skills": [
@@ -1390,7 +1390,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_caoren",
-   "name": "曹仁（界）",
+   "name": "曹仁",
    "f": "wei",
    "pack": "风",
    "skills": [
@@ -1440,7 +1440,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_huangzhong",
-   "name": "黄忠（界）",
+   "name": "黄忠",
    "f": "shu",
    "pack": "风",
    "skills": [
@@ -1476,7 +1476,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_weiyan",
-   "name": "魏延（界）",
+   "name": "魏延",
    "f": "shu",
    "pack": "风",
    "skills": [
@@ -1526,7 +1526,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_xiaoqiao",
-   "name": "小乔（界）",
+   "name": "小乔",
    "f": "wu",
    "pack": "风",
    "skills": [
@@ -1590,7 +1590,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_zhoutai",
-   "name": "周泰（界）",
+   "name": "周泰",
    "f": "wu",
    "pack": "风",
    "skills": [
@@ -1640,7 +1640,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_zhangjiao",
-   "name": "张角（界）",
+   "name": "张角",
    "f": "qun",
    "pack": "风",
    "skills": [
@@ -1712,7 +1712,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_yuji",
-   "name": "于吉（界）",
+   "name": "于吉",
    "f": "qun",
    "pack": "风",
    "skills": [
@@ -1846,7 +1846,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_dianwei",
-   "name": "典韦（界）",
+   "name": "典韦",
    "f": "wei",
    "pack": "火",
    "skills": [
@@ -1892,7 +1892,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_xunyu",
-   "name": "荀彧（界）",
+   "name": "荀彧",
    "f": "wei",
    "pack": "火",
    "skills": [
@@ -1946,7 +1946,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_pangtong",
-   "name": "庞统（界）",
+   "name": "庞统",
    "f": "shu",
    "pack": "火",
    "skills": [
@@ -2000,7 +2000,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_wolongzhuge",
-   "name": "卧龙诸葛（界）",
+   "name": "卧龙诸葛",
    "f": "shu",
    "pack": "火",
    "skills": [
@@ -2112,7 +2112,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_pangde",
-   "name": "庞德（界）",
+   "name": "庞德",
    "f": "qun",
    "pack": "火",
    "skills": [
@@ -2156,7 +2156,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_yuanshao",
-   "name": "袁绍（界）",
+   "name": "袁绍",
    "f": "qun",
    "pack": "火",
    "skills": [
@@ -2210,7 +2210,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_yanliangwenchou",
-   "name": "颜良文丑（界）",
+   "name": "颜良文丑",
    "f": "qun",
    "pack": "火",
    "skills": [
@@ -2348,7 +2348,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_xuhuang",
-   "name": "徐晃（界）",
+   "name": "徐晃",
    "f": "wei",
    "pack": "林",
    "skills": [
@@ -2398,7 +2398,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_caopi",
-   "name": "曹丕（界）",
+   "name": "曹丕",
    "f": "wei",
    "pack": "林",
    "skills": [
@@ -2470,7 +2470,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_menghuo",
-   "name": "孟获（界）",
+   "name": "孟获",
    "f": "shu",
    "pack": "林",
    "skills": [
@@ -2524,7 +2524,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_zhurong",
-   "name": "祝融（界）",
+   "name": "祝融",
    "f": "shu",
    "pack": "林",
    "skills": [
@@ -2588,7 +2588,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_sunjian",
-   "name": "孙坚（界）",
+   "name": "孙坚",
    "f": "wu",
    "pack": "林",
    "skills": [
@@ -2682,7 +2682,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_dongzhuo",
-   "name": "董卓（界）",
+   "name": "董卓",
    "f": "qun",
    "pack": "林",
    "skills": [
@@ -3006,7 +3006,7 @@ window.SGS={
   },
   {
    "id": "wei_jie_dengai",
-   "name": "邓艾（界）",
+   "name": "邓艾",
    "f": "wei",
    "pack": "山",
    "skills": [
@@ -3070,7 +3070,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_jiangwei",
-   "name": "姜维（界）",
+   "name": "姜维",
    "f": "shu",
    "pack": "山",
    "skills": [
@@ -3134,7 +3134,7 @@ window.SGS={
   },
   {
    "id": "shu_jie_liuchan",
-   "name": "刘禅（界）",
+   "name": "刘禅",
    "f": "shu",
    "pack": "山",
    "skills": [
@@ -3226,7 +3226,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_sunce",
-   "name": "孙策（界）",
+   "name": "孙策",
    "f": "wu",
    "pack": "山",
    "skills": [
@@ -3298,7 +3298,7 @@ window.SGS={
   },
   {
    "id": "wu_jie_zhangzhaozhanghong",
-   "name": "张昭张纮（界）",
+   "name": "张昭张纮",
    "f": "wu",
    "pack": "山",
    "skills": [
@@ -3352,7 +3352,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_zuoci",
-   "name": "左慈（界）",
+   "name": "左慈",
    "f": "qun",
    "pack": "山",
    "skills": [
@@ -3406,7 +3406,7 @@ window.SGS={
   },
   {
    "id": "qun_jie_caiwenji",
-   "name": "蔡文姬（界）",
+   "name": "蔡文姬",
    "f": "qun",
    "pack": "山",
    "skills": [
