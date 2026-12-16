@@ -132,6 +132,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .skv{display:flex;gap:6px;margin-top:14px}.skv button{flex:1;padding:7px 0;border:1px solid var(--c);border-radius:8px;background:transparent;color:var(--c);font-size:14px;font-weight:600}.skv button.on{background:var(--c);color:#fff}.skv~.sk{margin-top:8px}.skv~.sk[hidden]{display:none}
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
 .sk [data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent}.skico{display:inline-block;margin:0 6px 0 -2px;color:var(--c);vertical-align:-3px;opacity:.8}.skico .spk{width:17px;height:17px}.sk p.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.sk .ex.playing{box-shadow:inset 0 0 0 1.5px var(--c)}.sk .playing>.skico{opacity:1}
+.cfx[data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}.cfx.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.cfx.playing>.skico{opacity:1}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
@@ -583,7 +584,7 @@ function openCardSheet(name,img,pts,sub,voice){
   if(voice){preload(voice.m);preload(voice.f);preload(voice.g);mPool(voice).forEach(x=>preload(x[1]))}
   sh.style.setProperty('--c','var(--card)');
   sh.innerHTML=`<div class="shh">${img?`<span class="shp"><img class="zm" src="${esc(img)}" alt="${esc(name)}，点击放大">${ZMI}</span>`:`<div class="noart">${esc(name[0])}</div>`}<div><h3>${esc(name)}</h3><p>${esc(sub)}</p><p>牌堆里共 ${pts.length} 张</p></div><button class="x" id="shx" aria-label="关闭">×</button></div>
-  ${FX[name]?`<p class="cfx"><b>功能</b>${esc(FX[name])}</p>`:''}
+  ${FX[name]?`<p class="cfx"${skA(SKV['fx:'+name])}><b>功能</b>${SKV['fx:'+name]?SKI:''}${esc(FX[name])}</p>`:''}
   ${LORE.equips[name]&&(!voice||voice.type)?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
   ${pts.some(x=>x.includes('(EX)'))?'<p class="hint">标 EX 的是 EX 扩展里的牌，只用标准版加军争时没有这张。</p>':''}
@@ -624,7 +625,7 @@ sheet.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
   const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
-  const ska=e.target.closest('.sk .ex,.sk p');if(ska&&ska.dataset.ska){play(ska.dataset.ska,[...ska.childNodes].filter(n=>!(n.classList&&n.classList.contains('ex'))).map(n=>n.textContent).join(''),[ska]);return}
+  const ska=e.target.closest('.sk .ex,.sk p,.cfx');if(ska&&ska.dataset.ska){play(ska.dataset.ska,[...ska.childNodes].filter(n=>!(n.classList&&n.classList.contains('ex'))).map(n=>n.textContent).join(''),[ska]);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
   const lx=e.target.closest('.lx');if(lx){const d=lx.nextElementSibling,o=d.hidden;d.hidden=!o;lx.setAttribute('aria-expanded',o);lx.textContent=o?'▴':'▾';return}
