@@ -166,6 +166,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="data.js?v=1797396713"></script>
 <script src="cards-info.js?v=1797396713"></script>
 <script src="card-voices.js?v=1797396713"></script>
+<script src="equip-voices.js"></script>
 <script src="lore.js?v=1797396713"></script>
 <script src="relations.js?v=1797396713"></script>
 <script src="custom.js?v=1797396713"></script>
@@ -200,7 +201,8 @@ if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.n
 const CI=window.SGS_CARDS||{deck:{},equips:[]};
 // 武将版卡牌语音（card-voices.js）：男声 = 原来那条 + 各武将的版本，点卡牌随机一条，弹窗里可以指定武将
 const CV=window.SGS_CV||{};
-const mPool=c=>[...(c.m?[['标准',c.m]]:[]),...(CV[c.name]||[])];
+const EV=window.SGS_EV||{};
+const mPool=c=>c.type?(EV[c.name]||[]):[...(c.m?[['标准',c.m]]:[]),...(CV[c.name]||[])];
 const lastPick={};
 function pickM(c){const p=mPool(c);if(!p.length)return null;let i=Math.floor(Math.random()*p.length);if(p.length>1&&i===lastPick[c.name])i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;lastPick[c.name]=i;return p[i]}
 const LORE=window.SGS_LORE||{generals:{},equips:{}};
@@ -538,11 +540,11 @@ function openCardSheet(name,img,pts,sub,voice){
   sh.style.setProperty('--c','var(--card)');
   sh.innerHTML=`<div class="shh">${img?`<span class="shp"><img class="zm" src="${esc(img)}" alt="${esc(name)}，点击放大">${ZMI}</span>`:`<div class="noart">${esc(name[0])}</div>`}<div><h3>${esc(name)}</h3><p>${esc(sub)}</p><p>牌堆里共 ${pts.length} 张</p></div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${FX[name]?`<p class="cfx"><b>功能</b>${esc(FX[name])}</p>`:''}
-  ${LORE.equips[name]&&!voice?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
+  ${LORE.equips[name]&&(!voice||voice.type)?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
   ${pts.some(x=>x.includes('(EX)'))?'<p class="hint">标 EX 的是 EX 扩展里的牌，只用标准版加军争时没有这张。</p>':''}
-  ${voice?`<div class="lines">${mPool(voice).length?'<button class="ln" data-v="m"><b>男声</b>'+(mPool(voice).length>1?'随机一位武将':'播放语音')+SPK+'</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音'+SPK+'</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音'+SPK+'</button>':''}</div>
-  ${mPool(voice).length>1?`<p class="hint cvh">男声 · 选一位武将的声音（${mPool(voice).length}）</p><div class="cvg">${mPool(voice).map((x,i)=>`<button class="ln" data-cv="${i}">${esc(x[0])}${SPK}</button>`).join('')}</div>`:''}`:''}`;
+  ${voice?`<div class="lines">${mPool(voice).length?'<button class="ln" data-v="m"><b>'+(voice.type?'语音':'男声')+'</b>'+(mPool(voice).length>1?'随机一位武将':'播放语音')+SPK+'</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音'+SPK+'</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音'+SPK+'</button>':''}</div>
+  ${mPool(voice).length>1?`<p class="hint cvh">${voice.type?'武将语音':'男声'} · 选一位武将的声音（${mPool(voice).length}）</p><div class="cvg">${mPool(voice).map((x,i)=>`<button class="ln" data-cv="${i}">${esc(x[0])}${SPK}</button>`).join('')}</div>`:''}`:''}`;
   sh.dataset.id='';sh.dataset.card=voice?name:'';sheet.classList.add('open');
 }
 function closeSheet(){sheet.classList.remove('open');stop()}
@@ -554,12 +556,12 @@ main.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]'),gc=e.target.closest('[data-gc]');
   if(go){openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);
-    if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null);return}
+    if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null);return}
   if(t){openSheet(D.generals.find(g=>g.id===t.dataset.id),t)}
   else if(chip){pack=chip.dataset.p;store.set('sgs-pack',pack);query='';render()}
   else if(sx){sex=sx.dataset.sex;store.set('sgs-sex',sex);render()}
   else if(e.target.closest('[data-ci]')){const c=CARDS[e.target.closest('[data-ci]').dataset.ci];openCardSheet(c.name,c.img,CI.deck[c.name],'卡牌',c)}
-  else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];play(EQ_SFX,'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null)}
+  else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];const v=pickM(q);play(v?v[1]:EQ_SFX,v?q.name:'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null)}
   else if(cb){const c=CARDS[cb.dataset.c],v=sex==='m'&&pickM(c);if(v)play(v[1],c.name,[cb]);else play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
 });
@@ -568,11 +570,12 @@ main.addEventListener('compositionend',e=>{if(e.target.id==='pq'){PS.q=e.target.
 sheet.addEventListener('click',e=>{
   if(e.target.closest('img.zm')){zoomImg(e.target.closest('img.zm').src);return}
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
-  const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=CARDS.find(x=>x.name===sh.dataset.card),v=vb.dataset.v==='m'&&pickM(c);
+  const cardOf=n=>CARDS.find(x=>x.name===n)||CI.equips.find(x=>x.name===n);
+  const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=cardOf(sh.dataset.card),v=vb.dataset.v==='m'&&pickM(c);
     if(v){play(v[1],c.name,[vb,sh.querySelector(`[data-cv="${mPool(c).indexOf(v)}"]`)]);return}play(c[vb.dataset.v],c.name,[vb]);return}
-  const cvb=e.target.closest('[data-cv]');if(cvb&&sh.dataset.card){const c=CARDS.find(x=>x.name===sh.dataset.card),v=mPool(c)[cvb.dataset.cv];if(v)play(v[1],c.name,[cvb]);return}
+  const cvb=e.target.closest('[data-cv]');if(cvb&&sh.dataset.card){const c=cardOf(sh.dataset.card),v=mPool(c)[cvb.dataset.cv];if(v)play(v[1],c.name,[cvb]);return}
   const gc=e.target.closest('[data-gc]');if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);stop();
-    if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),null);return}
+    if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null);return}
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
   const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
