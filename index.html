@@ -131,6 +131,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .god .godt{font:400 34px/1.2 "Ma Shan Zheng",serif;margin:16px 0 4px;letter-spacing:4px}.god .hint{align-self:auto}
 .skv{display:flex;gap:6px;margin-top:14px}.skv button{flex:1;padding:7px 0;border:1px solid var(--c);border-radius:8px;background:transparent;color:var(--c);font-size:14px;font-weight:600}.skv button.on{background:var(--c);color:#fff}.skv~.sk{margin-top:8px}.skv~.sk[hidden]{display:none}
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
+.sk [data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent}.skico{display:inline-block;margin:0 6px 0 -2px;color:var(--c);vertical-align:-3px;opacity:.8}.skico .spk{width:17px;height:17px}.sk p.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.sk .ex.playing{box-shadow:inset 0 0 0 1.5px var(--c)}.sk .playing>.skico{opacity:1}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
@@ -193,6 +194,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="card-effects.js?v=1797430198"></script>
 <script src="hp.js?v=1797430198"></script>
 <script src="guide.js?v=1797430198"></script>
+<script src="skill-voices.js?v=1"></script>
 <script src="explains.js?v=1797430198"></script>
 <script src="pinyin.js?v=1797430198"></script>
 <script src="tips.js?v=1797430198"></script>
@@ -273,6 +275,7 @@ function preload(src){
   const cv=[...bufs.keys()].filter(k=>k.includes('/cardv/'));while(cv.length>6)bufs.delete(cv.shift());
   const ga=[...bufs.keys()].filter(k=>k.includes('/gva/'));while(ga.length>3)bufs.delete(ga.shift());
   const gm=[...bufs.keys()].filter(k=>k.includes('/gvm/'));while(gm.length>3)bufs.delete(gm.shift());
+  const sk=[...bufs.keys()].filter(k=>k.includes('/skv/'));while(sk.length>3)bufs.delete(sk.shift());
 }
 function onset(e,t0,t1){
   if(e.on[t0]!=null)return e.on[t0];
@@ -414,7 +417,7 @@ const grpLast={};
 function groupBtn(g,i){const b=sh.querySelector(`.ln[data-g][data-li~="${i}"]`);if(b){const t=b.querySelector('.lt');if(t)t.textContent=g.lines[i].text}return b}
 function subBtn(i){return sh.querySelector(`.ln.sub[data-l="${i}"]`)}
 function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.length?pool:g.lines;return src[Math.floor(Math.random()*src.length)]}
-const HP=window.SGS_HP||{},EX=window.SGS_EX||{};
+const HP=window.SGS_HP||{},EX=window.SGS_EX||{},SKV=window.SGS_SKV||{};
 const ZMI='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 15l5.5 5.5M10.5 8v5M8 10.5h5"/></svg>';
 const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
@@ -547,7 +550,9 @@ function pkClick(e){
   pkUpdate();return true;
 }
 // 技能：有标准版时显示“界限突破 / 标准”切换（文字来自三国杀移动版官网）
-function skList(g,list,pre){return list.map(k=>{const ex=EX[g.id+'|'+pre+k.name];return `<p><b>${esc(k.name)}</b>${esc(k.desc)}${ex?`<span class="ex"><i>大白话</i>${esc(ex)}</span>`:''}</p>`}).join('')}
+// 神・赖朗读（skill-voices.js）：点技能那一行或大白话那一段就播放，名字/标签后面有个小喇叭
+const SKI=`<span class="skico">${SPK}</span>`,skA=f=>f?` data-ska="audio/skv/${f}.mp3"`:'';
+function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${esc(k.desc)}${ex?`<span class="ex"${skA(xa)}><i>大白话</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
 function skHtml(g){
   if(!(g.skills||[]).length)return '';
   if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
@@ -619,6 +624,7 @@ sheet.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
   const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
+  const ska=e.target.closest('.sk .ex,.sk p');if(ska&&ska.dataset.ska){play(ska.dataset.ska,[...ska.childNodes].filter(n=>!(n.classList&&n.classList.contains('ex'))).map(n=>n.textContent).join(''),[ska]);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
   const lx=e.target.closest('.lx');if(lx){const d=lx.nextElementSibling,o=d.hidden;d.hidden=!o;lx.setAttribute('aria-expanded',o);lx.textContent=o?'▴':'▾';return}
