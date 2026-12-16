@@ -229,9 +229,11 @@ const mPool=c=>c.type?(EV[c.name]||[]):[...(c.m?[['标准',c.m]]:[]),...(CV[c.na
 const lastPick={};
 function pickM(c){const p=mPool(c);if(!p.length)return null;let i=Math.floor(Math.random()*p.length);if(p.length>1&&i===lastPick[c.name])i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;lastPick[c.name]=i;return p[i]}
 const LORE=window.SGS_LORE||{generals:{},equips:{}};
-// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；官网图加载中显示三个点，加载失败就换回自带原画
+// 官网立绘已下载到 img/skins/<编号>.webp（编号末尾带 ! 的存成 i<编号>.webp），不再从官网加载
+const skinUrls=g=>((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>'img/skins/'+(x.endsWith('!')?'i'+x.slice(0,-1):x)+'.webp');
+// 每次打开页面，每个武将随机用一张立绘（自带原画 + 官网立绘），这次打开期间保持不变；立绘加载中显示三个点，加载失败就换回自带原画
 const PIC={};
-const pSrc=g=>{if(!(g.id in PIC)){const s=((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>'https://www.sanguosha.cn/storage/uploads/images/'+(x.endsWith('!')?x.slice(0,-1):'skins/'+x)+'.jpg');const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
+const pSrc=g=>{if(!(g.id in PIC)){const s=skinUrls(g);const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
 const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" class="ld" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
 const loreOf=n=>LORE.generals[n.replace('（界）','')]||LORE.generals[n.replace('（界）','').replace(/^神/,'')]||'';
 const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='卧龙诸葛'?'诸葛亮':b};
@@ -554,8 +556,6 @@ function skHtml(g){
     `<div class="sk" data-skp="jie"${v==='jie'?'':' hidden'}>${skList(g,g.skills,'')}</div><div class="sk" data-skp="std"${v==='std'?'':' hidden'}>${skList(g,g.skillsStd,'std|')}</div>`;
 }
 // 官网立绘（skins.js），横向滑动，点开放大
-const SKIN_BASE='https://www.sanguosha.cn/storage/uploads/images/';
-const skinUrls=g=>((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).map(x=>SKIN_BASE+(x.endsWith('!')?x.slice(0,-1):'skins/'+x)+'.jpg');
 function skinHtml(g){const u=skinUrls(g);if(!u.length)return '';
   return `<details class="skins"><summary>官网立绘（${u.length}）</summary><div class="skrow">${u.map(s=>`<img loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(s)}" src="${esc(s)}" alt="" onerror="this.remove()">`).join('')}</div></details>`}
 function openSheet(g,tileEl,quiet){
