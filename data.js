@@ -3808,6 +3808,66 @@ window.SGS={
    "g": "击杀播报",
    "name": "医术高超",
    "src": "audio/sfx/bb12.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "一破 卧龙出山",
+   "src": "audio/sfx/bb01_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "双连 一战成名",
+   "src": "audio/sfx/bb02_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "三连 举世皆惊",
+   "src": "audio/sfx/bb03_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "四连 天下无敌",
+   "src": "audio/sfx/bb04_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "五连 诛天灭地",
+   "src": "audio/sfx/bb05_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "六连 诛天灭地",
+   "src": "audio/sfx/bb06_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "七连 诛天灭地",
+   "src": "audio/sfx/bb07_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "无双 万军取首",
+   "src": "audio/sfx/bb08_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "癫狂屠戮",
+   "src": "audio/sfx/bb09_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "疯狂杀戮",
+   "src": "audio/sfx/bb10_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "妙手回春",
+   "src": "audio/sfx/bb11_g.mp3"
+  },
+  {
+   "g": "击杀播报 · 神声",
+   "name": "医术高超",
+   "src": "audio/sfx/bb12_g.mp3"
   }
  ]
 };

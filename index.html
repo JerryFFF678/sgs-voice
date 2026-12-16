@@ -651,13 +651,14 @@ function bgmStart(){
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
 bgm.addEventListener('pause',bgmMark);bgm.addEventListener('playing',bgmMark);
-// ===== 神音循环：App 里所有神・赖的声音（武将台词、嘴炮键盘、卡牌神声），每轮重新洗牌，一条接一条循环播 =====
+// ===== 神音循环：App 里所有神・赖的声音（武将台词、嘴炮键盘、卡牌神声、击杀播报神声），每轮重新洗牌，一条接一条循环播 =====
 let shenQ=[],shenCur='',shenGap=0;
 function shenAll(){
   const a=[],add=x=>{if(x&&typeof x==='string'&&!a.includes(x))a.push(x)};
   const lai=D.generals.find(g=>g.id==='shen_lai');if(lai)lai.lines.forEach(l=>add(l.audio));
   (window.SGS_FUN||[]).forEach(x=>add(x.audio));
   CARDS.forEach(c=>add(c.g));
+  (D.sfx||[]).forEach(s=>{if(String(s.g).includes('神声'))add(s.src)});
   return a;
 }
 function shenNext(){
