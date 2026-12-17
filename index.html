@@ -191,6 +191,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="equip-voices.js?v=1797482547"></script>
 <script src="voice-alts.js?v=1797482547"></script>
 <script src="more-lines.js?v=1797482547"></script>
+<script src="story-voices.js"></script>
 <script src="lore.js?v=1797482547"></script>
 <script src="relations.js?v=1797482547"></script>
 <script src="custom.js?v=1797482547"></script>
@@ -666,7 +667,8 @@ bgm.addEventListener('pause',bgmMark);bgm.addEventListener('playing',bgmMark);
 // ===== 神音纯享：App 里所有神・赖的声音（武将台词、嘴炮键盘、卡牌神声、击杀播报神声），每轮重新洗牌，一条接一条循环播 =====
 let shenQ=[],shenCur='',shenGap=0,shenMode='';
 // 神说三国：神・赖朗读的武将、装备典故（skill-voices.js 里 lg:/le: 开头的键），随机连播
-function storyAll(){return [...new Set(Object.keys(SKV).filter(k=>/^l[ge]:/.test(k)).map(k=>'audio/skv/'+SKV[k]+'.mp3'))]}
+// 有长版讲稿（story-voices.js，按 魏 蜀 吴 群 装备 排好）就用长版，否则用面板里的短版典故
+function storyAll(){const S=window.SGS_STORY;return S&&S.length?S.map(x=>'audio/story/'+x[1]+'.mp3'):[...new Set(Object.keys(SKV).filter(k=>/^l[ge]:/.test(k)).map(k=>'audio/skv/'+SKV[k]+'.mp3'))]}
 function shenAll(){
   const a=[],add=x=>{if(x&&typeof x==='string'&&!a.includes(x))a.push(x)};
   const lai=D.generals.find(g=>g.id==='shen_lai');if(lai)lai.lines.forEach(l=>add(l.audio));
@@ -679,8 +681,12 @@ function shenNext(){
   if(!bgmOn||bgmHalt||(bgmId!=='shen'&&bgmId!=='story'))return;
   if(shenMode!==bgmId){shenMode=bgmId;shenQ=[]}
   if(!shenQ.length){
-    shenQ=bgmId==='story'?storyAll():shenAll();
+    if(bgmId==='story'){ // 神说三国：每次随机挑一位武将或一件装备开始，然后按势力顺序往下讲，讲完一圈接着从头
+      const l=storyAll(),i=Math.floor(Math.random()*l.length);shenQ=l.slice(i).concat(l.slice(0,i));
+    }else{
+    shenQ=shenAll();
     for(let i=shenQ.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shenQ[i],shenQ[j]]=[shenQ[j],shenQ[i]]}
+    }
     if(shenQ.length>1&&shenQ[0]===shenCur)shenQ.push(shenQ.shift()); // 新一轮第一条不和上一条重复
   }
   shenCur=shenQ.shift();if(!shenCur)return;
@@ -696,6 +702,7 @@ function bgmRender(){
 bgmBtn.addEventListener('click',()=>{const open=bgmMenu.hidden;bgmMenu.hidden=!open;bgmBtn.setAttribute('aria-expanded',open);if(open)bgmRender()});
 bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
   bgmHalt=false;
+  if(b.dataset.b==='story'){shenQ=[];shenCur=''} // 每点一次「神说三国」都换一个随机起点
   if(b.dataset.b==='off'){bgmOn=false}else{bgmOn=true;bgmId=b.dataset.b;store.set('sgs-bgm',bgmId)}
   store.set('sgs-bgm-on',bgmOn?'1':'0');bgmStart();bgmRender()});
 bgmMenu.addEventListener('input',e=>{if(e.target.id!=='bgmVol')return;bgmVol=+e.target.value;store.set('sgs-bgm-vol',bgmVol);duck(playing.length>0)});
