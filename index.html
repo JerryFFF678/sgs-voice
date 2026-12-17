@@ -230,6 +230,7 @@ const CI=window.SGS_CARDS||{deck:{},equips:[]};
 // 武将版卡牌语音（card-voices.js）：男声 = 原来那条 + 各武将的版本，点卡牌随机一条，弹窗里可以指定武将
 const CV=window.SGS_CV||{};
 const EV=window.SGS_EV||{};
+const EQN=window.SGS_EQN||{};
 const mPool=c=>c.type?(EV[c.name]||[]):[...(c.m?[['标准',c.m]]:[]),...(CV[c.name]||[])];
 const lastPick={};
 function pickM(c){const p=mPool(c);if(!p.length)return null;let i=Math.floor(Math.random()*p.length);if(p.length>1&&i===lastPick[c.name])i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;lastPick[c.name]=i;return p[i]}
@@ -609,7 +610,7 @@ main.addEventListener('click',e=>{
   else if(chip){pack=chip.dataset.p;store.set('sgs-pack',pack);query='';render()}
   else if(sx){sex=sx.dataset.sex;store.set('sgs-sex',sex);render()}
   else if(e.target.closest('[data-ci]')){const c=CARDS[e.target.closest('[data-ci]').dataset.ci];openCardSheet(c.name,c.img,CI.deck[c.name],'卡牌',c)}
-  else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];const v=pickM(q);play(v?v[1]:EQ_SFX,v?q.name:'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null)}
+  else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];const v=pickM(q);play(v?v[1]:(EQN[q.name]||EQ_SFX),v?q.name:'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null)}
   else if(cb){const c=CARDS[cb.dataset.c],v=sex==='m'&&pickM(c);if(v)play(v[1],c.name,[cb]);else play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
   else if(e.target.closest('[data-k]')){const kb=e.target.closest('[data-k]'),x=(window.SGS_FUN||[])[kb.dataset.k];if(x)play(x.audio,x.text,[kb])}
