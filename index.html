@@ -551,9 +551,9 @@ function pkClick(e){
   pkUpdate();return true;
 }
 // 技能：有标准版时显示“界限突破 / 标准”切换（文字来自三国杀移动版官网）
-// 神・赖朗读（skill-voices.js）：点技能那一行或大白话那一段就播放，名字/标签后面有个小喇叭
+// 神・赖朗读（skill-voices.js）：点技能那一行或神谕（大白话解读）那一段就播放，名字/标签后面有个小喇叭
 const SKI=`<span class="skico">${SPK}</span>`,skA=f=>f?` data-ska="audio/skv/${f}.mp3"`:'';
-function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${esc(k.desc)}${ex?`<span class="ex"${skA(xa)}><i>大白话</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
+function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${esc(k.desc)}${ex?`<span class="ex"${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
 function skHtml(g){
   if(!(g.skills||[]).length)return '';
   if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
