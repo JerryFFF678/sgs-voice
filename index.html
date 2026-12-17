@@ -133,6 +133,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
 .sk [data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent}.skico{display:inline-block;margin:0 6px 0 -2px;color:var(--c);vertical-align:-3px;opacity:.8}.skico .spk{width:17px;height:17px}.sk p.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.sk .ex.playing{box-shadow:inset 0 0 0 1.5px var(--c)}.sk .playing>.skico{opacity:1}
 .cfx[data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}.cfx.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.cfx.playing>.skico{opacity:1}
+.lore[data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent}.lore.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.lore.playing>.skico{opacity:1}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
@@ -239,6 +240,7 @@ const skinUrls=g=>((window.SGS_SKINS||{})[g.id]||'').split(',').filter(Boolean).
 const PIC={};
 const pSrc=g=>{if(!(g.id in PIC)){const s=skinUrls(g);const pool=['img/'+g.id+'.jpg',...s];PIC[g.id]=pool[Math.floor(Math.random()*pool.length)]}return PIC[g.id]};
 const pAttr=g=>`src="${esc(pSrc(g))}" referrerpolicy="no-referrer" class="ld" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'"`;
+const loreKey=n=>[n.replace('（界）',''),n.replace('（界）','').replace(/^神/,'')].find(k=>LORE.generals[k])||'';
 const loreOf=n=>LORE.generals[n.replace('（界）','')]||LORE.generals[n.replace('（界）','').replace(/^神/,'')]||'';
 const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='卧龙诸葛'?'诸葛亮':b};
 const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me?[r[1],r[2]]:r[1]===me?[r[0],r[3]]:null).filter(Boolean).map(([n,t])=>({n,t,g:D.generals.find(x=>pk(x.name)===n&&x.f!=='shen'&&!x.name.startsWith('卧龙'))||D.generals.find(x=>pk(x.name)===n)})).filter(r=>r.g)};
@@ -569,7 +571,7 @@ function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);{const m=g.lines.find(l=>/\/gvm\//.test(l.audio||''));if(m)preload(m.audio)}{const a=g.lines.map(l=>altOf(g,l)[0]).find(Boolean);if(a)preload(a)}
   sh.style.setProperty('--c',facC(g.f));
   sh.innerHTML=`<div class="shh"><span class="shp"><img ${pAttr(g)} alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
-  ${loreOf(g.name)?`<p class="lore">${esc(loreOf(g.name))}</p>`:''}
+  ${loreOf(g.name)?`<p class="lore"${skA(SKV['lg:'+loreKey(g.name)])}>${SKV['lg:'+loreKey(g.name)]?SKI:''}${esc(loreOf(g.name))}</p>`:''}
   ${skinHtml(g)}
   ${skHtml(g)}
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" ${pAttr(r.g)} alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
@@ -586,7 +588,7 @@ function openCardSheet(name,img,pts,sub,voice){
   sh.style.setProperty('--c','var(--card)');
   sh.innerHTML=`<div class="shh">${img?`<span class="shp"><img class="zm" src="${esc(img)}" alt="${esc(name)}，点击放大">${ZMI}</span>`:`<div class="noart">${esc(name[0])}</div>`}<div><h3>${esc(name)}</h3><p>${esc(sub)}</p><p>牌堆里共 ${pts.length} 张</p></div><button class="x" id="shx" aria-label="关闭">×</button></div>
   ${FX[name]?`<p class="cfx"${skA(SKV['fx:'+name])}><b>功能</b>${SKV['fx:'+name]?SKI:''}${esc(FX[name])}</p>`:''}
-  ${LORE.equips[name]&&(!voice||voice.type)?`<p class="lore">${esc(LORE.equips[name])}</p>`:''}
+  ${LORE.equips[name]&&(!voice||voice.type)?`<p class="lore"${skA(SKV['le:'+name])}>${SKV['le:'+name]?SKI:''}${esc(LORE.equips[name])}</p>`:''}
   <div class="pts">${ptsHtml(pts)}</div>
   ${pts.some(x=>x.includes('(EX)'))?'<p class="hint">标 EX 的是 EX 扩展里的牌，只用标准版加军争时没有这张。</p>':''}
   ${voice?`<div class="lines">${mPool(voice).length?'<button class="ln" data-v="m"><b>'+(voice.type?'语音':'男声')+'</b>'+(mPool(voice).length>1?'随机一位武将':'播放语音')+SPK+'</button>':''}${voice.f?'<button class="ln" data-v="f"><b>女声</b>播放语音'+SPK+'</button>':''}${voice.g?'<button class="ln" data-v="g"><b>神声</b>播放语音'+SPK+'</button>':''}</div>
@@ -627,7 +629,7 @@ sheet.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true);return}
   const zm=e.target.closest('[data-zoom]');if(zm){zoomImg(zm.dataset.zoom);return}
   const sv=e.target.closest('[data-skv]');if(sv){const v=sv.dataset.skv;store.set('sgs-skv',v);sh.querySelectorAll('[data-skv]').forEach(b=>b.classList.toggle('on',b.dataset.skv===v));sh.querySelectorAll('[data-skp]').forEach(d=>d.hidden=d.dataset.skp!==v);return}
-  const ska=e.target.closest('.sk .ex,.sk p,.cfx');if(ska&&ska.dataset.ska){play(ska.dataset.ska,[...ska.childNodes].filter(n=>!(n.classList&&n.classList.contains('ex'))).map(n=>n.textContent).join(''),[ska]);return}
+  const ska=e.target.closest('.sk .ex,.sk p,.cfx,.lore');if(ska&&ska.dataset.ska){play(ska.dataset.ska,[...ska.childNodes].filter(n=>!(n.classList&&n.classList.contains('ex'))).map(n=>n.textContent).join(''),[ska]);return}
   const g=D.generals.find(x=>x.id===sh.dataset.id);if(!g)return;
   const ln=e.target.closest('.ln');
   const lx=e.target.closest('.lx');if(lx){const d=lx.nextElementSibling,o=d.hidden;d.hidden=!o;lx.setAttribute('aria-expanded',o);lx.textContent=o?'▴':'▾';return}
