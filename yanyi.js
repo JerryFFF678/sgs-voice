@@ -463,7 +463,8 @@ window.SGS_YANYI=[
 "控制着皇帝，用皇帝的名义来号令各地诸侯。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy06.mp3"
 },
 {
 "n": 7,
@@ -527,7 +528,8 @@ window.SGS_YANYI=[
 "伸长脖子接受刑罚，形容视死如归。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy07.mp3"
 },
 {
 "n": 8,
@@ -597,7 +599,8 @@ window.SGS_YANYI=[
 "把老虎放回山林，比喻放走敌人，留下后患。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy08.mp3"
 },
 {
 "n": 9,
@@ -667,7 +670,8 @@ window.SGS_YANYI=[
 "关羽一路闯过五道关口、斩杀六员守将。后来比喻克服重重困难。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy09.mp3"
 },
 {
 "n": 10,
@@ -738,7 +742,8 @@ window.SGS_YANYI=[
 "表面宽厚，内心猜忌。田丰用它形容袁绍。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy10.mp3"
 }
 ]
 },
