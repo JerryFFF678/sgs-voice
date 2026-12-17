@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .gd summary{font:400 24px/1.2 "Ma Shan Zheng",serif;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}
 .gd summary small{font:400 13px/1 system-ui,sans-serif;color:var(--mute)}
 .gd .hint{margin:0 0 6px}
-.gi{border-top:1px solid var(--line);padding:12px 0}.gi h4{margin:0 0 4px;font-size:16px;line-height:1.5}.gi p{margin:0;font-size:15px;line-height:1.7}
+.gi{border-top:1px solid var(--line);padding:12px 0}.gi h4{margin:0 0 4px;font-size:16px;line-height:1.5}.gi p{margin:0;font-size:15px;line-height:1.7;white-space:pre-line}
 .gts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .gt{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;width:54px;cursor:pointer;display:block;text-align:center}
 .gt img{width:54px;aspect-ratio:12/17;object-fit:cover;border-radius:6px;border:2px solid var(--c,var(--card));display:block}
@@ -148,6 +148,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
+.tip.duo ul{margin:6px 0 0;padding-left:1.2em}.tip.duo li{font-size:15px;line-height:1.65;margin:4px 0}.duos{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.duos span{border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--mute)}.duos b{color:var(--c);font-size:15px;margin-left:3px}
 .tip h4{margin:0 0 6px;font:400 22px/1.2 "Ma Shan Zheng",serif;color:var(--c)}
 .tip .tr{padding:8px 0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;border-top:1px solid var(--line)}
 .tip .tr>b{color:var(--mute);font-weight:700;font-size:13px;line-height:1.9}.tip .tr .gts{margin-top:8px}.tip p.hint{margin:0;padding:6px 0 0}
@@ -215,6 +216,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="explains.js?v=1797506715"></script>
 <script src="pinyin.js?v=1797506715"></script>
 <script src="tips.js?v=1797506715"></script>
+<script src="duoduo.js"></script>
 <script src="pick.js?v=1797506715"></script>
 <script src="skins.js?v=1797506715"></script>
 <script src="fun.js?v=1797506715"></script>
@@ -417,7 +419,7 @@ function render(){
   if(cur==='yanyi'){yyRender();return}
   if(cur==='pick'){pkRender();return}
   if(cur==='guide'){
-    const G=window.SGS_GUIDE||[];
+    const G=(window.SGS_GUIDE||[]).slice();{const d=duoSection();if(d)G.splice(1,0,d)}
     main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t,x])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,x?t+'\n'+x:t)}</div>`).join('')}</details>`).join('');
     return;
   }
@@ -452,6 +454,17 @@ const ZMI='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidd
 const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
 const TIPS=window.SGS_TIPS||{},TIP_LABELS=['适合身份','克制','怕谁','装备','打法'];
+const DUO=window.SGS_DUO||{g:{}},DUO_L=['主公','忠臣','反贼','内奸','综合'];
+const duoS=a=>a.map((x,i)=>x==null?'':`<span>${DUO_L[i]}<b>${x}</b></span>`).join('');
+function duoHtml(g){
+  const d=DUO.g[g.name.replace(/（界）$/,'')];if(!d)return '';
+  return `<div class="tip duo"><h4>视频攻略 · 多多君评分</h4><div class="duos">${duoS(d[0])}</div><ul>${d[1].map(x=>`<li>${gdLink(x)}</li>`).join('')}</ul><p class="hint">${esc(DUO.note||'')}来源：${esc(DUO.src||'')}</p></div>`;
+}
+function duoSection(){
+  const e=Object.entries(DUO.g);if(!e.length)return null;
+  e.sort((a,b)=>b[1][0][4]-a[1][0][4]);
+  return {title:'视频攻略：标准包武将评分',intro:`${DUO.src||''}。按综合分从高到低排。${DUO.note||''}`,items:e.map(([n,[sc,pts]])=>[`${n} · 综合 ${sc[4]} 分`,sc.slice(0,4).map((x,i)=>x==null?'':`${DUO_L[i]} ${x}`).filter(Boolean).join(' / ')+'\n'+pts.join('\n')])};
+}
 function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
   return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${t.map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
@@ -603,7 +616,7 @@ function openSheet(g,tileEl,quiet){
   ${relOf(g).length?`<details class="rel"><summary>人物关系（${relOf(g).length}）</summary>${relOf(g).map(r=>`<button data-go="${esc(r.g.id)}" style="--c:${facC(r.g.f)}"><img loading="lazy" ${pAttr(r.g)} alt=""><span><b>${esc(r.n)}</b>${esc(r.t)}</span></button>`).join('')}</details>`:''}
   ${g.lines.length?`<div class="lines">${lineGroups(g).map((ix,gi)=>{const l=g.lines[ix[0]],many=ix.length>1,vb=i=>altOf(g,g.lines[i]).length?`<i class="vn">${altOf(g,g.lines[i]).length+1}版</i>`:'';
     return `<div class="lg"><button class="ln${l.death?' death':''}" data-g="${gi}" data-li="${ix.join(' ')}"><b>${esc(l.death?'阵亡':l.skill||'')}</b><span class="lt">${esc(l.text)}</span>${many?`<i class="vn">${ix.length}句</i>`:vb(ix[0])}${SPK}</button>${many?`<button class="lx" data-x="${gi}" aria-expanded="false" aria-label="展开${esc(l.skill||'')}的全部台词">▾</button><div class="lsub" hidden>${ix.map(i=>`<button class="ln sub" data-l="${i}">${esc(g.lines[i].text)}${vb(i)}${SPK}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`
-  :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}`;
+  :`<div class="todo">这位武将的语音还没加进来。等语音文件准备好，放进去就会出现台词按钮。</div>`}${tipHtml(g)}${duoHtml(g)}`;
   sh.dataset.id=g.id;sheet.classList.add('open');
   sh.scrollTop=0;
   if(g.lines.length&&!quiet){const l=randomLine(g),li=g.lines.indexOf(l);play(lineSrc(g,l),l.text,[groupBtn(g,li),subBtn(li),tileEl])}
