@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>三国杀语音板</title>
-<meta name="claude:search" content="一个手机上用的三国杀语音板。按魏、蜀、吴、群、神势力和扩展包列出武将原画，点武将弹出台词按钮，点哪句播哪句；另有杀、闪、决斗等卡牌语音（男女声）和击杀播报音效。深色木纹风格，像一块桌游音效按钮板。">
+<title>ASMR三国杀纯享版</title>
+<meta name="claude:search" content="ASMR三国杀纯享版：一个手机上用的三国杀语音板。按魏、蜀、吴、群、神势力和扩展包列出武将原画，点武将弹出台词按钮，点哪句播哪句；另有杀、闪、决斗等卡牌语音（男女声）和击杀播报音效。深色木纹风格，像一块桌游音效按钮板。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -29,7 +29,7 @@ h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
 #bgmMenu button[aria-pressed=true]{background:var(--gold);color:#1d140d;font-weight:700}
 #bgmMenu label{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;color:#c9b391}#bgmMenu input{flex:1;accent-color:var(--gold)}
 h1 img{height:52px;width:auto;display:block;margin:-6px 0}
-.logo{position:relative;display:inline-block}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}
+.logo{position:relative;display:inline-flex;align-items:center;gap:4px}.logo b{font-weight:400;background:linear-gradient(#fff3c4,#e6b24a 55%,#b9772a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #5a1f0a);white-space:nowrap}.logo .asmr{font:800 clamp(12px,3.6vw,17px)/1 system-ui,sans-serif;letter-spacing:.5px}.logo .cx{font-size:clamp(17px,5.4vw,28px)}.logo img{height:clamp(38px,11vw,52px)}.logo small{left:auto!important;right:0;bottom:-9px!important}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}
 nav{display:flex;gap:4px;max-width:900px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
 nav button{flex:1 0 auto;min-width:48px;height:46px;border:0;border-radius:10px 10px 0 0;font:700 17px "Noto Serif SC",serif;color:#f4e7cf;background:#3a2b1d;cursor:pointer;opacity:.75;padding:0 10px}
 nav button[aria-selected=true]{opacity:1;background:var(--c);box-shadow:inset 0 3px 0 #fff4}
@@ -207,7 +207,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 </head>
 <body>
 <header>
-  <div class="top"><h1><span class="logo"><img src="img/logo.png" alt="三国杀语音板" width="560" height="257"><small>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button></div>
+  <div class="top"><h1><span class="logo"><b class="asmr">ASMR</b><img src="img/logo.png" alt="三国杀" width="560" height="257"><b class="cx">纯享版</b><small>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button></div>
   <div id="bgmMenu" hidden></div>
   <nav id="tabs" role="tablist"></nav>
 </header>
