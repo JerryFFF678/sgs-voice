@@ -114,6 +114,7 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .kb button.playing .top{background:radial-gradient(120% 90% at 50% 30%,#ffe9a8,#f0c75a)}.kb button.playing b,.kb button.playing small{color:#2b1d05}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .yyl{display:grid;gap:8px;margin:0 0 18px}.yyi{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--shen);border-radius:10px;padding:10px 12px;cursor:pointer}.yyi b{display:block;font:400 20px/1.3 "Ma Shan Zheng",serif}.yyi small{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}.yyi span{display:block;font-size:14px;line-height:1.6}.yyi.off{opacity:.5;cursor:default;border-left-color:var(--line)}
+.yyr{display:flex;gap:8px;margin:0 0 16px}.yyr .yyc{margin:0;flex:1;width:auto;min-width:0}.yyr .yyre{flex:0 0 auto;padding:0 16px;background:none;border:2px solid var(--shen);color:var(--shen);letter-spacing:1px;font-size:15px}
 .yyc{display:block;width:100%;min-height:48px;margin:0 0 16px;border:0;border-radius:24px;background:var(--shen);color:#fff;font:700 17px/1 "Noto Serif SC",serif;letter-spacing:2px;cursor:pointer}
 .yyv h2{font:400 32px/1.2 "Ma Shan Zheng",serif;margin:2px 0 12px}.yyb{font:inherit;background:none;border:0;color:var(--shen);font-weight:700;padding:8px 0;cursor:pointer}
 .yyt{font-size:17px;line-height:1.95}.yyt h3{font:400 24px/1.3 "Ma Shan Zheng",serif;color:var(--shen);margin:26px 0 6px;clear:both}.yyt p{margin:0 0 14px;text-indent:2em}.yyt .gl{text-indent:0}
@@ -639,7 +640,7 @@ function yyRender(){
     return pics.join('')+`<p>${yyNote(gdLink(t),e.notes)}</p>`}).join('');
   const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
   main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2>`
-  +(e.audio?`<button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
+  +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
   +`<div class="yyt">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
 }
 // 文字版：成语可点看解释，生僻字/多音字加拼音（每集的 notes：{py:{字或词:拼音}, idioms:{成语:[拼音,解释]}}）
@@ -657,6 +658,14 @@ function yyIdiom(b){document.querySelectorAll('.yybub').forEach(x=>x.remove());
   d.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
   const below=r.bottom+8+d.offsetHeight<innerHeight;d.style.top=(below?r.bottom+8:r.top-8-d.offsetHeight)+scrollY+'px'}
 document.addEventListener('click',e=>{if(!e.target.closest('.yyid,.yybub'))document.querySelectorAll('.yybub').forEach(x=>x.remove())});
+// 从头播放：这一集回到 0 秒重新开始
+function yyRestart(n){
+  const e=yyEp(n);if(!e||!e.audio)return;
+  store.set('sgs-yy-ep',String(n));store.set('sgs-yy-t','0');
+  if(bgm.src.endsWith(e.audio))bgm.currentTime=0;
+  bgmOn=true;bgmHalt=false;bgmId='yy:'+n;store.set('sgs-bgm',bgmId);store.set('sgs-bgm-on','1');bgmStart();
+  if(bgm.src.endsWith(e.audio)){bgm.currentTime=0;bgm.play().catch(()=>{})}
+}
 function yyPlay(n){
   const e=yyEp(n);if(!e||!e.audio)return;
   if(bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio)){bgm.pause();bgmHalt=true;bgmMark();return}
@@ -664,8 +673,8 @@ function yyPlay(n){
 }
 main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
-  const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay]');
-  if(yb){if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
+  const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre]');
+  if(yb){if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
     yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
   if(cur==='pick'&&!e.target.closest('[data-go],[data-gc]')&&pkClick(e))return;
   const t=e.target.closest('.g'),chip=e.target.closest('.chip'),cb=e.target.closest('.cb'),sx=e.target.closest('[data-sex]'),fx=e.target.closest('[data-s]');
