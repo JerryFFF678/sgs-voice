@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
-.tip.duo ul{margin:6px 0 0;padding-left:1.2em}.tip.duo li{font-size:15px;line-height:1.65;margin:4px 0}.duos{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.duos span{border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--mute)}.duos b{color:var(--c);font-size:15px;margin-left:3px}
+.tip.duo ul{margin:6px 0 0;padding-left:1.2em}.tip.duo li{font-size:15px;line-height:1.65;margin:4px 0}.duos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 2px}.duos small{color:var(--mute);font-size:12px}.jxt{background:var(--t);color:#fff;border-radius:8px;padding:2px 12px;font:400 20px/1.3 "Ma Shan Zheng",serif}
 .tip h4{margin:0 0 6px;font:400 22px/1.2 "Ma Shan Zheng",serif;color:var(--c)}
 .tip .tr{padding:8px 0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;border-top:1px solid var(--line)}
 .tip .tr>b{color:var(--mute);font-weight:700;font-size:13px;line-height:1.9}.tip .tr .gts{margin-top:8px}.tip p.hint{margin:0;padding:6px 0 0}
@@ -216,6 +216,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="explains.js?v=1797520657"></script>
 <script src="pinyin.js?v=1797520657"></script>
 <script src="tips.js?v=1797520657"></script>
+<script src="jxpj.js"></script>
 <script src="pick.js?v=1797520657"></script>
 <script src="skins.js?v=1797520657"></script>
 <script src="fun.js?v=1797520657"></script>
@@ -453,16 +454,16 @@ const ZMI='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidd
 const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
 const TIPS=window.SGS_TIPS||{},TIP_LABELS=['适合身份','克制','怕谁','装备','打法'];
-const DUO=window.SGS_DUO||{g:{}},DUO_L=['主公','忠臣','反贼','内奸','综合'];
-const duoS=a=>a.map((x,i)=>x==null?'':`<span>${DUO_L[i]}<b>${x}</b></span>`).join('');
+const JX=window.SGS_JXPJ||{g:{}},JX_T=JX.tiers||[],JX_C={'夯':'#c0392b','顶尖':'#e67e22','大众化':'#c9a227','NPC':'#7f8c8d','拉完了':'#555'};
+const jxBadge=t=>`<span class="jxt" style="--t:${JX_C[t]||'#888'}">${esc(t)}</span>`;
 function duoHtml(g){
-  const d=DUO.g[g.name.replace(/（界）$/,'')];if(!d)return '';
-  return `<div class="tip duo"><h4>视频攻略 · 多多君评分</h4><div class="duos">${duoS(d[0])}</div><ul>${d[1].map(x=>`<li>${gdLink(x)}</li>`).join('')}</ul><p class="hint">${esc(DUO.note||'')}来源：${esc(DUO.src||'')}</p></div>`;
+  const d=JX.g[g.name.replace(/（界）$/,'')];if(!d)return '';
+  return `<div class="tip duo"><h4>界限突破锐评 · 从夯到拉</h4><div class="duos">${jxBadge(d[1])}<small>档位从高到低：${JX_T.join(' › ')}</small></div><ul>${d[2].map(x=>`<li>${gdLink(x)}</li>`).join('')}</ul><p class="hint">${esc(JX.note||'')}来源：${esc(JX.by||'')}《${esc(JX.title||'')}》${esc(d[0])}将篇（B站 ${esc((JX.videos||{})[d[0]]||'')}）。</p></div>`;
 }
 function duoSection(){
-  const e=Object.entries(DUO.g);if(!e.length)return null;
-  e.sort((a,b)=>b[1][0][4]-a[1][0][4]);
-  return {title:'视频攻略：标准包武将评分',intro:`${DUO.src||''}。按综合分从高到低排。${DUO.note||''}`,items:e.map(([n,[sc,pts]])=>[`${n} · 综合 ${sc[4]} 分`,sc.slice(0,4).map((x,i)=>x==null?'':`${DUO_L[i]} ${x}`).filter(Boolean).join(' / ')+'\n'+pts.join('\n')])};
+  const e=Object.entries(JX.g);if(!e.length)return null;
+  const F=['魏','蜀','吴','群'];e.sort((a,b)=>F.indexOf(a[1][0])-F.indexOf(b[1][0])||JX_T.indexOf(a[1][1])-JX_T.indexOf(b[1][1]));
+  return {title:'视频攻略：界限突破从夯到拉',intro:`${JX.by||''}《${JX.title||''}》魏蜀吴群四期的整理，按势力、档位排。档位从高到低：${JX_T.join('、')}。${JX.note||''}`,items:e.map(([n,[f,t,pts]])=>[`${f} · ${n}（界） · ${t}`,pts.join('\n')])};
 }
 function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
