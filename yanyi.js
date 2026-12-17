@@ -1289,7 +1289,8 @@ window.SGS_YANYI=[
 "说话傲慢无礼。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy17.mp3"
 },
 {
 "n": 18,
@@ -1354,7 +1355,8 @@ window.SGS_YANYI=[
 "根据才能的大小来安排职位。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy18.mp3"
 },
 {
 "n": 19,
@@ -1422,7 +1424,8 @@ window.SGS_YANYI=[
 "名称或名声和实际相符。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy19.mp3"
 },
 {
 "n": 20,
@@ -1498,7 +1501,8 @@ window.SGS_YANYI=[
 "鸡肋吃起来没肉，扔了又可惜。比喻意义不大、又舍不得放弃的事。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy20.mp3"
 },
 {
 "n": 21,
@@ -1589,7 +1593,8 @@ window.SGS_YANYI=[
 "玉可以打碎，却改变不了它的洁白。比喻宁死不改变气节。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy21.mp3"
 }
 ]
 },
