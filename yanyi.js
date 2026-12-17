@@ -822,7 +822,8 @@ window.SGS_YANYI=[
 "危险过去了，心里还在害怕。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy11.mp3"
 },
 {
 "n": 12,
@@ -899,7 +900,8 @@ window.SGS_YANYI=[
 "像狗和马那样为主人奔走效力，是表示甘愿效劳的谦辞。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy12.mp3"
 },
 {
 "n": 13,
@@ -968,7 +970,8 @@ window.SGS_YANYI=[
 "军队打了败仗，像山倒塌一样不可收拾。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy13.mp3"
 },
 {
 "n": 14,
@@ -1048,7 +1051,8 @@ window.SGS_YANYI=[
 "皮肉都裂开了，形容伤势很重。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy14.mp3"
 },
 {
 "n": 15,
@@ -1135,7 +1139,8 @@ window.SGS_YANYI=[
 "情义像山一样重。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy15.mp3"
 },
 {
 "n": 16,
@@ -1210,7 +1215,8 @@ window.SGS_YANYI=[
 "形容骂得非常厉害。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy16.mp3"
 }
 ]
 },
