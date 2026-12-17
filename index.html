@@ -641,7 +641,7 @@ sheet.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
 stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;clearTimeout(shenGap);bgm.pause();bgmMark()});
 // ===== 背景音乐 =====
-const BGM=[['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二'],['shen','神音纯享'],['story','神说三国']];
+const BGM=[['story','神说三国'],['shen','神音纯享'],['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二']];
 const bgmBtn=$('bgmBtn'),bgmMenu=$('bgmMenu'),bgm=new Audio();
 let bgmId=store.get('sgs-bgm','01'),bgmOn=store.get('sgs-bgm-on','1')==='1',bgmVol=+store.get('sgs-bgm-vol','0.35');
 if(!BGM.some(b=>b[0]===bgmId))bgmId='01';
