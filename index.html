@@ -236,7 +236,7 @@ const D=window.SGS||{generals:[],cards:[],sfx:[]};
 const FACS=[{id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
   {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'}];
 const TABS=[{id:'wj',name:'武将',c:'var(--shen)'},
-  {id:'card',name:'卡牌',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'fun',name:'嘴炮',c:'var(--shen)'},{id:'yanyi',name:'演义',c:'var(--shen)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
+  {id:'card',name:'卡牌',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'fun',name:'嘴炮',c:'var(--shen)'},{id:'yanyi',name:'说书',c:'var(--shen)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
 const cardKey=c=>((c.m||c.f||'').match(/\/\d+_(.+)_[mf]\.mp3$/)||[])[1];
 const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.g||(c.m?c.m.replace(/_m\.mp3$/,'_g.mp3'):undefined)}));
 if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.name==='闪'))+1,0,{name:'桃',img:'img/cards/tao.jpg',g:'audio/cards/00_tao_g.mp3'});
