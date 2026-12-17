@@ -139,6 +139,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .tip h4{margin:0 0 6px;font:400 22px/1.2 "Ma Shan Zheng",serif;color:var(--c)}
 .tip .tr{padding:8px 0;font-size:15px;line-height:1.65;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;border-top:1px solid var(--line)}
 .tip .tr>b{color:var(--mute);font-weight:700;font-size:13px;line-height:1.9}.tip .tr .gts{margin-top:8px}.tip p.hint{margin:0;padding:6px 0 0}
+.askgod{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px}.askgod span{color:var(--mute)}.godbtn{font:400 20px/1 "Ma Shan Zheng",serif;letter-spacing:2px;padding:9px 18px;border:0;border-radius:999px;background:var(--shen);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #zoom{position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%;width:min(100%,calc((100vh - 32px)*320/436));border-radius:14px;box-shadow:0 10px 40px #000}
 .shh img.zm{cursor:zoom-in}
 .tapfx{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
@@ -425,7 +426,7 @@ function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min
 const TIPS=window.SGS_TIPS||{},TIP_LABELS=['适合身份','克制','怕谁','装备','打法'];
 function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
-  return `<div class="tip"><h4>简明攻略</h4>${t.map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}<p class="hint">经验之谈，仅供参考。</p></div>`;
+  return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${t.map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
 }
 // ===== 选将助手：按人数、身份、主公武将，给手里的候选武将排序并说理由 =====
 const PICK=window.SGS_PICK||{};
@@ -616,6 +617,7 @@ main.addEventListener('compositionend',e=>{if(e.target.id==='pq'){PS.q=e.target.
 sheet.addEventListener('click',e=>{
   if(e.target.closest('img.zm')){zoomImg(e.target.closest('img.zm').src);return}
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
+  if(e.target.closest('[data-godgo]')){closeSheet();const b=tabs.querySelector('[data-id="god"]');if(b)b.click();return}
   const cardOf=n=>CARDS.find(x=>x.name===n)||CI.equips.find(x=>x.name===n);
   const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=cardOf(sh.dataset.card),v=vb.dataset.v==='m'&&pickM(c);
     if(v){play(v[1],c.name,[vb,sh.querySelector(`[data-cv="${mPool(c).indexOf(v)}"]`)]);return}play(c[vb.dataset.v],c.name,[vb]);return}
