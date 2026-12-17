@@ -27,6 +27,7 @@ h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
 #bgmMenu p{margin:4px 8px 6px;font-size:13px;color:#c9b391}
 #bgmMenu button{display:block;width:100%;min-height:44px;text-align:start;border:0;border-radius:8px;background:none;color:#f4e7cf;font:15px "Noto Serif SC",serif;padding:8px 10px;cursor:pointer}
 #bgmMenu button[aria-pressed=true]{background:var(--gold);color:#1d140d;font-weight:700}
+#bgmMenu{max-height:calc(100vh - 80px);overflow:auto}#bgmMenu details{border-bottom:1px solid #4a3926;margin-bottom:4px}#bgmMenu summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;cursor:pointer;list-style:none;color:#e8c97a;font:600 15px "Noto Serif SC",serif}#bgmMenu summary::-webkit-details-marker{display:none}#bgmMenu summary::after{content:'▾';margin-left:auto;transition:transform .2s}#bgmMenu details:not([open]) summary::after{transform:rotate(-90deg)}#bgmMenu summary em{font:400 12px system-ui,sans-serif;color:#c9b391;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bgmMenu details button{padding-left:22px}
 #bgmMenu label{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;color:#c9b391}#bgmMenu input{flex:1;accent-color:var(--gold)}
 h1 img{height:52px;width:auto;display:block;margin:-6px 0}
 .logo{position:relative;display:inline-block}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}
@@ -695,9 +696,15 @@ function shenNext(){
 }
 bgm.addEventListener('ended',()=>{if(bgmId==='shen'||bgmId==='story'){clearTimeout(shenGap);shenGap=setTimeout(shenNext,bgmId==='story'?1500:700)}});
 bgm.addEventListener('error',()=>{if((bgmId==='shen'||bgmId==='story')&&bgmOn&&!bgmHalt){clearTimeout(shenGap);shenGap=setTimeout(shenNext,300)}});
+// 背景音乐菜单分组折叠（下拉式）；当前在播的那组默认展开，其余点组名再展开
+const BGM_GROUPS=[['神・赖',['story','shen']],['游戏配乐',['01','02','03','04','05','06','07']]];
+const bgmOpen={};
 function bgmRender(){
-  bgmMenu.innerHTML=`<p>背景音乐</p>`+BGM.map(b=>`<button data-b="${b[0]}" aria-pressed="${bgmOn&&b[0]===bgmId}">${b[1]}</button>`).join('')
+  const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
+  bgmMenu.innerHTML='<p>背景音乐</p>'+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
+    return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}</button>`).join('')+'</details>'}).join('')
   +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button><label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label>`;
+  bgmMenu.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{bgmOpen[d.dataset.g]=!d.open}));
 }
 bgmBtn.addEventListener('click',()=>{const open=bgmMenu.hidden;bgmMenu.hidden=!open;bgmBtn.setAttribute('aria-expanded',open);if(open)bgmRender()});
 bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
