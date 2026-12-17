@@ -167,7 +167,8 @@ window.SGS_YANYI=[
 "风里带着血腥味，雨里夹着血，形容残酷的杀戮和动荡的时局。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy01.mp3"
 },
 {
 "n": 2,
