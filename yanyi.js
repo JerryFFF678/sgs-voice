@@ -1679,7 +1679,8 @@ window.SGS_YANYI=[
 "名义正当，道理也讲得通。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy22.mp3"
 },
 {
 "n": 23,
@@ -1752,7 +1753,8 @@ window.SGS_YANYI=[
 "沙子飞扬，石头滚动，形容风极大。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy23.mp3"
 },
 {
 "n": 24,
@@ -1836,7 +1838,8 @@ window.SGS_YANYI=[
 "感激别人的恩德。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy24.mp3"
 },
 {
 "n": 25,
@@ -1924,7 +1927,8 @@ window.SGS_YANYI=[
 "事情快要成功的时候却失败了。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy25.mp3"
 },
 {
 "n": 26,
@@ -2014,7 +2018,8 @@ window.SGS_YANYI=[
 "出兵还没获胜，自己就先死了。杜甫悼念诸葛亮的诗句。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy26.mp3"
 }
 ]
 },
@@ -2099,7 +2104,8 @@ window.SGS_YANYI=[
 "衣钵是和尚的袈裟和饭碗，代代相传。指继承老师学问或事业的人。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy27.mp3"
 },
 {
 "n": 28,
@@ -2167,7 +2173,8 @@ window.SGS_YANYI=[
 "古代用来代替人受罚的羊，比喻代人受过的人。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy28.mp3"
 },
 {
 "n": 29,
@@ -2245,7 +2252,8 @@ window.SGS_YANYI=[
 "死得有价值、有意义。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy29.mp3"
 },
 {
 "n": 30,
@@ -2333,7 +2341,8 @@ window.SGS_YANYI=[
 "天下分裂久了必然统一，统一久了又会分裂。《三国演义》的开篇第一句。"
 ]
 }
-}
+},
+"audio": "audio/yanyi/yy30.mp3"
 }
 ]
 }
