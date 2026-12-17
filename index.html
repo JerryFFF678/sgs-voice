@@ -112,6 +112,12 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .kb button:last-child:nth-child(3n+1){grid-column:1/-1;height:72px}.kb button:last-child:nth-child(3n+2){grid-column:span 2}
 .kb button.playing .top{background:radial-gradient(120% 90% at 50% 30%,#ffe9a8,#f0c75a)}.kb button.playing b,.kb button.playing small{color:#2b1d05}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.yyl{display:grid;gap:8px;margin:0 0 18px}.yyi{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--shen);border-radius:10px;padding:10px 12px;cursor:pointer}.yyi b{display:block;font:400 20px/1.3 "Ma Shan Zheng",serif}.yyi small{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}.yyi span{display:block;font-size:14px;line-height:1.6}.yyi.off{opacity:.5;cursor:default;border-left-color:var(--line)}
+.yyc{display:block;width:100%;min-height:48px;margin:0 0 16px;border:0;border-radius:24px;background:var(--shen);color:#fff;font:700 17px/1 "Noto Serif SC",serif;letter-spacing:2px;cursor:pointer}
+.yyv h2{font:400 32px/1.2 "Ma Shan Zheng",serif;margin:2px 0 12px}.yyb{font:inherit;background:none;border:0;color:var(--shen);font-weight:700;padding:8px 0;cursor:pointer}
+.yyt{font-size:17px;line-height:1.95}.yyt h3{font:400 24px/1.3 "Ma Shan Zheng",serif;color:var(--shen);margin:26px 0 6px;clear:both}.yyt p{margin:0 0 14px;text-indent:2em}.yyt .gl{text-indent:0}
+.yyp{float:right;clear:right;width:clamp(96px,30vw,150px);margin:4px 0 10px 14px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}.yyp img{width:100%;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--c);display:block;box-shadow:0 4px 12px #0003}.yyp i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
+.yyn{display:flex;justify-content:space-between;clear:both;padding:18px 0 8px}.yyn button{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 16px;color:var(--shen);font-weight:700;cursor:pointer}
 .gd{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:0 14px}
 .gd summary{font:400 24px/1.2 "Ma Shan Zheng",serif;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}
 .gd summary small{font:400 13px/1 system-ui,sans-serif;color:var(--mute)}
@@ -193,6 +199,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="voice-alts.js?v=1797484328"></script>
 <script src="more-lines.js?v=1797484328"></script>
 <script src="story-voices.js?v=1797484328"></script>
+<script src="yanyi.js"></script>
 <script src="lore.js?v=1797484328"></script>
 <script src="relations.js?v=1797484328"></script>
 <script src="custom.js?v=1797484328"></script>
@@ -224,7 +231,7 @@ const D=window.SGS||{generals:[],cards:[],sfx:[]};
 const TABS=[
   {id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
   {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'},
-  {id:'card',name:'卡牌',c:'var(--card)'},{id:'equip',name:'装备',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'fun',name:'嘴炮',c:'var(--shen)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
+  {id:'card',name:'卡牌',c:'var(--card)'},{id:'equip',name:'装备',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'fun',name:'嘴炮',c:'var(--shen)'},{id:'yanyi',name:'演义',c:'var(--shen)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
 const cardKey=c=>((c.m||c.f||'').match(/\/\d+_(.+)_[mf]\.mp3$/)||[])[1];
 const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.g||(c.m?c.m.replace(/_m\.mp3$/,'_g.mp3'):undefined)}));
 if(!CARDS.some(c=>c.name==='桃'))CARDS.splice(Math.max(0,CARDS.findIndex(c=>c.name==='闪'))+1,0,{name:'桃',img:'img/cards/tao.jpg',g:'audio/cards/00_tao_g.mp3'});
@@ -394,6 +401,7 @@ function render(){
     main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><img class="pay" src="img/qingshen_pay.png" alt="香火钱二维码" width="594" height="594"><p class="godt godp">10日元解锁咨询pro<br>50日元解锁咨询max<br>1000日元联系客服解锁神·赖直通电话</p><p class="hint">心诚则灵，钱到更灵</p></div>`;
     return;
   }
+  if(cur==='yanyi'){yyRender();return}
   if(cur==='pick'){pkRender();return}
   if(cur==='guide'){
     const G=window.SGS_GUIDE||[];
@@ -601,7 +609,40 @@ function openCardSheet(name,img,pts,sub,voice){
 function closeSheet(){sheet.classList.remove('open');stop()}
 
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;query='';store.set('sgs-tab',cur);stop();render();window.scrollTo(0,0)});
+// ===== 演义：神・赖说书《三国演义》。目录 → 每集文字版（武将名可点、首次出场配立绘）+ 一键播放（走背景音乐播放器，播完自动下一集，记住进度） =====
+const YY=(window.SGS_YANYI||[]),YYE=YY.flatMap(v=>v.eps.map(e=>({...e,vol:v.vol})));
+let yyView=+store.get('sgs-yy-view','0')||0;
+const yyEp=n=>YYE.find(e=>e.n===n);
+const yyAudioEps=()=>YYE.filter(e=>e.audio);
+function yyPortrait(g,name){const s=skinUrls(g)[0]||('img/'+g.id+'.jpg');
+  return `<button class="yyp" data-go="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" src="${esc(s)}" onerror="this.onerror=null;this.src='img/${esc(g.id)}.jpg'" alt=""><i>${esc(name)}</i></button>`}
+function yyRender(){
+  const e=yyView&&yyEp(yyView);
+  if(!e||!e.text){yyView=0;
+    const last=+store.get('sgs-yy-ep','0'),le=last&&yyEp(last);
+    main.innerHTML=`<p class="hint">神・赖说书，把《三国演义》讲成 30 集。点开一集看文字版，也可以一键播放；播放走右上角的背景音乐，播完自动接下一集。</p>`
+    +(le&&le.audio?`<button class="yyc" data-yyplay="${le.n}">▶ 接着听 · 第${le.n}集 ${esc(le.title)}</button>`:'')
+    +YY.map(v=>`<h2>${esc(v.vol)}</h2><p class="hint">${esc(v.intro)}</p><div class="yyl">${v.eps.map(x=>x.text?`<button class="yyi" data-yy="${x.n}"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)}${x.audio?' · 有说书音频':''}</small><span>${esc(x.sum)}</span></button>`:`<div class="yyi off"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)} · 待更新</small></div>`).join('')}</div>`).join('');
+    return}
+  const seen=new Set(),on=bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio||'#none');
+  const body=e.text.map(t=>{
+    if(t.startsWith('## '))return `<h3>${esc(t.slice(3))}</h3>`;
+    const pics=[];t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
+    return pics.join('')+`<p>${gdLink(t)}</p>`}).join('');
+  const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
+  main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2>`
+  +(e.audio?`<button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
+  +`<div class="yyt">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
+}
+function yyPlay(n){
+  const e=yyEp(n);if(!e||!e.audio)return;
+  if(bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio)){bgm.pause();bgmHalt=true;bgmMark();return}
+  bgmOn=true;bgmHalt=false;bgmId='yy:'+n;store.set('sgs-bgm',bgmId);store.set('sgs-bgm-on','1');bgmStart();
+}
 main.addEventListener('click',e=>{
+  const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay]');
+  if(yb){if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
+    yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
   if(cur==='pick'&&!e.target.closest('[data-go],[data-gc]')&&pkClick(e))return;
   const t=e.target.closest('.g'),chip=e.target.closest('.chip'),cb=e.target.closest('.cb'),sx=e.target.closest('[data-sex]'),fx=e.target.closest('[data-s]');
   const go=e.target.closest('[data-go]'),gc=e.target.closest('[data-gc]');
@@ -644,6 +685,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.con
 stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;clearTimeout(shenGap);bgm.pause();bgmMark()});
 // ===== 背景音乐 =====
 const BGM=[['story','神说武将'],['shen','神音纯享'],['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二']];
+yyAudioEps().forEach(e=>BGM.push(['yy:'+e.n,`第${e.n}集 ${e.title}`]));if(yyAudioEps().length)BGM.push(['yy','接着听']);
 const bgmBtn=$('bgmBtn'),bgmMenu=$('bgmMenu'),bgm=new Audio();
 let bgmId=store.get('sgs-bgm','01'),bgmOn=store.get('sgs-bgm-on','1')==='1',bgmVol=+store.get('sgs-bgm-vol','0.35');
 if(!BGM.some(b=>b[0]===bgmId))bgmId='01';
@@ -656,6 +698,12 @@ function bgmStart(){
     // 神音纯享 / 神说三国：已经在播某条神・赖语音就接着播，否则从洗好的队列里取下一条
     clearTimeout(shenGap);bgm.loop=false;duck(playing.length>0);
     if(!shenCur||shenMode!==bgmId||!bgm.src.endsWith(shenCur)){shenNext();return}
+  }else if(bgmId.startsWith('yy')){
+    clearTimeout(shenGap);shenCur='';bgm.loop=false;duck(playing.length>0);
+    let n=bgmId==='yy'?+store.get('sgs-yy-ep','0'):+bgmId.slice(3);const A=yyAudioEps();let e=A.find(x=>x.n===n)||A[0];
+    if(!e){bgm.pause();bgmMark();return}
+    if(!bgm.src.endsWith(e.audio)){const t=+store.get('sgs-yy-ep','0')===e.n?+store.get('sgs-yy-t','0'):0;store.set('sgs-yy-ep',String(e.n));bgm.src=e.audio;
+      if(t>3)bgm.addEventListener('loadedmetadata',()=>{try{bgm.currentTime=t-2}catch(x){}},{once:true})}
   }else{
   clearTimeout(shenGap);shenCur='';
   const src='audio/bgm/'+bgmId+'.mp3';
@@ -664,6 +712,13 @@ function bgmStart(){
   }
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
+// 演义：记住听到哪儿；一集播完接下一集
+let yySaveT=0;bgm.addEventListener('timeupdate',()=>{if(bgmId.startsWith('yy')&&Date.now()-yySaveT>4000){yySaveT=Date.now();store.set('sgs-yy-t',String(Math.floor(bgm.currentTime)))}});
+bgm.addEventListener('ended',()=>{if(!bgmId.startsWith('yy'))return;const A=yyAudioEps(),i=A.findIndex(x=>bgm.src.endsWith(x.audio)),nx=A[i+1];
+  store.set('sgs-yy-t','0');if(nx){store.set('sgs-yy-ep',String(nx.n));bgmId='yy';store.set('sgs-bgm','yy');bgmStart()}else{bgmMark()}
+  if(cur==='yanyi')yyRender()});
+function yyBtn(){if(cur!=='yanyi'||!yyView)return;const b=main.querySelector('.yyv [data-yyplay]'),e=yyEp(yyView);if(b&&e)b.textContent=(bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio))?'❚❚ 暂停说书':'▶ 一键播放'}
+bgm.addEventListener('play',yyBtn);bgm.addEventListener('pause',yyBtn);
 bgm.addEventListener('pause',bgmMark);bgm.addEventListener('playing',bgmMark);
 // ===== 神音纯享：App 里所有神・赖的声音（武将台词、嘴炮键盘、卡牌神声、击杀播报神声），每轮重新洗牌，一条接一条循环播 =====
 let shenQ=[],shenCur='',shenGap=0,shenMode='';
@@ -697,7 +752,7 @@ function shenNext(){
 bgm.addEventListener('ended',()=>{if(bgmId==='shen'||bgmId==='story'){clearTimeout(shenGap);shenGap=setTimeout(shenNext,bgmId==='story'?1500:700)}});
 bgm.addEventListener('error',()=>{if((bgmId==='shen'||bgmId==='story')&&bgmOn&&!bgmHalt){clearTimeout(shenGap);shenGap=setTimeout(shenNext,300)}});
 // 背景音乐菜单分组折叠（下拉式）；当前在播的那组默认展开，其余点组名再展开
-const BGM_GROUPS=[['神・赖',['story','shen']],['游戏配乐',['01','02','03','04','05','06','07']]];
+const BGM_GROUPS=[['神・赖',['story','shen']],['神说演义',yyAudioEps().length?['yy',...yyAudioEps().map(e=>'yy:'+e.n)]:[]],['游戏配乐',['01','02','03','04','05','06','07']]];
 const bgmOpen={};
 function bgmRender(){
   const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
