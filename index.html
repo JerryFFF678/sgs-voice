@@ -41,6 +41,7 @@ main{max-width:900px;margin:auto;padding:12px 12px 40px}
 .chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px "Noto Serif SC",serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--c);color:#fff;border-color:transparent}
 h2{font:400 24px/1.1 "Ma Shan Zheng",serif;margin:18px 0 10px;color:var(--mute)}
+h2.fh{color:var(--c);font-size:30px}.chip.fc{min-width:52px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
 .g{border:0;padding:0;background:var(--c);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:12/17;box-shadow:0 2px 6px #0004}
 img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Ccircle cx='10' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='30' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0.2s' repeatCount='indefinite'/%3E%3C/circle%3E%3Ccircle cx='50' cy='8' r='5' fill='%23fff'%3E%3Canimate attributeName='opacity' values='.2;1;.2' dur='1.2s' begin='0.4s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E") center/40px 11px no-repeat}
@@ -230,9 +231,10 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 const D=window.SGS||{generals:[],cards:[],sfx:[]};
 // 其他皮肤的更多台词（more-lines.js）并进各武将，按技能归到同一个按钮里
 {const M=window.SGS_MORE||{};D.generals.forEach(g=>{(M[g.id]||[]).forEach(l=>g.lines.push(l))})}
-const TABS=[
-  {id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
-  {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'},
+// 魏蜀吴群神合并成一个「武将」分类，势力在分类里面用一排按钮切换
+const FACS=[{id:'wei',name:'魏',c:'var(--wei)'},{id:'shu',name:'蜀',c:'var(--shu)'},{id:'wu',name:'吴',c:'var(--wu)'},
+  {id:'qun',name:'群',c:'var(--qun)'},{id:'shen',name:'神',c:'var(--shen)'}];
+const TABS=[{id:'wj',name:'武将',c:'var(--shen)'},
   {id:'card',name:'卡牌',c:'var(--card)'},{id:'equip',name:'装备',c:'var(--card)'},{id:'sfx',name:'音效',c:'var(--card)'},{id:'fun',name:'嘴炮',c:'var(--shen)'},{id:'yanyi',name:'演义',c:'var(--shen)'},{id:'guide',name:'攻略',c:'var(--card)'},{id:'pick',name:'选将',c:'var(--shu)'},{id:'god',name:'请神',c:'var(--shen)'}];
 const cardKey=c=>((c.m||c.f||'').match(/\/\d+_(.+)_[mf]\.mp3$/)||[])[1];
 const CARDS=D.cards.map(c=>({...c,img:c.img||'img/cards/'+cardKey(c)+'.jpg',g:c.g||(c.m?c.m.replace(/_m\.mp3$/,'_g.mp3'):undefined)}));
@@ -263,9 +265,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const tabs=$('tabs'),main=$('main'),stopBtn=$('stop'),sheet=$('sheet'),sh=$('sh');
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let cur=store.get('sgs-tab','wei'),pack=store.get('sgs-pack','全部'),sex=store.get('sgs-sex','m'),query='',audio=null,playing=[],seg=null,segTimer=0;
-if(!TABS.some(t=>t.id===cur))cur='wei';
-const facC=f=>(TABS.find(t=>t.id===f)||TABS[0]).c;
+let cur=store.get('sgs-tab','wj'),fac=store.get('sgs-fac','全部'),pack=store.get('sgs-pack','全部'),sex=store.get('sgs-sex','m'),query='',audio=null,playing=[],seg=null,segTimer=0;
+if(FACS.some(t=>t.id===cur)){fac=cur;cur='wj'}
+if(!TABS.some(t=>t.id===cur))cur='wj';
+if(fac!=='全部'&&!FACS.some(t=>t.id===fac))fac='全部';
+const facC=f=>(FACS.find(t=>t.id===f)||TABS.find(t=>t.id===f)||TABS[0]).c;
 
 function clearMarks(){playing.forEach(e=>e.classList.remove('playing'));playing=[];stopBtn.classList.remove('on');duck(false)}
 // 即点即响：把音频提前解码进内存，点击时从“真正出声”的那一刻起播，跳过开头空白
@@ -410,17 +414,19 @@ function render(){
     main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t,x])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,x?t+'\n'+x:t)}</div>`).join('')}</details>`).join('');
     return;
   }
-  const inFac=D.generals.filter(g=>g.f===cur);
+  const inFac=D.generals.filter(g=>fac==='全部'||g.f===fac);
   const packs=PACKS.filter(p=>inFac.some(g=>g.pack===p));
   if(pack!=='全部'&&!packs.includes(pack))pack='全部';
-  main.innerHTML=`<div class="bar"><input class="search" id="q" type="search" placeholder="搜索武将（所有势力）" value="${esc(query)}"></div>
-  <div class="chips" style="--c:${facC(cur)}">${['全部',...packs].map(p=>`<button class="chip" data-p="${p}" aria-pressed="${p===pack}">${p}</button>`).join('')}</div><div id="list"></div>`;
+  main.innerHTML=`<div class="bar"><input class="search" id="q" type="search" placeholder="搜索武将" value="${esc(query)}"></div>
+  <div class="chips">${[{id:'全部',name:'全部',c:'var(--card)'},...FACS].map(f=>`<button class="chip fc" data-fac="${f.id}" style="--c:${f.c}" aria-pressed="${f.id===fac}">${f.name}</button>`).join('')}</div>
+  <div class="chips" style="--c:${fac==='全部'?'var(--card)':facC(fac)}">${['全部',...packs].map(p=>`<button class="chip" data-p="${p}" aria-pressed="${p===pack}">${p}</button>`).join('')}</div><div id="list"></div>`;
   renderList();
 }
 function renderList(){
   const list=$('list');if(!list)return;
-  const gs=query?D.generals.filter(g=>g.name.includes(query)):D.generals.filter(g=>g.f===cur&&(pack==='全部'||g.pack===pack));
+  const gs=query?D.generals.filter(g=>g.name.includes(query)):D.generals.filter(g=>(fac==='全部'||g.f===fac)&&(pack==='全部'||g.pack===pack));
   if(!gs.length){list.innerHTML='<p class="empty">没有找到武将</p>';return}
+  if(!query&&fac==='全部'){list.innerHTML=FACS.map(f=>{const s=gs.filter(g=>g.f===f.id);return s.length?`<h2 class="fh" style="--c:${f.c}">${f.name}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');return}
   if(query||pack!=='全部'){list.innerHTML=`<div class="grid">${gs.map(tile).join('')}</div>`;return}
   list.innerHTML=PACKS.map(p=>{const s=gs.filter(g=>g.pack===p);return s.length?`<h2>${p}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');
 }
@@ -668,6 +674,7 @@ main.addEventListener('click',e=>{
   if(gc){const n=gc.dataset.gc,ci=CARDS.find(c=>c.name===n),q=CI.equips.find(x=>x.name===n);
     if(ci)openCardSheet(ci.name,ci.img,CI.deck[ci.name]||[],'卡牌',ci);else if(q)openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null);return}
   if(t){openSheet(D.generals.find(g=>g.id===t.dataset.id),t)}
+  else if(chip&&chip.dataset.fac){fac=chip.dataset.fac;store.set('sgs-fac',fac);query='';render()}
   else if(chip){pack=chip.dataset.p;store.set('sgs-pack',pack);query='';render()}
   else if(sx){sex=sx.dataset.sex;store.set('sgs-sex',sex);render()}
   else if(e.target.closest('[data-ci]')){const c=CARDS[e.target.closest('[data-ci]').dataset.ci];openCardSheet(c.name,c.img,CI.deck[c.name],'卡牌',c)}
