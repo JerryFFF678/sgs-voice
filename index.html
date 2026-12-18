@@ -23,6 +23,7 @@ h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
 #stop.on{background:var(--gold);color:#1d140d;border-color:var(--gold)}
 #bgmBtn{width:44px;height:44px;border-radius:22px;border:1px solid #6b5236;background:#2c2015;color:#c9b391;cursor:pointer;display:grid;place-items:center;padding:0}
 #sleepPill{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;height:44px;border-radius:22px;border:1px solid var(--gold);background:#1d140de8;color:#e8c97a;font:600 15px system-ui,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px #0008}#sleepPill[hidden]{display:none}
+#bgmMenu .sleepPick{display:flex;flex-wrap:wrap;gap:6px;padding:2px 2px 10px}#bgmMenu .sleepPick button{width:auto;min-width:56px;min-height:40px;padding:6px 10px;text-align:center;border:1px solid #6b5236;border-radius:20px;font:600 14px system-ui,sans-serif}#bgmMenu .sleepPick .cus{display:flex;align-items:center;gap:6px;width:100%;padding:4px 2px 0;color:#c9b391;font-size:14px}#bgmMenu .sleepPick input{flex:0 0 72px;width:72px;height:40px;border:1px solid #6b5236;border-radius:8px;background:#1d140d;color:#f4e7cf;font:600 16px system-ui,sans-serif;text-align:center}
 #bgmMenu button.sleep{border:1px solid #6b5236;margin-bottom:6px;color:#e8c97a;font-weight:600}#bgmMenu button.sleep small{display:block;font:400 12px system-ui,sans-serif;color:#c9b391}#bgmMenu button.sleep.on{background:var(--gold);color:#1d140d}#bgmMenu button.sleep.on small{color:#3a2a14}
 #bgmBtn.on{color:#1d140d;background:var(--gold);border-color:var(--gold)}
 #bgmMenu{position:absolute;right:12px;top:62px;z-index:8;width:min(260px,calc(100vw - 24px));background:#2c2015;border:1px solid #6b5236;border-radius:12px;padding:8px;box-shadow:0 8px 24px #000a}
@@ -809,7 +810,7 @@ function shenNext(){
 bgm.addEventListener('ended',()=>{if(bgmId==='shen'||bgmId==='story'){clearTimeout(shenGap);shenGap=setTimeout(shenNext,bgmId==='story'?1500:700)}});
 bgm.addEventListener('error',()=>{if((bgmId==='shen'||bgmId==='story')&&bgmOn&&!bgmHalt){clearTimeout(shenGap);shenGap=setTimeout(shenNext,300)}});
 // ===== 与神共眠：点一下开始播神・赖的声音（默认接着听说书），20 分钟后自动暂停；最后 30 秒慢慢变小声 =====
-var sleepEnd=0,sleepIv=0;const SLEEP_MIN=20,sleepPill=$('sleepPill');
+var sleepEnd=0,sleepIv=0,sleepPick=false,sleepMin=+store.get('sgs-sleep-min','20')||20;const SLEEP_OPTS=[10,15,20,30,45,60,90],sleepPill=$('sleepPill');
 function sleepLeft(){return sleepEnd?Math.max(0,sleepEnd-Date.now()):0}
 function sleepK(){if(!sleepEnd)return 1;const r=sleepLeft()/1000;return r>=30?1:Math.max(0.05,r/30)}
 function sleepFmt(){const t=Math.ceil(sleepLeft()/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
@@ -817,15 +818,16 @@ function sleepUI(){
   sleepPill.hidden=!sleepEnd;if(sleepEnd)sleepPill.textContent='🌙 与神共眠 '+sleepFmt()+'  ✕';
   const b=bgmMenu.querySelector('.sleep');if(b)b.innerHTML=sleepHtml();if(b)b.classList.toggle('on',!!sleepEnd);
 }
-function sleepHtml(){return sleepEnd?`🌙 与神共眠 · 还剩 ${sleepFmt()}<small>点这里取消定时，继续播放</small>`:`🌙 与神共眠<small>播放神・赖的声音，${SLEEP_MIN} 分钟后自动暂停</small>`}
+function sleepHtml(){return sleepEnd?`🌙 与神共眠 · 还剩 ${sleepFmt()}<small>点这里取消定时，继续播放</small>`:`🌙 与神共眠<small>点这里选时间，到点自动暂停</small>`}
+function sleepPickHtml(){if(sleepEnd||!sleepPick)return'';return '<div class="sleepPick">'+SLEEP_OPTS.map(m=>`<button type="button" data-b="sleep:${m}" aria-pressed="${m===sleepMin}">${m} 分钟</button>`).join('')+`<div class="cus">自定义<input id="sleepIn" type="number" inputmode="numeric" min="1" max="600" value="${sleepMin}">分钟<button type="button" data-b="sleep:c">开始</button></div></div>`}
 function sleepTick(){if(!sleepEnd)return;if(Date.now()>=sleepEnd){sleepFire();return}duck(playing.length>0);sleepUI()}
 function sleepCancel(){sleepEnd=0;clearInterval(sleepIv);duck(playing.length>0);sleepUI()}
 function sleepFire(){sleepCancel();bgmHalt=true;clearTimeout(shenGap);bgm.pause();bgmMark();try{yyBtn()}catch(e){}}
-function sleepStart(){
+function sleepStart(min){sleepMin=min;store.set('sgs-sleep-min',String(min));sleepPick=false;
   const shenSrc=bgmId==='shen'||bgmId==='story'||bgmId.startsWith('yy');
   if(!shenSrc){bgmId=yyAudioEps().length?'yy':'story';store.set('sgs-bgm',bgmId)}
   bgmOn=true;bgmHalt=false;store.set('sgs-bgm-on','1');
-  sleepEnd=Date.now()+SLEEP_MIN*60000;clearInterval(sleepIv);sleepIv=setInterval(sleepTick,1000);
+  sleepEnd=Date.now()+min*60000;clearInterval(sleepIv);sleepIv=setInterval(sleepTick,1000);
   bgmStart();sleepUI();
 }
 sleepPill.addEventListener('click',sleepCancel);
@@ -836,19 +838,23 @@ const BGM_GROUPS=[['神・赖',['story','shen']],['神说演义',yyAudioEps().le
 const bgmOpen={};
 function bgmRender(){
   const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
-  bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep">${sleepHtml()}</button>`+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
+  bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep" aria-expanded="${sleepPick}">${sleepHtml()}</button>`+sleepPickHtml()+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
     return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}</button>`).join('')+'</details>'}).join('')
   +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button><label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label>`;
   bgmMenu.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{bgmOpen[d.dataset.g]=!d.open}));
 }
 bgmBtn.addEventListener('click',()=>{const open=bgmMenu.hidden;bgmMenu.hidden=!open;bgmBtn.setAttribute('aria-expanded',open);if(open)bgmRender()});
 bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
-  if(b.dataset.b==='sleep'){if(sleepEnd)sleepCancel();else{sleepStart();bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false)}return}
+  if(b.dataset.b==='sleep'){if(sleepEnd){sleepCancel();sleepPick=false}else sleepPick=!sleepPick;e.stopPropagation();bgmRender();return}
+  if(b.dataset.b.startsWith('sleep:')){let m=b.dataset.b.slice(6);m=m==='c'?Math.round(+($('sleepIn')||{}).value):+m;
+    if(!(m>=1&&m<=600)){e.stopPropagation();const i=$('sleepIn');if(i){i.focus();i.select()}return}
+    sleepStart(m);bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false);return}
   if(b.dataset.b==='off')sleepCancel();
   bgmHalt=false;
   if(b.dataset.b==='story'){shenQ=[];shenCur=''} // 每点一次「神说武将」都换一个随机起点
   if(b.dataset.b==='off'){bgmOn=false}else{bgmOn=true;bgmId=b.dataset.b;store.set('sgs-bgm',bgmId)}
   store.set('sgs-bgm-on',bgmOn?'1':'0');bgmStart();bgmRender()});
+bgmMenu.addEventListener('keydown',e=>{if(e.target.id==='sleepIn'&&e.key==='Enter'){e.preventDefault();bgmMenu.querySelector('[data-b="sleep:c"]').click()}});
 bgmMenu.addEventListener('input',e=>{if(e.target.id!=='bgmVol')return;bgmVol=+e.target.value;store.set('sgs-bgm-vol',bgmVol);duck(playing.length>0)});
 document.addEventListener('click',e=>{if(!bgmMenu.hidden&&!e.target.closest('#bgmMenu,#bgmBtn')){bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false)}});
 // 打开页面就尝试播放；浏览器不允许自动播放时，在第一次点击屏幕时开始
