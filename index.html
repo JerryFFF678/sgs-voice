@@ -116,6 +116,7 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .kb button:last-child:nth-child(3n+1){grid-column:1/-1;height:72px}.kb button:last-child:nth-child(3n+2){grid-column:span 2}
 .kb button.playing .top{background:radial-gradient(120% 90% at 50% 30%,#ffe9a8,#f0c75a)}.kb button.playing b,.kb button.playing small{color:#2b1d05}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.yyf{font:700 14px/1 "Noto Serif SC",serif;background:none;border:2px solid var(--gold);color:var(--gold);border-radius:16px;padding:6px 12px;margin:0 0 12px;cursor:pointer}.yyf.on{background:var(--gold);color:#fff}
 .yyl{display:grid;gap:8px;margin:0 0 18px}.yyi{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--shen);border-radius:10px;padding:10px 12px;cursor:pointer}.yyi b{display:block;font:400 20px/1.3 "Ma Shan Zheng",serif}.yyi small{display:block;color:var(--mute);font-size:12px;margin:2px 0 4px}.yyi span{display:block;font-size:14px;line-height:1.6}.yyi.off{opacity:.5;cursor:default;border-left-color:var(--line)}
 .yyr{display:flex;gap:8px;margin:0 0 16px}.yyr .yyc{margin:0;flex:1;width:auto;min-width:0}.yyr .yyre{flex:0 0 auto;padding:0 16px;background:none;border:2px solid var(--shen);color:var(--shen);letter-spacing:1px;font-size:15px}
 .yyc{display:block;width:100%;min-height:48px;margin:0 0 16px;border:0;border-radius:24px;background:var(--shen);color:#fff;font:700 17px/1 "Noto Serif SC",serif;letter-spacing:2px;cursor:pointer}
@@ -651,6 +652,7 @@ const yyEp=n=>YYE.find(e=>e.n===n);
 const yyAudioEps=()=>YYE.filter(e=>e.audio);
 function yyPortrait(g,name){
   return `<button class="yyp" data-go="${esc(g.id)}" style="--c:${facC(g.f)}"><img loading="lazy" ${pAttr(g)} alt=""><i>${esc(name)}</i></button>`}
+const yyF=()=>store.get('sgs-yy-f','0')==='1';
 function yyRender(){
   const e=yyView&&yyEp(yyView);
   if(!e||!e.text){yyView=0;
@@ -661,11 +663,11 @@ function yyRender(){
     return}
   const seen=new Set(),on=bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio||'#none');
   const body=e.text.map((t,ti)=>{
-    if(t.startsWith('## ')){const h=t.slice(3),pc=(window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
+    if(t.startsWith('## ')){const h=t.slice(3),pc=((yyF()&&window.SGS_YYPIC_F)||window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
     const pics=[];t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
     return pics.join('')+`<p data-i="${ti}">${yyNote(yyHero(gdLink(t)),e.notes)}</p>`}).join('');
   const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
-  main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2>`
+  main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2><button class="yyf${yyF()?' on':''}" data-yyf="1" aria-pressed="${yyF()}">✨ 惊喜版${yyF()?'：开':''}</button>`
   +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
   +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中点任意一段，可以直接跳到那里听。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
   yyCurI=-1;setTimeout(()=>yyFollow(),0);
@@ -719,8 +721,8 @@ main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
   const yh=e.target.closest('.yyh');if(yh){yyHeroTip(yh);return}
   const yp=!e.target.closest('a,button,ruby,img')&&e.target.closest('.yyt p[data-i]');if(yp&&yySeekPara(yp))return;
-  const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre]');
-  if(yb){if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
+  const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre],[data-yyf]');
+  if(yb){if(yb.dataset.yyf){store.set('sgs-yy-f',yyF()?'0':'1');yyRender();return}if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
     yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
   if(cur==='pick'&&!e.target.closest('[data-go],[data-gc]')&&pkClick(e))return;
   const t=e.target.closest('.g'),chip=e.target.closest('.chip'),cb=e.target.closest('.cb'),sx=e.target.closest('[data-sex]'),fx=e.target.closest('[data-s]');
