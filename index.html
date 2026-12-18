@@ -122,6 +122,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .yyv h2{font:400 32px/1.2 "Ma Shan Zheng",serif;margin:2px 0 12px}.yyb{font:inherit;background:none;border:0;color:var(--shen);font-weight:700;padding:8px 0;cursor:pointer}
 .yyt img.yypic{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 14px;cursor:zoom-in;box-shadow:0 2px 10px rgba(0,0,0,.25)}.yyt{font-size:17px;line-height:1.95}.yyt h3{font:400 24px/1.3 "Ma Shan Zheng",serif;color:var(--shen);margin:26px 0 6px;clear:both}.yyt p{margin:0 0 14px;text-indent:2em}.yyt .gl{text-indent:0}
 .yyp{float:right;clear:right;width:clamp(96px,30vw,150px);margin:4px 0 10px 14px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}.yyp img{width:100%;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--c);display:block;box-shadow:0 4px 12px #0003}.yyp i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
+.yyh{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--shen);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
 .yyid{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-indent:0;border-bottom:1.5px dashed var(--shen);line-height:inherit}.yyid rt{color:var(--shen)}
 .yybub{position:absolute;z-index:20;background:#2c2015;color:#f4e7cf;border:1px solid #6b5236;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px #000a}.yybub b{font:400 22px/1.2 "Ma Shan Zheng",serif;color:#e8c97a;margin-right:8px}.yybub small{color:#c9b391;font-size:13px}.yybub p{margin:6px 0 0;font-size:15px;line-height:1.6}
 .yyt p{transition:background .4s,box-shadow .4s;border-radius:6px}.yyt p.yyon{background:rgba(201,162,39,.16);box-shadow:-8px 0 0 rgba(201,162,39,.16),8px 0 0 rgba(201,162,39,.16),inset 3px 0 0 var(--shen)}.yyt.yys p[data-i]{cursor:pointer}
@@ -210,6 +211,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="more-lines.js?v=1797560520"></script>
 <script src="story-voices.js?v=1797560520"></script>
 <script src="yanyi-pics.js?v=1797560520"></script>
+<script src="heroes.js"></script>
 <script src="yanyi.js?v=1797560520"></script>
 <script src="lore.js?v=1797560520"></script>
 <script src="relations.js?v=1797560520"></script>
@@ -661,13 +663,24 @@ function yyRender(){
   const body=e.text.map((t,ti)=>{
     if(t.startsWith('## ')){const h=t.slice(3),pc=(window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
     const pics=[];t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
-    return pics.join('')+`<p data-i="${ti}">${yyNote(gdLink(t),e.notes)}</p>`}).join('');
+    return pics.join('')+`<p data-i="${ti}">${yyNote(yyHero(gdLink(t)),e.notes)}</p>`}).join('');
   const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
   main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2>`
   +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
   +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中点任意一段，可以直接跳到那里听。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
   yyCurI=-1;setTimeout(()=>yyFollow(),0);
 }
+// 文字版：三国杀官网有、但本 App 没收录的武将，名字加点状下划线，点一下提示（名单在 heroes.js）
+const YYH=(window.SGS_HEROES||[]).filter(n=>!gdNames.some(x=>x[0]===n)).sort((a,b)=>b.length-a.length),
+  yyhRe=YYH.length&&new RegExp('(?:'+YYH.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!德)','g');
+function yyHero(h){if(!yyhRe)return h;let inB=0;
+  return h.split(/(<[^>]+>)/).map(x=>{if(x.startsWith('<')){if(/^<button/.test(x))inB++;else if(/^<\/button/.test(x))inB--;return x}
+    return inB?x:x.replace(yyhRe,m=>`<u class="yyh" data-h="${m}">${m}</u>`)}).join('')}
+function yyHeroTip(u){document.querySelectorAll('.yybub').forEach(x=>x.remove());
+  const d=document.createElement('div');d.className='yybub';d.innerHTML=`<b>${esc(u.dataset.h)}</b><small>三国杀武将</small><p>三国杀移动版里能玩到这位武将（这个 App 暂未收录）。</p>`;
+  document.body.appendChild(d);const r=u.getBoundingClientRect(),w=Math.min(300,innerWidth-24);d.style.width=w+'px';
+  d.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  const below=r.bottom+8+d.offsetHeight<innerHeight;d.style.top=(below?r.bottom+8:r.top-8-d.offsetHeight)+scrollY+'px'}
 // 文字版：成语可点看解释，生僻字/多音字加拼音（每集的 notes：{py:{字或词:拼音}, idioms:{成语:[拼音,解释]}}）
 function yyNote(h,N){if(!N)return h;
   const I=Object.keys(N.idioms||{}).sort((a,b)=>b.length-a.length),P=Object.keys(N.py||{}).sort((a,b)=>b.length-a.length);
@@ -682,7 +695,7 @@ function yyIdiom(b){document.querySelectorAll('.yybub').forEach(x=>x.remove());
   document.body.appendChild(d);const r=b.getBoundingClientRect(),w=Math.min(300,innerWidth-24);d.style.width=w+'px';
   d.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
   const below=r.bottom+8+d.offsetHeight<innerHeight;d.style.top=(below?r.bottom+8:r.top-8-d.offsetHeight)+scrollY+'px'}
-document.addEventListener('click',e=>{if(!e.target.closest('.yyid,.yybub'))document.querySelectorAll('.yybub').forEach(x=>x.remove())});
+document.addEventListener('click',e=>{if(!e.target.closest('.yyid,.yyh,.yybub'))document.querySelectorAll('.yybub').forEach(x=>x.remove())});
 // 从头播放：这一集回到 0 秒重新开始
 function yyRestart(n){
   const e=yyEp(n);if(!e||!e.audio)return;
@@ -698,6 +711,7 @@ function yyPlay(n){
 }
 main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
+  const yh=e.target.closest('.yyh');if(yh){yyHeroTip(yh);return}
   const yp=!e.target.closest('a,button,ruby,img')&&e.target.closest('.yyt p[data-i]');if(yp&&yySeekPara(yp))return;
   const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre]');
   if(yb){if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
