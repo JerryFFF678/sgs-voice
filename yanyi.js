@@ -104,7 +104,7 @@ window.SGS_YANYI=[
 ]
 }
 },
-"audio": "audio/yanyi/yy01r.mp3",
+"audio": "audio/yanyi/yy01a.mp3",
 "sync": [
 [
 0.6,
