@@ -124,6 +124,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .yyp{float:right;clear:right;width:clamp(96px,30vw,150px);margin:4px 0 10px 14px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}.yyp img{width:100%;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--c);display:block;box-shadow:0 4px 12px #0003}.yyp i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
 .yyid{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-indent:0;border-bottom:1.5px dashed var(--shen);line-height:inherit}.yyid rt{color:var(--shen)}
 .yybub{position:absolute;z-index:20;background:#2c2015;color:#f4e7cf;border:1px solid #6b5236;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px #000a}.yybub b{font:400 22px/1.2 "Ma Shan Zheng",serif;color:#e8c97a;margin-right:8px}.yybub small{color:#c9b391;font-size:13px}.yybub p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.yyt p{transition:background .4s,box-shadow .4s;border-radius:6px}.yyt p.yyon{background:rgba(201,162,39,.16);box-shadow:-8px 0 0 rgba(201,162,39,.16),8px 0 0 rgba(201,162,39,.16),inset 3px 0 0 var(--shen)}.yyt.yys p[data-i]{cursor:pointer}
+#yyBack{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;display:none;border:0;border-radius:22px;padding:11px 18px;background:var(--shen);color:#fff;font:700 15px/1 "Noto Serif SC",serif;box-shadow:0 6px 18px #0006;cursor:pointer}#yyBack.on{display:block}
 .yyn{display:flex;justify-content:space-between;clear:both;padding:18px 0 8px}.yyn button{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 16px;color:var(--shen);font-weight:700;cursor:pointer}
 .gd{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:0 14px}
 .gd summary{font:400 24px/1.2 "Ma Shan Zheng",serif;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}
@@ -656,14 +658,15 @@ function yyRender(){
     +YY.map(v=>`<h2>${esc(v.vol)}</h2><p class="hint">${esc(v.intro)}</p><div class="yyl">${v.eps.map(x=>x.text?`<button class="yyi" data-yy="${x.n}"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)}${x.audio?' · 有说书音频':''}</small><span>${esc(x.sum)}</span></button>`:`<div class="yyi off"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)} · 待更新</small></div>`).join('')}</div>`).join('');
     return}
   const seen=new Set(),on=bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio||'#none');
-  const body=e.text.map(t=>{
+  const body=e.text.map((t,ti)=>{
     if(t.startsWith('## ')){const h=t.slice(3),pc=(window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
     const pics=[];t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
-    return pics.join('')+`<p>${yyNote(gdLink(t),e.notes)}</p>`}).join('');
+    return pics.join('')+`<p data-i="${ti}">${yyNote(gdLink(t),e.notes)}</p>`}).join('');
   const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
   main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2>`
   +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`:`<p class="hint">说书音频制作中，先看文字版。</p>`)
-  +`<div class="yyt">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
+  +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中点任意一段，可以直接跳到那里听。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
+  yyCurI=-1;setTimeout(()=>yyFollow(),0);
 }
 // 文字版：成语可点看解释，生僻字/多音字加拼音（每集的 notes：{py:{字或词:拼音}, idioms:{成语:[拼音,解释]}}）
 function yyNote(h,N){if(!N)return h;
@@ -695,6 +698,7 @@ function yyPlay(n){
 }
 main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
+  const yp=!e.target.closest('a,button,ruby,img')&&e.target.closest('.yyt p[data-i]');if(yp&&yySeekPara(yp))return;
   const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre]');
   if(yb){if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
     yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
@@ -775,6 +779,23 @@ let yySaveT=0;bgm.addEventListener('timeupdate',()=>{if(bgmId.startsWith('yy')&&
 bgm.addEventListener('ended',()=>{if(!bgmId.startsWith('yy'))return;const A=yyAudioEps(),i=A.findIndex(x=>bgm.src.endsWith(x.audio)),nx=A[i+1];
   store.set('sgs-yy-t','0');if(nx){store.set('sgs-yy-ep',String(nx.n));bgmId='yy';store.set('sgs-bgm','yy');bgmStart()}else{bgmMark()}
   if(cur==='yanyi')yyRender()});
+// 跟读：按 e.sync（[秒, 文字版段落序号]）高亮正在讲的段落；手动滑动后 8 秒内不自动滚，期间底部出现“回到正在讲的地方”
+let yyCurI=-1,yyUserT=0;const yyBackBtn=document.createElement('button');yyBackBtn.id='yyBack';yyBackBtn.textContent='↓ 回到正在讲的地方';document.body.appendChild(yyBackBtn);
+function yyNowEp(){const e=cur==='yanyi'&&yyView&&yyEp(yyView);return e&&e.sync&&e.audio&&bgm.src.endsWith(e.audio)?e:null}
+function yyFollow(force){const e=yyNowEp(),old=main.querySelector('.yyt p.yyon');
+  if(!e){if(old)old.classList.remove('yyon');yyCurI=-1;yyBackBtn.classList.remove('on');return}
+  const t=bgm.currentTime;let i=e.sync[0][1];for(const s of e.sync){if(s[0]<=t+0.3)i=s[1];else break}
+  const p=main.querySelector(`.yyt p[data-i="${i}"]`);if(!p)return;
+  if(p!==old){if(old)old.classList.remove('yyon');p.classList.add('yyon')}
+  const r=p.getBoundingClientRect(),off=r.bottom<60||r.top>innerHeight-60;
+  if((i!==yyCurI||force)&&(force||Date.now()-yyUserT>8000)&&!bgm.paused){p.scrollIntoView({block:'center',behavior:force?'auto':'smooth'});yyBackBtn.classList.remove('on')}
+  else{yyBackBtn.textContent=(r.bottom<60?'↑':'↓')+' 回到正在讲的地方';yyBackBtn.classList.toggle('on',off)}
+  yyCurI=i}
+bgm.addEventListener('timeupdate',()=>yyFollow());bgm.addEventListener('seeked',()=>yyFollow());bgm.addEventListener('play',()=>{yyCurI=-1;yyFollow()});
+['touchmove','wheel'].forEach(k=>addEventListener(k,()=>{yyUserT=Date.now()},{passive:true}));
+yyBackBtn.addEventListener('click',()=>{yyUserT=0;yyFollow(true);const p=main.querySelector('.yyt p.yyon');if(p)p.scrollIntoView({block:'center',behavior:'smooth'});yyBackBtn.classList.remove('on')});
+function yySeekPara(p){const e=yyNowEp();if(!e||bgm.paused)return false;const i=+p.dataset.i;
+  const s=e.sync.find(x=>x[1]>=i);if(!s)return false;bgm.currentTime=s[0];yyUserT=Date.now();yyCurI=-1;setTimeout(()=>yyFollow(),50);return true}
 function yyBtn(){if(cur!=='yanyi'||!yyView)return;const b=main.querySelector('.yyv [data-yyplay]'),e=yyEp(yyView);if(b&&e)b.textContent=(bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio))?'❚❚ 暂停说书':'▶ 一键播放'}
 bgm.addEventListener('play',yyBtn);bgm.addEventListener('pause',yyBtn);
 bgm.addEventListener('pause',bgmMark);bgm.addEventListener('playing',bgmMark);
