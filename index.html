@@ -127,6 +127,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .yyid{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-indent:0;border-bottom:1.5px dashed var(--shen);line-height:inherit}.yyid rt{color:var(--shen)}
 .yybub{position:absolute;z-index:20;background:#2c2015;color:#f4e7cf;border:1px solid #6b5236;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px #000a}.yybub b{font:400 22px/1.2 "Ma Shan Zheng",serif;color:#e8c97a;margin-right:8px}.yybub small{color:#c9b391;font-size:13px}.yybub p{margin:6px 0 0;font-size:15px;line-height:1.6}.yybub.yyhb{max-height:62vh;overflow:auto}.yyhb .hf{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:var(--hc);color:#fff;font-size:13px;line-height:20px;vertical-align:2px}.yyhb .hsk{margin-top:8px;padding-top:8px;border-top:1px solid #6b5236}.yyhb .hsk p{font-size:14px}.yyhb .hsk b{font:700 15px/1.4 inherit;color:#e8c97a;margin-right:6px}.yyhb h4{margin:10px 0 0;font-size:13px;color:#c9b391;font-weight:400}
 .yyt p{transition:background .4s,box-shadow .4s;border-radius:6px}.yyt p.yyon{background:rgba(201,162,39,.16);box-shadow:-8px 0 0 rgba(201,162,39,.16),8px 0 0 rgba(201,162,39,.16),inset 3px 0 0 var(--shen)}.yyt.yys p[data-i]{cursor:pointer}
+#yyTop{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:14;width:48px;height:48px;border-radius:24px;border:1px solid var(--gold);background:#1d140de0;color:#e8c97a;font:700 13px/1.05 system-ui,sans-serif;box-shadow:0 4px 14px #0008;cursor:grab;touch-action:none;display:none;padding:0}#yyTop.on{display:block}#yyTop.drag{cursor:grabbing;opacity:.85}
 #yyBack{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;display:none;border:0;border-radius:22px;padding:11px 18px;background:var(--shen);color:#fff;font:700 15px/1 "Noto Serif SC",serif;box-shadow:0 6px 18px #0006;cursor:pointer}#yyBack.on{display:block}
 .yyn{display:flex;justify-content:space-between;clear:both;padding:18px 0 8px}.yyn button{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 16px;color:var(--shen);font-weight:700;cursor:pointer}
 .gd{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:0 14px}
@@ -397,7 +398,7 @@ function gdThumbs(h,t){
 }
 const EQ_SFX='audio/sfx/fx10.mp3';
 const BASIC=new Set(['杀','火杀','雷杀','闪','桃','酒']);
-function render(){
+function render(){try{yyTopUpd()}catch(e){}
   renderTabs();
   // 卡牌和装备合在一个分类里：全部 / 基本牌 / 锦囊牌 / 装备牌
   if(cur==='card'){
@@ -816,6 +817,25 @@ function yyFollow(force){const e=yyNowEp(),old=main.querySelector('.yyt p.yyon')
 bgm.addEventListener('timeupdate',()=>yyFollow());bgm.addEventListener('seeked',()=>yyFollow());bgm.addEventListener('play',()=>{yyCurI=-1;yyFollow()});
 ['touchmove','wheel'].forEach(k=>addEventListener(k,()=>{yyUserT=Date.now()},{passive:true}));
 yyBackBtn.addEventListener('click',()=>{yyUserT=0;yyFollow(true);const p=main.querySelector('.yyt p.yyon');if(p)p.scrollIntoView({block:'center',behavior:'smooth'});yyBackBtn.classList.remove('on')});
+
+// 说书页：回到最上方按钮（可以按住拖到任何位置，位置会记住；轻点 = 回到顶部）
+var yyTop=document.createElement('button');yyTop.id='yyTop';yyTop.type='button';yyTop.setAttribute('aria-label','回到最上方（可拖动）');yyTop.innerHTML='↑<br>顶部';document.body.appendChild(yyTop);
+function yyTopPlace(){let q=null;try{q=JSON.parse(store.get('sgs-yytop-pos','null'))}catch(e){}
+  if(!q){yyTop.style.left=yyTop.style.top='';return}
+  const w=innerWidth,h=innerHeight,x=Math.min(Math.max(4,q[0]*w),w-52),y=Math.min(Math.max(4,q[1]*h),h-52);
+  yyTop.style.left=x+'px';yyTop.style.top=y+'px';yyTop.style.right='auto';yyTop.style.bottom='auto'}
+function yyTopUpd(){yyTop.classList.toggle('on',cur==='yanyi'&&scrollY>300)}
+addEventListener('scroll',yyTopUpd,{passive:true});addEventListener('resize',yyTopPlace);yyTopPlace();
+let yyTopD=null;
+yyTop.addEventListener('pointerdown',e=>{const r=yyTop.getBoundingClientRect();yyTopD={sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top,moved:false};yyTop.setPointerCapture(e.pointerId)});
+yyTop.addEventListener('pointermove',e=>{if(!yyTopD)return;const dx=e.clientX-yyTopD.sx,dy=e.clientY-yyTopD.sy;
+  if(!yyTopD.moved&&Math.hypot(dx,dy)<8)return;yyTopD.moved=true;yyTop.classList.add('drag');
+  const x=Math.min(Math.max(4,yyTopD.ox+dx),innerWidth-52),y=Math.min(Math.max(4,yyTopD.oy+dy),innerHeight-52);
+  yyTop.style.left=x+'px';yyTop.style.top=y+'px';yyTop.style.right='auto';yyTop.style.bottom='auto'});
+function yyTopEnd(e){if(!yyTopD)return;const d=yyTopD;yyTopD=null;yyTop.classList.remove('drag');
+  if(d.moved){const r=yyTop.getBoundingClientRect();store.set('sgs-yytop-pos',JSON.stringify([r.left/innerWidth,r.top/innerHeight]))}
+  else if(e.type==='pointerup'){yyUserT=Date.now();scrollTo({top:0,behavior:'smooth'})}}
+yyTop.addEventListener('pointerup',yyTopEnd);yyTop.addEventListener('pointercancel',yyTopEnd);
 function yySeekPara(p){const e=yyNowEp();if(!e||bgm.paused)return false;const i=+p.dataset.i;
   const s=e.sync.find(x=>x[1]>=i);if(!s)return false;bgm.currentTime=s[0];yyUserT=Date.now();yyCurI=-1;setTimeout(()=>yyFollow(),50);return true}
 function yyBtn(){if(cur!=='yanyi'||!yyView)return;const b=main.querySelector('.yyv [data-yyplay]'),e=yyEp(yyView);if(b&&e)b.textContent=(bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio))?'❚❚ 暂停说书':'▶ 一键播放'}
