@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .god .gods{margin:0 0 14px;color:var(--mute)}
 .god img{width:min(78vw,340px);height:auto;border-radius:20px;border:4px solid var(--gold);box-shadow:0 0 28px color-mix(in srgb,var(--gold) 60%,transparent);background:#fff}
 .god .godt.godp{font-size:26px;letter-spacing:1px;line-height:1.45}
-.god img.pay{margin-top:34px;width:min(62vw,270px)}
+.god .pays{display:flex;justify-content:center;gap:12px;margin-top:34px}.god .pays figure{margin:0;flex:0 1 270px;min-width:0}.god img.pay{width:100%;max-width:270px}.god .pays figcaption{margin-top:6px;color:var(--mute);font-size:14px;letter-spacing:1px}
 .god .godt{font:400 34px/1.2 "Ma Shan Zheng",serif;margin:16px 0 4px;letter-spacing:4px}.god .hint{align-self:auto}
 .skv{display:flex;gap:6px;margin-top:14px}.skv button{flex:1;padding:7px 0;border:1px solid var(--c);border-radius:8px;background:transparent;color:var(--c);font-size:14px;font-weight:600}.skv button.on{background:var(--c);color:#fff}.skv~.sk{margin-top:8px}.skv~.sk[hidden]{display:none}
 .sk .ex{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14.5px;line-height:1.65}
@@ -424,7 +424,7 @@ function render(){try{yyTopUpd()}catch(e){}
     return;
   }
   if(cur==='god'){
-    main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><img class="pay" src="img/qingshen_pay.png" alt="香火钱二维码" width="594" height="594"><p class="godt godp">10日元解锁咨询pro<br>50日元解锁咨询max<br>1000日元联系客服解锁神·赖直通电话</p><p class="hint">心诚则灵，钱到更灵</p></div>`;
+    main.innerHTML=`<div class="god"><h2>请神</h2><p class="gods">打不过？牌太烂？不知道出什么？</p><img src="img/qingshen.png" alt="请神二维码" width="826" height="840"><p class="godt">扫码咨询</p><p class="hint">神・赖 在线答疑，心诚则灵</p><div class="pays"><figure><img class="pay" src="img/qingshen_pay.png" alt="PayPay二维码" width="594" height="594"><figcaption>PayPay</figcaption></figure><figure><img class="pay" src="img/qingshen_alipay.png" alt="支付宝二维码" width="594" height="594"><figcaption>支付宝</figcaption></figure></div><p class="godt godp">10日元解锁咨询pro<br>50日元解锁咨询max<br>1000日元联系客服解锁神·赖直通电话</p><p class="hint">心诚则灵，钱到更灵</p></div>`;
     return;
   }
   if(cur==='yanyi'){yyRender();return}
