@@ -672,7 +672,7 @@ function yyRender(){
   const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
   main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2><button class="yyf${yyF()?' on':''}" data-yyf="1" aria-pressed="${yyF()}">✨ 惊喜版${yyF()?'：开':''}</button>`
   +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`+rateHtml():`<p class="hint">说书音频制作中，先看文字版。</p>`)
-  +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中点任意一段，可以直接跳到那里听。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
+  +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中<b>双击</b>任意一段，可以直接跳到那里听（单击不会跳，防误触）。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
   yyCurI=-1;setTimeout(()=>yyFollow(),0);
 }
 // 文字版：三国杀官网有、但本 App 没收录的武将，名字加点状下划线，点一下提示（名单在 heroes.js）
