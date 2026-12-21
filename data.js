@@ -3599,7 +3599,7 @@ window.SGS={
   "id": "qun_x_fuwan",
   "name": "伏完",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "谋溃",
@@ -3629,7 +3629,7 @@ window.SGS={
   "id": "qun_x_liuxie",
   "name": "刘协",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "天命",
@@ -3673,7 +3673,7 @@ window.SGS={
   "id": "wei_x_yangxiu",
   "name": "杨修",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "啖酪",
@@ -3717,7 +3717,7 @@ window.SGS={
   "id": "wei_x_chenlin",
   "name": "陈琳",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "笔伐",
@@ -3761,7 +3761,7 @@ window.SGS={
   "id": "wei_x_caohong",
   "name": "曹洪",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "援护",
@@ -3791,7 +3791,7 @@ window.SGS={
   "id": "shu_x_xiahouba",
   "name": "夏侯霸",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "豹变",
@@ -3821,7 +3821,7 @@ window.SGS={
   "id": "qun_x_zhangbao",
   "name": "张宝",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "咒缚",
@@ -3865,7 +3865,7 @@ window.SGS={
   "id": "wei_x_lejin",
   "name": "乐进",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "骁果",
@@ -3895,7 +3895,7 @@ window.SGS={
   "id": "wei_x_caoang",
   "name": "曹昂",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "慷忾",
@@ -3925,7 +3925,7 @@ window.SGS={
   "id": "wu_x_zhugejin",
   "name": "诸葛瑾",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "缓释",
@@ -3983,7 +3983,7 @@ window.SGS={
   "id": "wu_x_zumao",
   "name": "祖茂",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "引兵",
@@ -4027,7 +4027,7 @@ window.SGS={
   "id": "wu_x_dingfeng",
   "name": "丁奉",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "短兵",
@@ -4071,7 +4071,7 @@ window.SGS={
   "id": "qun_x_panfeng",
   "name": "潘凤",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "狂斧",
@@ -4101,7 +4101,7 @@ window.SGS={
   "id": "shu_x_maliang",
   "name": "马良",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "自书",
@@ -4145,7 +4145,7 @@ window.SGS={
   "id": "wei_x_zhugedan",
   "name": "诸葛诞",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "功獒",
@@ -4189,7 +4189,7 @@ window.SGS={
   "id": "wei_x_chengyu",
   "name": "程昱",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "设伏",
@@ -4233,7 +4233,7 @@ window.SGS={
   "id": "qun_x_hetaihou",
   "name": "何太后",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "鸩毒",
@@ -4277,7 +4277,7 @@ window.SGS={
   "id": "wu_x_sunhao",
   "name": "孙皓",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "残蚀",
@@ -4335,7 +4335,7 @@ window.SGS={
   "id": "qun_x_wutugu",
   "name": "兀突骨",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "燃殇",
@@ -4379,7 +4379,7 @@ window.SGS={
   "id": "wei_x_caozhi",
   "name": "曹植",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "落英",
@@ -4447,7 +4447,7 @@ window.SGS={
   "id": "qun_x_gaoshun",
   "name": "高顺",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "陷阵",
@@ -4501,7 +4501,7 @@ window.SGS={
   "id": "qun_x_chengong",
   "name": "陈宫",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "明策",
@@ -4545,7 +4545,7 @@ window.SGS={
   "id": "shu_x_fazheng",
   "name": "法正",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "恩怨",
@@ -4599,7 +4599,7 @@ window.SGS={
   "id": "shu_x_masu",
   "name": "马谡",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "散谣",
@@ -4643,7 +4643,7 @@ window.SGS={
   "id": "wu_x_wuguotai",
   "name": "吴国太",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "甘露",
@@ -4697,7 +4697,7 @@ window.SGS={
   "id": "wu_x_xusheng",
   "name": "徐盛",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "破军",
@@ -4733,7 +4733,7 @@ window.SGS={
   "id": "wei_x_yujin",
   "name": "于禁",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "节钺",
@@ -4769,7 +4769,7 @@ window.SGS={
   "id": "wei_x_xunyou",
   "name": "荀攸",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "奇策",
@@ -4813,7 +4813,7 @@ window.SGS={
   "id": "shu_x_guanxingzhangbao",
   "name": "关兴张苞",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "父魂",
@@ -4849,7 +4849,7 @@ window.SGS={
   "id": "shu_x_liaohua",
   "name": "廖化",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "当先",
@@ -4903,7 +4903,7 @@ window.SGS={
   "id": "wu_x_chengpu",
   "name": "程普",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "疬火",
@@ -4947,7 +4947,7 @@ window.SGS={
   "id": "wu_x_handang",
   "name": "韩当",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "弓骑",
@@ -5001,7 +5001,7 @@ window.SGS={
   "id": "qun_x_liubiao",
   "name": "刘表",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "自守",
@@ -5055,7 +5055,7 @@ window.SGS={
   "id": "wei_x_zhonghui",
   "name": "钟会",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "权计",
@@ -5109,7 +5109,7 @@ window.SGS={
   "id": "wei_x_manchong",
   "name": "满宠",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "峻刑",
@@ -5163,7 +5163,7 @@ window.SGS={
   "id": "shu_x_guanping",
   "name": "关平",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "龙吟",
@@ -5193,7 +5193,7 @@ window.SGS={
   "id": "shu_x_jianyong",
   "name": "简雍",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "巧说",
@@ -5247,7 +5247,7 @@ window.SGS={
   "id": "shu_x_liufeng",
   "name": "刘封",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "陷嗣",
@@ -5277,7 +5277,7 @@ window.SGS={
   "id": "wu_x_panzhangmazhong",
   "name": "潘璋马忠",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "夺刀",
@@ -5331,7 +5331,7 @@ window.SGS={
   "id": "shu_x_mazhong",
   "name": "马忠",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "抚蛮",
@@ -5361,7 +5361,7 @@ window.SGS={
   "id": "wu_x_yufan",
   "name": "虞翻",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "纵玄",
@@ -5415,7 +5415,7 @@ window.SGS={
   "id": "qun_x_fuhuanghou",
   "name": "伏皇后",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "惴恐",
@@ -5469,7 +5469,7 @@ window.SGS={
   "id": "qun_x_liru",
   "name": "李儒",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "绝策",
@@ -5541,7 +5541,7 @@ window.SGS={
   "id": "shu_x_xushu",
   "name": "徐庶",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "无言",
@@ -5585,7 +5585,7 @@ window.SGS={
   "id": "shu_x_madai",
   "name": "马岱",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "马术",
@@ -5629,7 +5629,7 @@ window.SGS={
   "id": "qun_x_yuanshu",
   "name": "袁术",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "庸肆",
@@ -5673,7 +5673,7 @@ window.SGS={
   "id": "wei_x_lidian",
   "name": "李典",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "恂恂",
@@ -5717,7 +5717,7 @@ window.SGS={
   "id": "qun_x_gongsunzan",
   "name": "公孙瓒",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "义从",
@@ -5771,7 +5771,7 @@ window.SGS={
   "id": "wei_x_caozhen",
   "name": "曹真",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "司敌",
@@ -5807,7 +5807,7 @@ window.SGS={
   "id": "wei_x_chenqun",
   "name": "陈群",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "定品",
@@ -5861,7 +5861,7 @@ window.SGS={
   "id": "shu_x_wuyi",
   "name": "吴懿",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "奔袭",
@@ -5897,7 +5897,7 @@ window.SGS={
   "id": "shu_x_zhoucang",
   "name": "周仓",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "忠勇",
@@ -5933,7 +5933,7 @@ window.SGS={
   "id": "shu_x_zhangsong",
   "name": "张松",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "强识",
@@ -5977,7 +5977,7 @@ window.SGS={
   "id": "wu_x_guyong",
   "name": "顾雍",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "慎行",
@@ -6031,7 +6031,7 @@ window.SGS={
   "id": "qun_x_jushou",
   "name": "沮授",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "渐营",
@@ -6090,7 +6090,7 @@ window.SGS={
   "id": "qun_x_caifuren",
   "name": "蔡夫人",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "窃听",
@@ -6144,7 +6144,7 @@ window.SGS={
   "id": "wei_x_caorui",
   "name": "曹叡",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "恢拓",
@@ -6202,7 +6202,7 @@ window.SGS={
   "id": "wei_x_caoxiu",
   "name": "曹休",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "千驹",
@@ -6246,7 +6246,7 @@ window.SGS={
   "id": "wei_x_zhongyao",
   "name": "钟繇",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "活墨",
@@ -6290,7 +6290,7 @@ window.SGS={
   "id": "shu_x_liuchen",
   "name": "刘谌",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "战绝",
@@ -6334,7 +6334,7 @@ window.SGS={
   "id": "shu_x_zhangyi",
   "name": "张嶷",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "怃戎",
@@ -6388,7 +6388,7 @@ window.SGS={
   "id": "wu_x_sunxiu",
   "name": "孙休",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "宴诛",
@@ -6460,7 +6460,7 @@ window.SGS={
   "id": "qun_x_gongsunyuan",
   "name": "公孙渊",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "怀异",
@@ -6490,7 +6490,7 @@ window.SGS={
   "id": "qun_x_guotufengji",
   "name": "郭图逢纪",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "急攻",
@@ -6534,7 +6534,7 @@ window.SGS={
   "id": "qun_x_zhanglu",
   "name": "张鲁",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "义舍",
@@ -6592,7 +6592,7 @@ window.SGS={
   "id": "qun_x_tadun",
   "name": "蹋顿",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "乱战",
@@ -6622,7 +6622,7 @@ window.SGS={
   "id": "wei_x_wanglang",
   "name": "王朗",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "鼓舌",
@@ -6666,7 +6666,7 @@ window.SGS={
   "id": "wu_x_buzhi",
   "name": "步骘",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "弘德",
@@ -6710,7 +6710,7 @@ window.SGS={
   "id": "shu_x_mizhu",
   "name": "糜竺",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "资援",
@@ -6754,7 +6754,7 @@ window.SGS={
   "id": "wu_x_hanze",
   "name": "阚泽",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "下书",
@@ -6798,7 +6798,7 @@ window.SGS={
   "id": "qun_x_wangyun",
   "name": "王允",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "连计",
@@ -6842,7 +6842,7 @@ window.SGS={
   "id": "shu_x_sunqian",
   "name": "孙乾",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "谦雅",
@@ -6886,7 +6886,7 @@ window.SGS={
   "id": "shu_x_liyan",
   "name": "李严",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "督粮",
@@ -6930,7 +6930,7 @@ window.SGS={
   "id": "shu_x_huanghao",
   "name": "黄皓",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "寝情",
@@ -6974,7 +6974,7 @@ window.SGS={
   "id": "qun_x_zhangrang",
   "name": "张让",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "滔乱",
@@ -7004,7 +7004,7 @@ window.SGS={
   "id": "wu_x_xuezong",
   "name": "薛综",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "复难",
@@ -7048,7 +7048,7 @@ window.SGS={
   "id": "qun_x_liuyan",
   "name": "刘焉",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "图射",
@@ -7092,7 +7092,7 @@ window.SGS={
   "id": "shu_x_dongyun",
   "name": "董允",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "秉正",
@@ -7136,7 +7136,7 @@ window.SGS={
   "id": "wei_x_lvqian",
   "name": "吕虔",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "威虏",
@@ -7180,7 +7180,7 @@ window.SGS={
   "id": "qun_x_zhangliang",
   "name": "张梁",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "集军",
@@ -7224,7 +7224,7 @@ window.SGS={
   "id": "shu_x_yanyan",
   "name": "严颜",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "拒战",
@@ -7260,7 +7260,7 @@ window.SGS={
   "id": "shu_x_wangping",
   "name": "王平",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "飞军",
@@ -7304,7 +7304,7 @@ window.SGS={
   "id": "wu_x_luji",
   "name": "陆绩",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "怀橘",
@@ -7362,7 +7362,7 @@ window.SGS={
   "id": "wu_x_sunliang",
   "name": "孙亮",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "溃诛",
@@ -7420,7 +7420,7 @@ window.SGS={
   "id": "wei_x_kuaiyuekuailiang",
   "name": "蒯越蒯良",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "荐降",
@@ -7464,7 +7464,7 @@ window.SGS={
   "id": "qun_x_xuyou",
   "name": "许攸",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "成略",
@@ -7522,7 +7522,7 @@ window.SGS={
   "id": "qun_x_luzhi",
   "name": "卢植",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "阴", "sy": 1,
   "skills": [
    {
     "name": "明任",
@@ -7566,7 +7566,7 @@ window.SGS={
   "id": "qun_x_liuqi",
   "name": "刘琦",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "问计",
@@ -7610,7 +7610,7 @@ window.SGS={
   "id": "shu_x_yiji",
   "name": "伊籍",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "机捷",
@@ -7654,7 +7654,7 @@ window.SGS={
   "id": "qun_x_lijue",
   "name": "李傕",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "狼袭",
@@ -7698,7 +7698,7 @@ window.SGS={
   "id": "qun_x_guosi",
   "name": "郭汜",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "贪狈",
@@ -7742,7 +7742,7 @@ window.SGS={
   "id": "wei_x_simazhao",
   "name": "司马昭",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "挟征",
@@ -7804,7 +7804,7 @@ window.SGS={
   "id": "qun_x_zhangji",
   "name": "张济",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "掠命",
@@ -7848,7 +7848,7 @@ window.SGS={
   "id": "qun_x_fanchou",
   "name": "樊稠",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "兴乱",
@@ -7878,7 +7878,7 @@ window.SGS={
   "id": "qun_x_liuyao",
   "name": "刘繇",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "星火燎原", "sy": 1,
   "skills": [
    {
     "name": "戡难",
@@ -7908,7 +7908,7 @@ window.SGS={
   "id": "qun_x_shenpei",
   "name": "审配",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "守邺",
@@ -7952,7 +7952,7 @@ window.SGS={
   "id": "qun_x_hejin",
   "name": "何进",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "谋诛",
@@ -7996,7 +7996,7 @@ window.SGS={
   "id": "qun_x_hansui",
   "name": "韩遂",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "逆乱",
@@ -8040,7 +8040,7 @@ window.SGS={
   "id": "qun_x_taoqian",
   "name": "陶谦",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "招祸",
@@ -8098,7 +8098,7 @@ window.SGS={
   "id": "wei_x_liuye",
   "name": "刘晔",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "破橹",
@@ -8142,7 +8142,7 @@ window.SGS={
   "id": "qun_x_simahui",
   "name": "司马徽",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "荐杰",
@@ -8200,7 +8200,7 @@ window.SGS={
   "id": "shu_x_ganfuren",
   "name": "甘夫人",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "淑慎",
@@ -8244,7 +8244,7 @@ window.SGS={
   "id": "qun_x_kongrong",
   "name": "孔融",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "名士",
@@ -8288,7 +8288,7 @@ window.SGS={
   "id": "qun_x_jiling",
   "name": "纪灵",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "双刃",
@@ -8318,7 +8318,7 @@ window.SGS={
   "id": "qun_x_tianfeng",
   "name": "田丰",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "死谏",
@@ -8362,7 +8362,7 @@ window.SGS={
   "id": "qun_x_zoushi",
   "name": "邹氏",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "祸水",
@@ -8406,7 +8406,7 @@ window.SGS={
   "id": "shu_x_jiangwanfeiyi",
   "name": "蒋琬费祎",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "生息",
@@ -8450,7 +8450,7 @@ window.SGS={
   "id": "shu_x_feiyi",
   "name": "费祎",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "谏喻",
@@ -8494,7 +8494,7 @@ window.SGS={
   "id": "shu_x_mifuren",
   "name": "糜夫人",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "闺秀",
@@ -8538,7 +8538,7 @@ window.SGS={
   "id": "qun_x_zhangren",
   "name": "张任",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "穿心",
@@ -8582,7 +8582,7 @@ window.SGS={
   "id": "wu_x_lvfan",
   "name": "吕范",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "调度",
@@ -8626,7 +8626,7 @@ window.SGS={
   "id": "wei_x_guanqiujian",
   "name": "毌丘俭",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "征荣",
@@ -8670,7 +8670,7 @@ window.SGS={
   "id": "shu_x_zhugezhan",
   "name": "诸葛瞻",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "罪论",
@@ -8714,7 +8714,7 @@ window.SGS={
   "id": "wu_x_lukang",
   "name": "陆抗",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "谦节",
@@ -8772,7 +8772,7 @@ window.SGS={
   "id": "qun_x_zhangxiu",
   "name": "张绣",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "雄乱",
@@ -8816,7 +8816,7 @@ window.SGS={
   "id": "wei_x_haozhao",
   "name": "郝昭",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "雷", "sy": 1,
   "skills": [
    {
     "name": "镇骨",
@@ -8846,7 +8846,7 @@ window.SGS={
   "id": "wu_x_xugong",
   "name": "许贡",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "表召",
@@ -8890,7 +8890,7 @@ window.SGS={
   "id": "shu_x_zhangyi2",
   "name": "张翼",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "执义",
@@ -8920,7 +8920,7 @@ window.SGS={
   "id": "qun_x_yangbiao",
   "name": "杨彪",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "昭汉",
@@ -8978,7 +8978,7 @@ window.SGS={
   "id": "qun_x_chendeng",
   "name": "陈登",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "周旋",
@@ -9022,7 +9022,7 @@ window.SGS={
   "id": "qun_x_dongcheng",
   "name": "董承",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "承诏",
@@ -9052,7 +9052,7 @@ window.SGS={
   "id": "shu_x_yangyi",
   "name": "杨仪",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "度断",
@@ -9096,7 +9096,7 @@ window.SGS={
   "id": "shu_x_dengzhi",
   "name": "邓芝",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "急盟",
@@ -9140,7 +9140,7 @@ window.SGS={
   "id": "qun_x_dingyuan",
   "name": "丁原",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "备诛",
@@ -9170,7 +9170,7 @@ window.SGS={
   "id": "wei_x_simashi",
   "name": "司马师",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "败移",
@@ -9228,7 +9228,7 @@ window.SGS={
   "id": "qun_x_gongsunkang",
   "name": "公孙康",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "据辽",
@@ -9262,7 +9262,7 @@ window.SGS={
   "id": "qun_x_xunchen",
   "name": "荀谌",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "危迫",
@@ -9320,7 +9320,7 @@ window.SGS={
   "id": "qun_x_nanhualaoxian",
   "name": "南华老仙",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "御风",
@@ -9364,7 +9364,7 @@ window.SGS={
   "id": "qun_x_duyu",
   "name": "杜预",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "武库",
@@ -9408,7 +9408,7 @@ window.SGS={
   "id": "wu_x_wujing",
   "name": "吴景",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "合击",
@@ -9438,7 +9438,7 @@ window.SGS={
   "id": "qun_x_yanghu",
   "name": "羊祜",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "明伐",
@@ -9482,7 +9482,7 @@ window.SGS={
   "id": "wei_x_huaxin",
   "name": "华歆",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "渊清",
@@ -9526,7 +9526,7 @@ window.SGS={
   "id": "shu_x_xujing",
   "name": "许靖",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "博名",
@@ -9570,7 +9570,7 @@ window.SGS={
   "id": "shu_x_xiangchong",
   "name": "向宠",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "固营",
@@ -9614,7 +9614,7 @@ window.SGS={
   "id": "qun_x_liuzhang",
   "name": "刘璋",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "据土",
@@ -9672,7 +9672,7 @@ window.SGS={
   "id": "wu_x_zhangwen",
   "name": "张温",
   "f": "wu",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "戈帛",
@@ -9716,7 +9716,7 @@ window.SGS={
   "id": "shu_x_qiaozhou",
   "name": "谯周",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "一将成名", "sy": 1,
   "skills": [
    {
     "name": "知命",
@@ -9760,7 +9760,7 @@ window.SGS={
   "id": "qun_x_gaolan",
   "name": "高览",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "峻攻",
@@ -9804,7 +9804,7 @@ window.SGS={
   "id": "wei_x_maojie",
   "name": "毛玠",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "秉清",
@@ -9834,7 +9834,7 @@ window.SGS={
   "id": "wei_x_wangshuang",
   "name": "王双",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "异勇",
@@ -9878,7 +9878,7 @@ window.SGS={
   "id": "qun_x_huangfusong",
   "name": "皇甫嵩",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "讨乱",
@@ -9936,7 +9936,7 @@ window.SGS={
   "id": "qun_x_zhujun",
   "name": "朱儁",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "佯解",
@@ -9994,7 +9994,7 @@ window.SGS={
   "id": "qun_x_wangjun",
   "name": "王濬",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "筑舰",
@@ -10038,7 +10038,7 @@ window.SGS={
   "id": "wei_x_caosong",
   "name": "曹嵩",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "亿金",
@@ -10082,7 +10082,7 @@ window.SGS={
   "id": "wei_x_huban",
   "name": "胡班",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "义烈",
@@ -10112,7 +10112,7 @@ window.SGS={
   "id": "wei_x_caomao",
   "name": "曹髦",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "潜龙",
@@ -10151,7 +10151,7 @@ window.SGS={
   "id": "wei_x_wenqin",
   "name": "文钦",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "孛明",
@@ -10195,7 +10195,7 @@ window.SGS={
   "id": "qun_x_jiachong",
   "name": "贾充",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "悖逆",
@@ -10239,7 +10239,7 @@ window.SGS={
   "id": "wei_x_wangjing",
   "name": "王经",
   "f": "wei",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "阻进",
@@ -10283,7 +10283,7 @@ window.SGS={
   "id": "qun_x_huangzu",
   "name": "黄祖",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "鸱张",
@@ -10327,7 +10327,7 @@ window.SGS={
   "id": "qun_x_mengda",
   "name": "孟达",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "积戾",
@@ -10371,7 +10371,7 @@ window.SGS={
   "id": "shu_x_guoyouzhi",
   "name": "郭攸之",
   "f": "shu",
-  "pack": "说书武将",
+  "pack": "其他", "sy": 1,
   "skills": [
    {
     "name": "裨阙",
@@ -10388,7 +10388,7 @@ window.SGS={
   "id": "qun_x_mateng",
   "name": "马腾",
   "f": "qun",
-  "pack": "说书武将",
+  "pack": "荟萃", "sy": 1,
   "skills": [
    {
     "name": "马术",

@@ -276,7 +276,8 @@ const pk=n=>{const b=n.replace('（界）','').replace(/^神/,'');return b==='�
 const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me?[r[1],r[2]]:r[1]===me?[r[0],r[3]]:null).filter(Boolean).map(([n,t])=>({n,t,g:D.generals.find(x=>pk(x.name)===n&&x.f!=='shen'&&!x.name.startsWith('卧龙'))||D.generals.find(x=>pk(x.name)===n)})).filter(r=>r.g)};
 const EQ_TYPES=['武器','防具','防御马','进攻马'];
 const ptsHtml=a=>a.map(x=>{const ex=x.includes('(EX)');const t=x.replace('(EX)','');return `<span class="pt${'♥♦'.includes(t[0])?' red':''}">${esc(t)}${ex?'<i>EX</i>':''}</span>`}).join('');
-const PACKS=['真神','标准包','风','火','林','山','说书武将'];
+const PACKS=['真神','标准包','风','火','林','山','阴','雷','一将成名','星火燎原','荟萃','其他','说书武将'];
+const inPack=(g,p)=>p==='全部'||g.pack===p||(p==='说书武将'&&g.sy);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const tabs=$('tabs'),main=$('main'),stopBtn=$('stop'),sheet=$('sheet'),sh=$('sh');
@@ -438,7 +439,7 @@ function render(){try{yyTopUpd()}catch(e){}
     return;
   }
   const inFac=D.generals.filter(g=>fac==='全部'||g.f===fac);
-  const packs=PACKS.filter(p=>inFac.some(g=>g.pack===p));
+  const packs=PACKS.filter(p=>inFac.some(g=>inPack(g,p)));
   if(pack!=='全部'&&!packs.includes(pack))pack='全部';
   main.innerHTML=`<div class="bar"><input class="search" id="q" type="search" placeholder="搜索武将" value="${esc(query)}"></div>
   <div class="chips">${[{id:'全部',name:'全部',c:'var(--card)'},...FACS].map(f=>`<button class="chip fc" data-fac="${f.id}" style="--c:${f.c}" aria-pressed="${f.id===fac}">${f.name}</button>`).join('')}</div>
@@ -447,7 +448,7 @@ function render(){try{yyTopUpd()}catch(e){}
 }
 function renderList(){
   const list=$('list');if(!list)return;
-  const gs=query?D.generals.filter(g=>g.name.includes(query)):D.generals.filter(g=>(fac==='全部'||g.f===fac)&&(pack==='全部'||g.pack===pack));
+  const gs=query?D.generals.filter(g=>g.name.includes(query)):D.generals.filter(g=>(fac==='全部'||g.f===fac)&&inPack(g,pack));
   if(!gs.length){list.innerHTML='<p class="empty">没有找到武将</p>';return}
   if(!query&&fac==='全部'){list.innerHTML=FACS.map(f=>{const s=gs.filter(g=>g.f===f.id);return s.length?`<h2 class="fh" style="--c:${f.c}">${f.name}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');return}
   if(query||pack!=='全部'){list.innerHTML=`<div class="grid">${gs.map(tile).join('')}</div>`;return}
