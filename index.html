@@ -113,6 +113,7 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .kb small{font:11px/1.3 "Noto Serif SC",serif;color:#5d564c}
 .kb .mod{background:linear-gradient(#8d939b,#6b7077)}.kb .mod .top{background:radial-gradient(120% 90% at 50% 30%,#b9bec5,#9ba1a9)}.kb .mod b{color:#1d2024}.kb .mod small{color:#2e3338}
 .kb .acc{background:linear-gradient(#c2462e,#97301c)}.kb .acc .top{background:radial-gradient(120% 90% at 50% 30%,#ef6a4c,#d6492d)}.kb .acc b,.kb .acc small{color:#fff6ef}
+.mmh{margin-top:22px}.mml{display:grid;gap:8px}.mm{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--c,var(--card));border-radius:10px;background:var(--panel,#fffaf0);color:var(--ink);cursor:pointer}.mm img,.mm .mmn{width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:top;flex:none;background:#0001;display:grid;place-items:center;font:700 20px serif}.mm .mmt{flex:1;display:flex;flex-direction:column;gap:2px}.mm b{font:600 16px/1.35 "Noto Serif SC",serif}.mm small{font-size:12px;color:var(--muted,#776)}.mm.playing{background:#fff1c9}
 .kb button:active,.kb button.playing{transform:translateY(3px);padding-bottom:6px;box-shadow:0 0 0 #15161a,0 2px 3px #000a}
 .kb button:last-child:nth-child(3n+1){grid-column:1/-1;height:72px}.kb button:last-child:nth-child(3n+2){grid-column:span 2}
 .kb button.playing .top{background:radial-gradient(120% 90% at 50% 30%,#ffe9a8,#f0c75a)}.kb button.playing b,.kb button.playing small{color:#2b1d05}
@@ -235,7 +236,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="jxpj.js?v=1797868300"></script>
 <script src="pick.js?v=1797868300"></script>
 <script src="skins.js?v=1797868300"></script>
-<script src="fun.js?v=1797868300"></script>
+<script src="fun.js?v=1797868300"></script><script src="memes.js"></script>
 </head>
 <body>
 <header>
@@ -358,7 +359,7 @@ function play(src,text,els){
 }
 // 点击特效：冲击波 + 火花 + 卡牌名飞字 + 按钮抖一下
 document.addEventListener('pointerdown',e=>{
-  const b=e.target.closest&&e.target.closest('.g,.cb,.ln,[data-s],[data-k],#shimg');if(!b)return;
+  const b=e.target.closest&&e.target.closest('.g,.cb,.ln,[data-s],[data-k],[data-m],#shimg');if(!b)return;
   const box=document.createElement('div');box.className='tapfx';box.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
   let h='<i class="ring"></i>';const n=8,o=Math.random()*360;
   for(let k=0;k<n;k++)h+=`<i class="sp" style="--a:${Math.round(o+k*360/n+Math.random()*20)}deg"></i>`;
@@ -428,8 +429,8 @@ function render(){try{yyTopUpd()}catch(e){}
     main.innerHTML=groups.map(gr=>`<h2>${esc(gr)}</h2><div class="fx">${D.sfx.map((s,i)=>s.g===gr?`<button data-s="${i}">${esc(s.name)}</button>`:'').join('')}</div>`).join('');
     return;
   }
-  if(cur==='fun'){const F=window.SGS_FUN||[];F.forEach(x=>preload(x.audio));
-    main.innerHTML=`<p class="hint">对局里按一下，用神・赖的声音替你说</p><div class="kb">${F.map((x,i)=>`<button data-k="${i}" class="${x.style||''}" aria-label="${esc(x.text)}"><span class="top"><b>${esc(x.key)}</b><small>${esc(x.text)}</small></span></button>`).join('')}</div>`;
+  if(cur==='fun'){const F=window.SGS_FUN||[];F.forEach(x=>preload(x.audio));(window.SGS_MEME||[]).forEach(x=>preload(x.a));
+    main.innerHTML=`<p class="hint">对局里按一下，用神・赖的声音替你说</p><div class="kb">${F.map((x,i)=>`<button data-k="${i}" class="${x.style||''}" aria-label="${esc(x.text)}"><span class="top"><b>${esc(x.key)}</b><small>${esc(x.text)}</small></span></button>`).join('')}</div>${memeHtml()}`;
     return;
   }
   if(cur==='god'){
@@ -489,6 +490,7 @@ function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')],md=(window.SGS_MODES||{})[g.name.replace(/（界）$/,'')];if(!t&&!md)return '';
   return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${(t||[]).map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}${md?['斗地主','2v2'].map((l,i)=>`<div class="tr md"><b>${l}</b><div>${gdLink(md[i])}</div></div>`).join(''):''}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
 }
+function memeHtml(){const M=window.SGS_MEME||[];if(!M.length)return '';return `<h2 class="mmh">武将名台词</h2><p class="hint">游戏原声，点一下就放</p><div class="mml">${M.map((x,i)=>{const g=D.generals.find(y=>y.id===x.id);return `<button class="mm" data-m="${i}"${g?` style="--c:${facC(g.f)}"`:''}>${g?`<img loading="lazy" ${pAttr(g)} alt="">`:`<span class="mmn">${esc(x.n[0])}</span>`}<span class="mmt"><b>${esc(x.t)}</b><small>${esc(x.n)} · ${esc(x.m)}</small></span>${SPK}</button>`}).join('')}</div>`}
 // ===== 选将助手：按人数、身份、主公武将，给手里的候选武将排序并说理由 =====
 const PICK=window.SGS_PICK||{};
 const pkName=g=>g.name.replace(/（界）$/,'');
@@ -767,6 +769,7 @@ main.addEventListener('click',e=>{
   else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];const v=pickM(q);play(v?v[1]:(EQN[q.name]||EQ_SFX),v?q.name:'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null)}
   else if(cb){const c=CARDS[cb.dataset.c],v=sex==='m'&&pickM(c);if(v)play(v[1],c.name,[cb]);else play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
+  else if(e.target.closest('[data-m]')){const mb=e.target.closest('[data-m]'),x=(window.SGS_MEME||[])[mb.dataset.m];if(x)play(x.a,x.t,[mb])}
   else if(e.target.closest('[data-k]')){const kb=e.target.closest('[data-k]'),x=(window.SGS_FUN||[])[kb.dataset.k];if(x)play(x.audio,x.text,[kb])}
 });
 main.addEventListener('click',e=>{const p=e.target.closest('img.yypic');if(p)zoomImg(p.src)});
