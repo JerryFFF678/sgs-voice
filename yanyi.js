@@ -670,7 +670,7 @@ window.SGS_YANYI=[
 ]
 }
 },
-"audio": "audio/yanyi/yy04v5.mp3",
+"audio": "audio/yanyi/yy04v6.mp3",
 "sync": [
 [
 0.6,
