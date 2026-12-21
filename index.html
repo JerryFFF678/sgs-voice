@@ -614,16 +614,19 @@ function pkClick(e){
 // 神・赖朗读（skill-voices.js）：点技能那一行或神谕（大白话解读）那一段就播放，名字/标签后面有个小喇叭
 const SKI=`<span class="skico">${SPK}</span>`,skA=f=>f?` data-ska="audio/skv/${f}.mp3"`:'';
 // 技能描述里提到的其他技能（subskills.js）：括号里的详情去掉，名字加下划线，点一下弹出详情（+神谕）
-const SUBSK=window.SGS_SUBSK||{SUB:{},TRIM:{}};let SKN=null;
-function skFind(n){if(!SKN){SKN={};for(const g of D.generals)for(const k of [...g.skills,...(g.skillsStd||[])])if(!SKN[k.name])SKN[k.name]={d:k.desc,g}}return SKN[n]}
-function skLink(t,self){const ok=n=>n!==self&&(SUBSK.SUB[n]||skFind(n)),U=n=>`<u class="sks" data-sk="${n}">${n}</u>`;return esc(t).replace(/技能([\u4e00-\u9fff]{2})(?:(和|、)([\u4e00-\u9fff]{2}))?/g,(m,a,j,b)=>'技能'+(ok(a)?U(a):a)+(j?j+(ok(b)?U(b):b):'')).replace(/(“|&quot;|「)([\u4e00-\u9fff]{2,4})(”|&quot;|」)/g,(m,a,n,b)=>n!==self&&(SUBSK.SUB[n]||skFind(n))?`${a}<u class="sks" data-sk="${n}">${n}</u>${b}`:m)}
-function subTip(u){document.querySelectorAll('.skbub').forEach(x=>x.remove());const n=u.dataset.sk,f=skFind(n),d=SUBSK.SUB[n]||(f&&f.d);if(!d)return;
-  const ex=EX['sub|'+n]||(f&&EX[f.g.id+'|'+n]),own=f&&!SUBSK.SUB[n]?`<small data-go="${f.g.id}">${esc(f.g.name)}的技能 ›</small>`:'';
-  const b=document.createElement('div');b.className='skbub';b.innerHTML=`<b>${esc(n)}</b>${own}<p>${skLink(d,n)}</p>${ex?`<p class="ex"><i>神谕</i>${esc(ex)}</p>`:''}`;
+const SUBSK=window.SGS_SUBSK||{SUB:{},SUBC:{},TRIM:{}};let SKN=null;
+// skFind(n,ex)：找拥有技能 n 的武将（优先不是 ex 这位的）
+function skFind(n,ex){if(!SKN){SKN={};for(const g of D.generals)for(const k of [...g.skills,...(g.skillsStd||[])])(SKN[k.name]=SKN[k.name]||[]).some(x=>x.g===g)||SKN[k.name].push({d:k.desc,g})}const l=SKN[n];return l&&(l.find(x=>x.g.id!==ex)||(ex?null:l[0]))}
+const subD=(n,c)=>(SUBSK.SUBC||{})[c+n]||SUBSK.SUB[n];
+// c = 上下文 “武将id|” 或 “武将id|std|”
+function skLink(t,self,c){c=c||'';const gid=c.split('|')[0],ok=n=>n!==self&&(subD(n,c)||skFind(n,gid)||(SKN&&SKN[n])),U=n=>`<u class="sks" data-sk="${n}" data-c="${c}">${n}</u>`;skFind('');return esc(t).replace(/技能([\u4e00-\u9fff]{2})(?:(和|、)([\u4e00-\u9fff]{2}))?/g,(m,a,j,b)=>'技能'+(ok(a)?U(a):a)+(j?j+(ok(b)?U(b):b):'')).replace(/(“|&quot;|「)([\u4e00-\u9fff]{2,4})(※?)(”|&quot;|」)/g,(m,a,n,x,b)=>ok(n)?`${a}${U(n)}${b}`:m)}
+function subTip(u){document.querySelectorAll('.skbub').forEach(x=>x.remove());const n=u.dataset.sk,c=u.dataset.c||'',gid=c.split('|')[0],sd=subD(n,c),f=skFind(n,gid),mine=!f&&SKN[n]&&SKN[n][0],d=sd||(f||mine||{}).d;if(!d)return;
+  const ex=EX[c+n]||EX['sub|'+n]||(f&&EX[f.g.id+'|'+n]),own=f?`<small data-go="${f.g.id}">${sd?'也是':''}${esc(f.g.name)}的技能 ›</small>`:'';
+  const b=document.createElement('div');b.className='skbub';b.innerHTML=`<b>${esc(n)}</b>${own}<p>${skLink(d,n,f&&!sd?f.g.id+'|':c)}</p>${ex?`<p class="ex"><i>神谕</i>${esc(ex)}</p>`:''}`;
   document.body.appendChild(b);const r=u.getBoundingClientRect(),w=Math.min(320,innerWidth-24);b.style.width=w+'px';b.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
   b.style.top=(r.bottom+8+b.offsetHeight<innerHeight?r.bottom+8:Math.max(8,r.top-8-b.offsetHeight))+'px'}
 document.addEventListener('click',e=>{const xb=e.target.closest('[data-exb]');if(xb){e.stopPropagation();const x=xb.nextElementSibling,o=x.hidden;x.hidden=!o;xb.setAttribute('aria-expanded',o);return}const u=e.target.closest('u.sks');if(u){e.stopPropagation();subTip(u);return}const go=e.target.closest('.skbub [data-go]');document.querySelectorAll('.skbub').forEach(x=>x.remove());if(go){e.stopPropagation();stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true)}},true);
-function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${skLink(SUBSK.TRIM[key]||k.desc,k.name)}${ex?`<button class="exb" data-exb aria-expanded="false">神谕</button><span class="ex" hidden${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
+function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${skLink(SUBSK.TRIM[key]||k.desc,k.name,g.id+'|'+pre)}${ex?`<button class="exb" data-exb aria-expanded="false">神谕</button><span class="ex" hidden${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
 function skHtml(g){
   if(!(g.skills||[]).length)return '';
   if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
