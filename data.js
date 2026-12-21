@@ -6106,6 +6106,11 @@ window.SGS={
     "audio": "audio/gv/qun_x_jushou.mp3#t=4.49,8.30"
    },
    {
+    "skill": "渐营",
+    "text": "得胜已是定局，何必急功近利？",
+    "audio": "audio/gv/qun_x_jushou_2.mp3"
+   },
+   {
     "skill": "矢北",
     "text": "只有杀身之士，绝无降曹之夫！",
     "audio": "audio/gv/qun_x_jushou.mp3#t=8.60,12.76"
