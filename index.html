@@ -127,6 +127,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .yyhb .hpt{float:left;width:96px;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:8px;border:2px solid var(--hc,var(--shen));margin:2px 12px 6px 0;cursor:zoom-in;background:#1d150d}.yyhb .hsk{clear:both}.yyhb .hsr{clear:both;margin-top:8px;padding-top:8px;border-top:1px solid #6b5236}.yyhb .hsr div{display:flex;gap:6px;overflow-x:auto;margin-top:4px}.yyhb .hsr img{flex:0 0 auto;width:64px;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:6px;cursor:zoom-in}
 .yyh{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--hc,var(--shen));text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
 .yyid{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-indent:0;border-bottom:1.5px dashed var(--shen);line-height:inherit}.yyid rt{color:var(--shen)}
+.skbub{position:fixed;z-index:60;background:#2c2015;color:#f4e7cf;border:1px solid #6b5236;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px #000a;max-height:60vh;overflow:auto}.skbub b{font:400 21px/1.2 "Ma Shan Zheng",serif;color:#e8c97a;margin-right:8px}.skbub small{color:#c9b391;font-size:13px;cursor:pointer;text-decoration:underline}.skbub p{margin:6px 0 0;font-size:15px;line-height:1.6}.skbub .ex{display:block;padding:8px 10px;border-radius:8px;background:#3a2b1d}.skbub .ex i{font-style:normal;color:#e8c97a;margin-right:6px}.skbub u.sks{color:#f0c36a}u.sks{text-decoration:underline;text-decoration-style:solid;text-underline-offset:3px;color:var(--c,#c0392b);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .yybub{position:absolute;z-index:20;background:#2c2015;color:#f4e7cf;border:1px solid #6b5236;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px #000a}.yybub b{font:400 22px/1.2 "Ma Shan Zheng",serif;color:#e8c97a;margin-right:8px}.yybub small{color:#c9b391;font-size:13px}.yybub p{margin:6px 0 0;font-size:15px;line-height:1.6}.yybub.yyhb{max-height:62vh;overflow:auto}.yyhb .hf{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:var(--hc);color:#fff;font-size:13px;line-height:20px;vertical-align:2px}.yyhb .hsk{margin-top:8px;padding-top:8px;border-top:1px solid #6b5236}.yyhb .hsk p{font-size:14px}.yyhb .hsk b{font:700 15px/1.4 inherit;color:#e8c97a;margin-right:6px}.yyhb h4{margin:10px 0 0;font-size:13px;color:#c9b391;font-weight:400}
 .yyt p{transition:background .4s,box-shadow .4s;border-radius:6px}.yyt p.yyon{background:rgba(201,162,39,.16);box-shadow:-8px 0 0 rgba(201,162,39,.16),8px 0 0 rgba(201,162,39,.16)}
 .yyt p{position:relative}.yyt p.yyon::before{content:"";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:11px;background:var(--shen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M4 9v6h4l5 4V5L8 9zm12.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 1px 4px #0005;animation:yySpk 1.2s ease-in-out infinite;pointer-events:none}@keyframes yySpk{50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.yyt p.yyon::before{animation:none}}.yyt.yys p[data-i]{cursor:pointer}.yyt p[data-i]{touch-action:manipulation}
@@ -225,6 +226,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="hp.js?v=1797862385"></script>
 <script src="guide.js?v=1797862385"></script>
 <script src="skill-voices.js?v=1797862385"></script>
+<script src="subskills.js"></script>
 <script src="explains.js?v=1797862385"></script>
 <script src="pinyin.js?v=1797862385"></script>
 <script src="tips.js?v=1797862385"></script>
@@ -610,7 +612,17 @@ function pkClick(e){
 // 技能：有标准版时显示“界限突破 / 标准”切换（文字来自三国杀移动版官网）
 // 神・赖朗读（skill-voices.js）：点技能那一行或神谕（大白话解读）那一段就播放，名字/标签后面有个小喇叭
 const SKI=`<span class="skico">${SPK}</span>`,skA=f=>f?` data-ska="audio/skv/${f}.mp3"`:'';
-function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${esc(k.desc)}${ex?`<span class="ex"${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
+// 技能描述里提到的其他技能（subskills.js）：括号里的详情去掉，名字加下划线，点一下弹出详情（+神谕）
+const SUBSK=window.SGS_SUBSK||{SUB:{},TRIM:{}};let SKN=null;
+function skFind(n){if(!SKN){SKN={};for(const g of D.generals)for(const k of [...g.skills,...(g.skillsStd||[])])if(!SKN[k.name])SKN[k.name]={d:k.desc,g}}return SKN[n]}
+function skLink(t,self){return esc(t).replace(/(“|&quot;|「)([\u4e00-\u9fff]{2,4})(”|&quot;|」)/g,(m,a,n,b)=>n!==self&&(SUBSK.SUB[n]||skFind(n))?`${a}<u class="sks" data-sk="${n}">${n}</u>${b}`:m)}
+function subTip(u){document.querySelectorAll('.skbub').forEach(x=>x.remove());const n=u.dataset.sk,f=skFind(n),d=SUBSK.SUB[n]||(f&&f.d);if(!d)return;
+  const ex=EX['sub|'+n]||(f&&EX[f.g.id+'|'+n]),own=f&&!SUBSK.SUB[n]?`<small data-go="${f.g.id}">${esc(f.g.name)}的技能 ›</small>`:'';
+  const b=document.createElement('div');b.className='skbub';b.innerHTML=`<b>${esc(n)}</b>${own}<p>${skLink(d,n)}</p>${ex?`<p class="ex"><i>神谕</i>${esc(ex)}</p>`:''}`;
+  document.body.appendChild(b);const r=u.getBoundingClientRect(),w=Math.min(320,innerWidth-24);b.style.width=w+'px';b.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+  b.style.top=(r.bottom+8+b.offsetHeight<innerHeight?r.bottom+8:Math.max(8,r.top-8-b.offsetHeight))+'px'}
+document.addEventListener('click',e=>{const u=e.target.closest('u.sks');if(u){e.stopPropagation();subTip(u);return}const go=e.target.closest('.skbub [data-go]');document.querySelectorAll('.skbub').forEach(x=>x.remove());if(go){e.stopPropagation();stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true)}},true);
+function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${skLink(SUBSK.TRIM[key]||k.desc,k.name)}${ex?`<span class="ex"${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
 function skHtml(g){
   if(!(g.skills||[]).length)return '';
   if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
