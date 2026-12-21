@@ -615,7 +615,7 @@ const SKI=`<span class="skico">${SPK}</span>`,skA=f=>f?` data-ska="audio/skv/${f
 // 技能描述里提到的其他技能（subskills.js）：括号里的详情去掉，名字加下划线，点一下弹出详情（+神谕）
 const SUBSK=window.SGS_SUBSK||{SUB:{},TRIM:{}};let SKN=null;
 function skFind(n){if(!SKN){SKN={};for(const g of D.generals)for(const k of [...g.skills,...(g.skillsStd||[])])if(!SKN[k.name])SKN[k.name]={d:k.desc,g}}return SKN[n]}
-function skLink(t,self){return esc(t).replace(/(“|&quot;|「)([\u4e00-\u9fff]{2,4})(”|&quot;|」)/g,(m,a,n,b)=>n!==self&&(SUBSK.SUB[n]||skFind(n))?`${a}<u class="sks" data-sk="${n}">${n}</u>${b}`:m)}
+function skLink(t,self){const ok=n=>n!==self&&(SUBSK.SUB[n]||skFind(n)),U=n=>`<u class="sks" data-sk="${n}">${n}</u>`;return esc(t).replace(/技能([\u4e00-\u9fff]{2})(?:(和|、)([\u4e00-\u9fff]{2}))?/g,(m,a,j,b)=>'技能'+(ok(a)?U(a):a)+(j?j+(ok(b)?U(b):b):'')).replace(/(“|&quot;|「)([\u4e00-\u9fff]{2,4})(”|&quot;|」)/g,(m,a,n,b)=>n!==self&&(SUBSK.SUB[n]||skFind(n))?`${a}<u class="sks" data-sk="${n}">${n}</u>${b}`:m)}
 function subTip(u){document.querySelectorAll('.skbub').forEach(x=>x.remove());const n=u.dataset.sk,f=skFind(n),d=SUBSK.SUB[n]||(f&&f.d);if(!d)return;
   const ex=EX['sub|'+n]||(f&&EX[f.g.id+'|'+n]),own=f&&!SUBSK.SUB[n]?`<small data-go="${f.g.id}">${esc(f.g.name)}的技能 ›</small>`:'';
   const b=document.createElement('div');b.className='skbub';b.innerHTML=`<b>${esc(n)}</b>${own}<p>${skLink(d,n)}</p>${ex?`<p class="ex"><i>神谕</i>${esc(ex)}</p>`:''}`;
