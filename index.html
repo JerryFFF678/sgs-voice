@@ -231,7 +231,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="subskills.js?v=1797867784"></script>
 <script src="explains.js?v=1797867784"></script>
 <script src="pinyin.js?v=1797867784"></script>
-<script src="tips.js?v=1797867784"></script>
+<script src="tips.js?v=1797867784"></script><script src="modes.js"></script>
 <script src="jxpj.js?v=1797867784"></script>
 <script src="pick.js?v=1797867784"></script>
 <script src="skins.js?v=1797867784"></script>
@@ -439,7 +439,7 @@ function render(){try{yyTopUpd()}catch(e){}
   if(cur==='yanyi'){yyRender();return}
   if(cur==='pick'){pkRender();return}
   if(cur==='guide'){
-    const G=(window.SGS_GUIDE||[]).slice();{const d=duoSection();if(d)G.splice(1,0,d)}
+    const G=(window.SGS_GUIDE||[]).slice();{const d=duoSection();if(d)G.splice(Math.max(1,G.findIndex(s=>s.title==='武将克制')+1),0,d)}
     main.innerHTML=`<p class="hint">经验之谈，仅供参考。点武将名或牌名可以直接查看。</p>`+G.map((sec,i)=>`<details class="gd"${i<1?' open':''}><summary>${esc(sec.title)}<small>${sec.items.length} 条</small></summary>${sec.intro?`<p class="hint">${gdLink(sec.intro)}</p>`:''}${sec.items.map(([h,t,x])=>`<div class="gi"><h4>${gdLink(h)}</h4><p>${gdLink(t)}</p>${gdThumbs(h,x?t+'\n'+x:t)}</div>`).join('')}</details>`).join('');
     return;
   }
@@ -486,8 +486,8 @@ function duoSection(){
   return {title:'视频攻略：界限突破从夯到拉',intro:`${JX.by||''}《${JX.title||''}》魏蜀吴群四期的整理，按势力、档位排。档位从高到低：${JX_T.join('、')}。${JX.note||''}`,items:e.map(([n,[f,t,pts]])=>[`${f} · ${n}（界） · ${t}`,pts.join('\n')])};
 }
 function tipHtml(g){
-  const t=TIPS[g.name.replace(/（界）$/,'')];if(!t)return '';
-  return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${t.map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
+  const t=TIPS[g.name.replace(/（界）$/,'')],md=(window.SGS_MODES||{})[g.name.replace(/（界）$/,'')];if(!t&&!md)return '';
+  return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${(t||[]).map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}${md?['斗地主','2v2'].map((l,i)=>`<div class="tr md"><b>${l}</b><div>${gdLink(md[i])}</div></div>`).join(''):''}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
 }
 // ===== 选将助手：按人数、身份、主公武将，给手里的候选武将排序并说理由 =====
 const PICK=window.SGS_PICK||{};
