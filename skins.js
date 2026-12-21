@@ -207,5 +207,17 @@ window.SGS_SKINS={
 "wei_x_wangshuang": "58500",
 "qun_x_huangfusong": "59400",
 "qun_x_zhujun": "59600,59601",
-"qun_x_wangjun": "61500"
+"qun_x_wangjun": "61500",
+"qun_x_hejin": "p_qun_x_hejin",
+"qun_x_hansui": "p_qun_x_hansui",
+"shu_x_ganfuren": "p_shu_x_ganfuren",
+"wei_x_caosong": "p_wei_x_caosong",
+"wei_x_huban": "p_wei_x_huban",
+"wei_x_caomao": "p_wei_x_caomao",
+"wei_x_wenqin": "p_wei_x_wenqin",
+"qun_x_jiachong": "p_qun_x_jiachong",
+"wei_x_wangjing": "p_wei_x_wangjing",
+"qun_x_huangzu": "p_qun_x_huangzu",
+"qun_x_mengda": "p_qun_x_mengda",
+"qun_x_mateng": "p_qun_x_mateng"
 };
