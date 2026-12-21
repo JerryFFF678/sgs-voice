@@ -60,6 +60,7 @@ img.ld{background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://w
 .shh .hp{display:flex;gap:6px;margin-top:8px}.shh .hp img{width:calc(50% - 3px);max-width:132px;aspect-ratio:572/420;border:0;border-radius:6px;cursor:default}
 .shh h3{font:400 34px/1.1 "Ma Shan Zheng",serif;margin:4px 0}
 .shh p{margin:0;color:var(--mute);font-size:14px}
+.shb{display:flex;flex-direction:column;gap:8px}.fav{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:#c9a227;font-size:22px;cursor:pointer}.fav[aria-pressed=true]{background:#fff6d6;border-color:#c9a227}
 .x{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .lines{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .lg{display:flex;flex-wrap:wrap;gap:6px}.lg>.ln{flex:1;min-width:0}
@@ -280,11 +281,12 @@ const relOf=g=>{const me=pk(g.name);return (window.SGS_REL||[]).map(r=>r[0]===me
 const EQ_TYPES=['武器','防具','防御马','进攻马'];
 const ptsHtml=a=>a.map(x=>{const ex=x.includes('(EX)');const t=x.replace('(EX)','');return `<span class="pt${'♥♦'.includes(t[0])?' red':''}">${esc(t)}${ex?'<i>EX</i>':''}</span>`}).join('');
 const PACKS=['真神','标准包','风','火','林','山','阴','雷','一将成名','星火燎原','荟萃','其他'];
-const inPack=(g,p)=>p==='全部'||g.pack===p;
+const inPack=(g,p)=>p==='全部'||g.pack===p||(p===FAVK&&FAV.has(g.id));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const tabs=$('tabs'),main=$('main'),stopBtn=$('stop'),sheet=$('sheet'),sh=$('sh');
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const FAVK='★收藏';let FAV=new Set(store.get('sgs-fav','').split(',').filter(Boolean));function favSave(){store.set('sgs-fav',[...FAV].join(','))}
 let ctype=store.get('sgs-ctype','全部'),cur=store.get('sgs-tab','wj'),fac=store.get('sgs-fac','全部'),pack=store.get('sgs-pack','全部'),sex=store.get('sgs-sex','m'),query='',audio=null,playing=[],seg=null,segTimer=0;
 if(FACS.some(t=>t.id===cur)){fac=cur;cur='wj'}
 if(cur==='equip'){cur='card';ctype='装备牌'}
@@ -442,7 +444,7 @@ function render(){try{yyTopUpd()}catch(e){}
     return;
   }
   const inFac=D.generals.filter(g=>fac==='全部'||g.f===fac);
-  const packs=PACKS.filter(p=>inFac.some(g=>inPack(g,p)));
+  const packs=[FAVK,...PACKS.filter(p=>inFac.some(g=>inPack(g,p)))];
   if(pack!=='全部'&&!packs.includes(pack))pack='全部';
   main.innerHTML=`<div class="bar"><input class="search" id="q" type="search" placeholder="搜索武将" value="${esc(query)}"></div>
   <div class="chips">${[{id:'全部',name:'全部',c:'var(--card)'},...FACS].map(f=>`<button class="chip fc" data-fac="${f.id}" style="--c:${f.c}" aria-pressed="${f.id===fac}">${f.name}</button>`).join('')}</div>
@@ -452,7 +454,7 @@ function render(){try{yyTopUpd()}catch(e){}
 function renderList(){
   const list=$('list');if(!list)return;
   const gs=query?D.generals.filter(g=>g.name.includes(query)):D.generals.filter(g=>(fac==='全部'||g.f===fac)&&inPack(g,pack));
-  if(!gs.length){list.innerHTML='<p class="empty">没有找到武将</p>';return}
+  if(!gs.length){list.innerHTML=!query&&pack===FAVK?'<p class="empty">还没有收藏的武将。打开武将详情，点右上角的 ☆ 就能收藏。</p>':'<p class="empty">没有找到武将</p>';return}
   if(!query&&fac==='全部'){list.innerHTML=FACS.map(f=>{const s=gs.filter(g=>g.f===f.id);return s.length?`<h2 class="fh" style="--c:${f.c}">${f.name}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');return}
   if(query||pack!=='全部'){list.innerHTML=`<div class="grid">${gs.map(tile).join('')}</div>`;return}
   list.innerHTML=PACKS.map(p=>{const s=gs.filter(g=>g.pack===p);return s.length?`<h2>${p}</h2><div class="grid">${s.map(tile).join('')}</div>`:''}).join('');
@@ -640,7 +642,7 @@ function skinHtml(g){const u=skinUrls(g);if(!u.length)return '';
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);{const m=g.lines.find(l=>/\/gvm\//.test(l.audio||''));if(m)preload(m.audio)}{const a=g.lines.map(l=>altOf(g,l)[0]).find(Boolean);if(a)preload(a)}
   sh.style.setProperty('--c',facC(g.f));
-  sh.innerHTML=`<div class="shh"><span class="shp"><img ${pAttr(g)} alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><button class="x" id="shx" aria-label="关闭">×</button></div>
+  sh.innerHTML=`<div class="shh"><span class="shp"><img ${pAttr(g)} alt="${esc(g.name)}" id="shimg">${g.lines.length?SPK:''}</span><div><h3>${esc(g.name)}</h3><p>${esc(g.pack)}${HP[g.id]?` · 体力上限 ${HP[g.id]}`:''}</p>${hpHtml(HP[g.id])}</div><div class="shb"><button class="x" id="shx" aria-label="关闭">×</button><button class="fav" id="shfav" data-gid="${esc(g.id)}" aria-pressed="${FAV.has(g.id)}" aria-label="收藏">${FAV.has(g.id)?'★':'☆'}</button></div></div>
   ${loreOf(g.name)?`<p class="lore"${skA(SKV['lg:'+loreKey(g.name)])}>${SKV['lg:'+loreKey(g.name)]?SKI:''}${esc(loreOf(g.name))}</p>`:''}
   ${skinHtml(g)}
   ${skHtml(g)}
@@ -773,6 +775,7 @@ main.addEventListener('compositionend',e=>{if(e.target.id==='pq'){PS.q=e.target.
 sheet.addEventListener('click',e=>{
   if(e.target.closest('img.zm')){zoomImg(e.target.closest('img.zm').src);return}
   if(e.target===sheet||e.target.closest('#shx')){closeSheet();return}
+  {const f=e.target.closest('#shfav');if(f){const id=f.dataset.gid,on=!FAV.has(id);on?FAV.add(id):FAV.delete(id);favSave();f.textContent=on?'★':'☆';f.setAttribute('aria-pressed',on);if(cur==='wj'&&pack===FAVK)renderList();return}}
   if(e.target.closest('[data-godgo]')){closeSheet();const b=tabs.querySelector('[data-id="god"]');if(b)b.click();return}
   const cardOf=n=>CARDS.find(x=>x.name===n)||CI.equips.find(x=>x.name===n);
   const vb=e.target.closest('[data-v]');if(vb&&sh.dataset.card){const c=cardOf(sh.dataset.card),v=vb.dataset.v==='m'&&pickM(c);
@@ -957,10 +960,8 @@ bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)
 bgmMenu.addEventListener('keydown',e=>{if(e.target.id==='sleepIn'&&e.key==='Enter'){e.preventDefault();bgmMenu.querySelector('[data-b="sleep:c"]').click()}});
 bgmMenu.addEventListener('input',e=>{if(e.target.id!=='bgmVol')return;bgmVol=+e.target.value;store.set('sgs-bgm-vol',bgmVol);duck(playing.length>0)});
 document.addEventListener('click',e=>{if(!bgmMenu.hidden&&!e.target.closest('#bgmMenu,#bgmBtn')){bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false)}});
-// 打开页面就尝试播放；浏览器不允许自动播放时，在第一次点击屏幕时开始
-bgmStart();
-const kick=()=>{if(bgmOn&&bgm.paused)bgmStart();document.removeEventListener('pointerdown',kick,true)};
-document.addEventListener('pointerdown',kick,true);
+// 打开页面不自动播放背景音乐（Jeffrey 12-22）：要在音乐菜单里选了才开始
+bgmOn=false;bgmMark();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(sleepEnd)return;clearTimeout(shenGap);bgm.pause()}else if(bgmOn)bgmStart()});
 render();
 }
