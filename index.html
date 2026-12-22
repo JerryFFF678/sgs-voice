@@ -897,7 +897,7 @@ function storyAll(){const S=window.SGS_STORY;return S&&S.length?S.map(x=>'audio/
 function isShenId(id){return id==='shen'||String(id).startsWith('st:')}
 // 神说装备 / 魏将 / 蜀将 / 吴将 / 群将：按势力从 SGS_STORY 里挑；何为神 = 神・赖讲自己（面板里那段典故）
 function storyList(k){
-  if(k==='god'){const v=SKV['lg:神・赖'];return v?['audio/skv/'+v+'.mp3']:[]}
+  if(k==='god')return['audio/story/sgoda0f471c.mp3']
   const S=window.SGS_STORY||[],fac={};D.generals.forEach(g=>{fac[g.name.replace(/（.*）/,'')]=g.f});
   const l=S.filter(([key])=>k==='eq'?key.startsWith('le:'):key.startsWith('lg:')&&fac[key.slice(3)]===k).map(x=>'audio/story/'+x[1]+'.mp3');
   return l.length?l:storyAll()}
