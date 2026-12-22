@@ -1449,5 +1449,8 @@ window.SGS_SKV={
 "eg:wu_jie_luxun|连营": "ecef759d65",
 "eg:wu_jie_sunce|激昂": "d01b8290b6",
 "eg:wei_jie_caoren|据守": "7fa8a1d2a8",
-"eg:shen_shenlvmeng|涉猎": "a65a306cd0"
+"eg:shen_shenlvmeng|涉猎": "a65a306cd0",
+"eg:wei_x_caozhen|司敌": "9f90d31545",
+"eg:wu_jie_zhoutai|不屈": "67747d58fc",
+"eg:qun_x_zhangliang|方统": "5264d5cb6f"
 };
