@@ -160,6 +160,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cfx[data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}.cfx.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.cfx.playing>.skico{opacity:1}
 .lore[data-ska]{cursor:pointer;-webkit-tap-highlight-color:transparent}.lore.playing{background:color-mix(in srgb,var(--c) 12%,transparent)}.lore.playing>.skico{opacity:1}
 .sk .exb{display:inline-block;margin-left:6px;padding:0 8px;border-radius:5px;border:1px solid var(--c);background:transparent;color:var(--c);font:inherit;font-size:12px;line-height:1.6;vertical-align:1px;cursor:pointer;-webkit-tap-highlight-color:transparent}.sk .exb::after{content:" ▾"}.sk .exb[aria-expanded="true"]{background:var(--c);color:#fff}.sk .exb[aria-expanded="true"]::after{content:" ▴"}.sk .ex[hidden]{display:none}
+.sk .ex .eg{display:block;margin:8px 0 0;padding:8px 0 0;border-radius:0;background:none;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent)}
 .sk .ex i{font-style:normal;display:inline-block;margin-right:8px;padding:0 7px;border-radius:5px;border:1px solid var(--c);color:var(--c);font-size:12px;line-height:1.5}
 rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:none}
 .tip{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--bg)}
@@ -230,7 +231,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="guide.js?v=1797873893"></script>
 <script src="skill-voices.js?v=1797873893"></script>
 <script src="subskills.js?v=1797873893"></script>
-<script src="explains.js?v=1797873893"></script>
+<script src="explains.js?v=1797873893"></script><script src="examples.js"></script>
 <script src="pinyin.js?v=1797873893"></script>
 <script src="tips.js?v=1797873893"></script><script src="modes.js"></script>
 <script src="jxpj.js?v=1797873893"></script>
@@ -470,7 +471,7 @@ const grpLast={};
 function groupBtn(g,i){const b=sh.querySelector(`.ln[data-g][data-li~="${i}"]`);if(b){const t=b.querySelector('.lt');if(t)t.textContent=g.lines[i].text}return b}
 function subBtn(i){return sh.querySelector(`.ln.sub[data-l="${i}"]`)}
 function randomLine(g){const pool=g.lines.filter(l=>!l.death);const src=pool.length?pool:g.lines;return src[Math.floor(Math.random()*src.length)]}
-const HP=window.SGS_HP||{},EX=window.SGS_EX||{},SKV=window.SGS_SKV||{};
+const HP=window.SGS_HP||{},EX=window.SGS_EX||{},SKV=window.SGS_SKV||{},EG=window.SGS_EG||{};
 const ZMI='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 15l5.5 5.5M10.5 8v5M8 10.5h5"/></svg>';
 const SPK='<svg class="spk" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function hpHtml(n){if(!n)return'';const a=[];let r=n;while(r>0){const k=Math.min(5,r);a.push(k);r-=k}return `<div class="hp" role="img" aria-label="体力上限 ${n}">${a.map(k=>`<img src="img/hp/${k}.jpg" alt="">`).join('')}</div>`}
@@ -630,7 +631,7 @@ function subTip(u){document.querySelectorAll('.skbub').forEach(x=>x.remove());co
   document.body.appendChild(b);const r=u.getBoundingClientRect(),w=Math.min(320,innerWidth-24);b.style.width=w+'px';b.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
   b.style.top=(r.bottom+8+b.offsetHeight<innerHeight?r.bottom+8:Math.max(8,r.top-8-b.offsetHeight))+'px'}
 document.addEventListener('click',e=>{const xb=e.target.closest('[data-exb]');if(xb){e.stopPropagation();const x=xb.nextElementSibling,o=x.hidden;x.hidden=!o;xb.setAttribute('aria-expanded',o);return}const u=e.target.closest('u.sks');if(u){e.stopPropagation();subTip(u);return}const go=e.target.closest('.skbub [data-go]');document.querySelectorAll('.skbub').forEach(x=>x.remove());if(go){e.stopPropagation();stop();openSheet(D.generals.find(x=>x.id===go.dataset.go),null,true)}},true);
-function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${skLink(SUBSK.TRIM[key]||k.desc,k.name,g.id+'|'+pre)}${ex?`<button class="exb" data-exb aria-expanded="false">神谕</button><span class="ex" hidden${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}</span>`:''}</p>`}).join('')}
+function skList(g,list,pre){return list.map(k=>{const key=g.id+'|'+pre+k.name,ex=EX[key],a=SKV[key],xa=SKV['x:'+key];return `<p${skA(a)}><b>${esc(k.name)}</b>${a?SKI:''}${skLink(SUBSK.TRIM[key]||k.desc,k.name,g.id+'|'+pre)}${ex?`<button class="exb" data-exb aria-expanded="false">神谕</button><span class="ex" hidden${skA(xa)}><i>神谕</i>${xa?SKI:''}${esc(ex)}${EG[key]?`<span class="ex eg"${skA(SKV['eg:'+key])}><i>举例</i>${SKV['eg:'+key]?SKI:''}${esc(EG[key])}</span>`:''}</span>`:''}</p>`}).join('')}
 function skHtml(g){
   if(!(g.skills||[]).length)return '';
   if(!(g.skillsStd||[]).length)return `<div class="sk">${skList(g,g.skills,'')}</div>`;
