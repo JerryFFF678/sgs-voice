@@ -19,6 +19,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Serif S
 header{background:#1d140d;color:#f4e7cf;padding:14px 12px 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0006}
 .top{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto}
 h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
+@media (max-width:430px){div.top{gap:6px}.top h1 img{height:38px;margin:0}.top .logo small{font-size:11px;letter-spacing:0}#stop,.top #bossBtn{padding:0 9px;font-size:14px}}
+#bossBtn{flex:none;display:inline-grid;place-items:center;border:1px solid #6b5236;background:#2c2015;color:#f4e7cf;border-radius:22px;height:44px;padding:0 12px;font-size:15px;text-decoration:none;white-space:nowrap}
 #stop{border:1px solid #6b5236;background:#2c2015;color:#f4e7cf;border-radius:22px;height:44px;padding:0 16px;font:inherit;font-size:15px;cursor:pointer}
 #stop.on{background:var(--gold);color:#1d140d;border-color:var(--gold)}
 #bgmBtn{width:44px;height:44px;border-radius:22px;border:1px solid #6b5236;background:#2c2015;color:#c9b391;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -31,6 +33,9 @@ h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
 #bgmMenu button{display:block;width:100%;min-height:44px;text-align:start;border:0;border-radius:8px;background:none;color:#f4e7cf;font:15px "Noto Serif SC",serif;padding:8px 10px;cursor:pointer}
 #bgmMenu button[aria-pressed=true]{background:var(--gold);color:#1d140d;font-weight:700}
 #bgmMenu{max-height:calc(100vh - 80px);overflow:auto}#bgmMenu details{border-bottom:1px solid #4a3926;margin-bottom:4px}#bgmMenu summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;cursor:pointer;list-style:none;color:#e8c97a;font:600 15px "Noto Serif SC",serif}#bgmMenu summary::-webkit-details-marker{display:none}#bgmMenu summary::after{content:'▾';margin-left:auto;transition:transform .2s}#bgmMenu details:not([open]) summary::after{transform:rotate(-90deg)}#bgmMenu summary em{font:400 12px system-ui,sans-serif;color:#c9b391;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bgmMenu details button{padding-left:22px}
+#bgmMenu .rnd{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid currentColor;border-radius:9px;font:600 11px/17px system-ui,sans-serif;opacity:.75;vertical-align:2px}
+#bgmMenu .stl{display:flex;flex-wrap:wrap;gap:4px;padding:4px 4px 8px 22px}#bgmMenu .stl button{display:inline-flex;align-items:center;gap:4px;width:auto;min-height:34px;padding:4px 10px;border:1px solid #4a3926;border-radius:17px;font-size:14px;color:#c9b391}#bgmMenu .stl button.on{border-color:var(--gold);color:#1d140d;background:var(--gold);font-weight:700;box-shadow:0 0 10px #e8c97a88}
+#bgmMenu .eqb{display:none;align-items:flex-end;gap:2px;height:12px}#bgmMenu .stl .on .eqb{display:inline-flex}#bgmMenu .eqb i{width:3px;height:100%;background:currentColor;border-radius:1px;animation:eqb .8s ease-in-out infinite;transform-origin:bottom}#bgmMenu .eqb i:nth-child(2){animation-delay:.2s}#bgmMenu .eqb i:nth-child(3){animation-delay:.4s}#bgmMenu .stl.pz .eqb i{animation-play-state:paused}@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){#bgmMenu .eqb i{animation:none}}
 #bgmMenu label{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;color:#c9b391}#bgmMenu input{flex:1;accent-color:var(--gold)}
 h1 img{height:52px;width:auto;display:block;margin:-6px 0}
 .logo{position:relative;display:inline-block}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}
@@ -244,7 +249,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 </head>
 <body>
 <header>
-  <div class="top"><h1><span class="logo"><img src="img/logo.png" alt="三国杀神音ASMR纯享版" width="560" height="257"><small>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button></div>
+  <div class="top"><h1><span class="logo"><img src="img/logo.png" alt="三国杀神音ASMR纯享版" width="560" height="257"><small>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button><a id="bossBtn" href="https://zhuanlan.zhihu.com/p/342495219" rel="noreferrer">老板键</a></div>
   <div id="bgmMenu" hidden></div><button id="sleepPill" type="button" hidden aria-label="与神共眠倒计时，点按取消"></button>
   <nav id="tabs" role="tablist"></nav>
 </header>
@@ -896,11 +901,19 @@ let shenQ=[],shenCur='',shenGap=0,shenMode='';
 function storyAll(){const S=window.SGS_STORY;return S&&S.length?S.map(x=>'audio/story/'+x[1]+'.mp3'):[...new Set(Object.keys(SKV).filter(k=>/^l[ge]:/.test(k)).map(k=>'audio/skv/'+SKV[k]+'.mp3'))]}
 function isShenId(id){return id==='shen'||String(id).startsWith('st:')}
 // 神说装备 / 魏将 / 蜀将 / 吴将 / 群将：按势力从 SGS_STORY 里挑；何为神 = 神・赖讲自己（面板里那段典故）
-function storyList(k){
-  if(k==='god')return['audio/story/ge2f37c2fe0.mp3']
+function storyItems(k){
+  if(k==='god')return[['神赖','audio/story/ge2f37c2fe0.mp3']];
   const S=window.SGS_STORY||[],fac={};D.generals.forEach(g=>{fac[g.name.replace(/（.*）/,'')]=g.f});
-  const l=S.filter(([key])=>k==='eq'?key.startsWith('le:'):key.startsWith('lg:')&&fac[key.slice(3)]===k).map(x=>'audio/story/'+x[1]+'.mp3');
-  return l.length?l:storyAll()}
+  return S.filter(([key])=>k==='eq'?key.startsWith('le:'):key.startsWith('lg:')&&fac[key.slice(3)]===k).map(x=>[x[0].slice(3),'audio/story/'+x[1]+'.mp3'])}
+function storyList(k){const l=storyItems(k).map(x=>x[1]);return l.length?l:storyAll()}
+// 神的宝库：正在播的那一项下面展开名单，正在讲的名字带播放特效；点名字从那一位开始往下讲
+var stFrom='';
+function stlHtml(id){const it=storyItems(id.slice(3));if(it.length<2)return'';
+  return '<div class="stl'+(bgm.paused?' pz':'')+'">'+it.map(([n,src])=>`<button type="button" data-st="${src}" class="${src===shenCur?'on':''}"><span class="eqb"><i></i><i></i><i></i></span>${esc(n)}</button>`).join('')+'</div>'}
+function stlMark(){const l=bgmMenu.querySelector('.stl');if(!l)return;l.classList.toggle('pz',bgm.paused);let on=null;
+  l.querySelectorAll('[data-st]').forEach(b=>{const m=b.dataset.st===shenCur;b.classList.toggle('on',m);if(m)on=b});
+  if(on&&!bgmMenu.hidden){const r=on.getBoundingClientRect(),R=bgmMenu.getBoundingClientRect();if(r.top<R.top||r.bottom>R.bottom)bgmMenu.scrollTop+=r.top-R.top-R.height/2}}
+bgm.addEventListener('play',()=>stlMark());bgm.addEventListener('pause',()=>stlMark());
 function shenAll(){
   const a=[],add=x=>{if(x&&typeof x==='string'&&!a.includes(x))a.push(x)};
   const lai=D.generals.find(g=>g.id==='shen_lai');if(lai)lai.lines.forEach(l=>add(l.audio));
@@ -914,7 +927,7 @@ function shenNext(){
   if(shenMode!==bgmId){shenMode=bgmId;shenQ=[]}
   if(!shenQ.length){
     if(bgmId.startsWith('st:')){ // 神说装备/魏将/蜀将/吴将/群将/何为神：每次随机挑一位开始，然后按顺序往下讲，讲完一圈接着从头
-      const l=storyList(bgmId.slice(3)),i=Math.floor(Math.random()*l.length);shenQ=l.slice(i).concat(l.slice(0,i));
+      const l=storyList(bgmId.slice(3));let i=stFrom?l.indexOf(stFrom):-1;stFrom='';if(i<0)i=Math.floor(Math.random()*l.length);shenQ=l.slice(i).concat(l.slice(0,i));
     }else{
     shenQ=shenAll();
     for(let i=shenQ.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shenQ[i],shenQ[j]]=[shenQ[j],shenQ[i]]}
@@ -922,7 +935,7 @@ function shenNext(){
     if(shenQ.length>1&&shenQ[0]===shenCur)shenQ.push(shenQ.shift()); // 新一轮第一条不和上一条重复
   }
   shenCur=shenQ.shift();if(!shenCur)return;
-  bgm.src=shenCur;duck(playing.length>0);
+  bgm.src=shenCur;stlMark();duck(playing.length>0);
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
 bgm.addEventListener('ended',()=>{if(isShenId(bgmId)){clearTimeout(shenGap);shenGap=setTimeout(shenNext,bgmId.startsWith('st:')?1500:700)}});
@@ -952,16 +965,18 @@ sleepPill.addEventListener('click',sleepCancel);
 bgm.addEventListener('timeupdate',sleepTick);
 bgm.addEventListener('play',()=>{if(sleepEnd&&Date.now()>=sleepEnd)sleepFire()});
 // 背景音乐菜单分组折叠（下拉式）；当前在播的那组默认展开，其余点组名再展开
-const BGM_GROUPS=[['神・赖',['st:eq','st:wei','st:shu','st:wu','st:qun','st:god','shen']],['神说演义',yyAudioEps().length?['yy',...yyAudioEps().map(e=>'yy:'+e.n)]:[]],['游戏配乐',['01','02','03','04','05','06','07']]];
+const BGM_GROUPS=[['神的宝库',['st:eq','st:wei','st:shu','st:wu','st:qun','st:god','shen']],['神说演义',yyAudioEps().length?['yy',...yyAudioEps().map(e=>'yy:'+e.n)]:[]],['游戏配乐',['01','02','03','04','05','06','07']]];
 const bgmOpen={};
 function bgmRender(){
   const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
   bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep" aria-expanded="${sleepPick}">${sleepHtml()}</button>`+sleepPickHtml()+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
-    return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}</button>`).join('')+'</details>'}).join('')
+    return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}${/^st:(eq|wei|shu|wu|qun)$/.test(id)?'<span class="rnd">随机</span>':''}</button>`+(bgmOn&&id===bgmId&&id.startsWith('st:')?stlHtml(id):'')).join('')+'</details>'}).join('')
   +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button>${rateHtml()}<label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label>`;
   bgmMenu.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{bgmOpen[d.dataset.g]=!d.open}));
 }
+document.getElementById('bossBtn').addEventListener('click',()=>{try{bgmHalt=true;bgm.pause();document.querySelectorAll('audio').forEach(a=>a.pause())}catch(e){}});
 bgmBtn.addEventListener('click',()=>{const open=bgmMenu.hidden;bgmMenu.hidden=!open;bgmBtn.setAttribute('aria-expanded',open);if(open)bgmRender()});
+bgmMenu.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t){e.stopPropagation();stFrom=t.dataset.st;shenQ=[];shenCur='';bgmHalt=false;clearTimeout(shenGap);shenNext();return}});
 bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
   if(b.dataset.b==='sleep'){if(sleepEnd){sleepCancel();sleepPick=false}else sleepPick=!sleepPick;e.stopPropagation();bgmRender();return}
   if(b.dataset.b.startsWith('sleep:')){let m=b.dataset.b.slice(6);m=m==='c'?Math.round(+($('sleepIn')||{}).value):+m;
@@ -969,7 +984,7 @@ bgmMenu.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)
     sleepStart(m);bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false);return}
   if(b.dataset.b==='off')sleepCancel();
   bgmHalt=false;
-  if(b.dataset.b.startsWith('st:')){shenQ=[];shenCur=''} // 每点一次「神说××」都换一个随机起点
+  if(b.dataset.b.startsWith('st:')){shenQ=[];shenCur='';if(b.dataset.b!=='st:god')e.stopPropagation()} // 神的宝库：菜单保持打开，显示名单 // 每点一次「神说××」都换一个随机起点
   if(b.dataset.b==='off'){bgmOn=false}else{bgmOn=true;bgmId=b.dataset.b;store.set('sgs-bgm',bgmId)}
   store.set('sgs-bgm-on',bgmOn?'1':'0');bgmStart();bgmRender()});
 bgmMenu.addEventListener('keydown',e=>{if(e.target.id==='sleepIn'&&e.key==='Enter'){e.preventDefault();bgmMenu.querySelector('[data-b="sleep:c"]').click()}});
