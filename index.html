@@ -213,6 +213,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 .pr p{margin:0;font-size:15px;line-height:1.6}.pr p.hint{margin:4px 0 0;font-size:13px}
 .pclr{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:14px "Noto Serif SC",serif;cursor:pointer;margin-left:auto}
 @keyframes spkw{0%,100%{opacity:.15}40%{opacity:1}}.playing .spk .w1{animation:spkw .9s ease-in-out infinite}.playing .spk .w2{animation:spkw .9s ease-in-out .25s infinite}.playing .spk{animation:spkb .9s ease-in-out infinite}@keyframes spkb{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.playing .spk,.playing .spk path{animation:none}}
+.mmr{display:flex;gap:6px;align-items:stretch}.mmr .mm{flex:1;min-width:0}.mms{flex:none;width:48px;border-radius:10px;border:1px solid #c9a24a;background:radial-gradient(120% 90% at 50% 30%,#ffe9a8,#f0c75a);font:400 24px/1 "Ma Shan Zheng",serif;color:#5a3a06;cursor:pointer;-webkit-tap-highlight-color:transparent}.mms.playing{outline:3px solid var(--gold);outline-offset:-3px;animation:spkb .9s ease-in-out infinite}
 </style>
 <script src="data.js?v=1797919570"></script>
 <script src="cards-info.js?v=1797919570"></script>
@@ -361,7 +362,7 @@ function play(src,text,els){
 }
 // 点击特效：冲击波 + 火花 + 卡牌名飞字 + 按钮抖一下
 document.addEventListener('pointerdown',e=>{
-  const b=e.target.closest&&e.target.closest('.g,.cb,.ln,[data-s],[data-k],[data-m],#shimg');if(!b)return;
+  const b=e.target.closest&&e.target.closest('.g,.cb,.ln,[data-s],[data-k],[data-m],[data-ms],#shimg');if(!b)return;
   const box=document.createElement('div');box.className='tapfx';box.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
   let h='<i class="ring"></i>';const n=8,o=Math.random()*360;
   for(let k=0;k<n;k++)h+=`<i class="sp" style="--a:${Math.round(o+k*360/n+Math.random()*20)}deg"></i>`;
@@ -492,7 +493,7 @@ function tipHtml(g){
   const t=TIPS[g.name.replace(/（界）$/,'')],md=(window.SGS_MODES||{})[g.name.replace(/（界）$/,'')];if(!t&&!md)return '';
   return `<div class="tip"><h4>抽到不会玩？神赖来教你！</h4>${(t||[]).map((x,i)=>x?`<div class="tr"><b>${TIP_LABELS[i]}</b><div>${gdLink(x)}${i?gdThumbs('',x):gdThumbs(x,'')}</div></div>`:'').join('')}${md?['斗地主','2v2'].map((l,i)=>`<div class="tr md"><b>${l}</b><div>${gdLink(md[i])}</div></div>`).join(''):''}<p class="hint">经验之谈，仅供参考。</p><div class="askgod"><span>还是看不懂？</span><button class="godbtn" data-godgo>一键请神</button></div></div>`;
 }
-function memeHtml(){const M=window.SGS_MEME||[];if(!M.length)return '';return `<h2 class="mmh">武将名台词</h2><p class="hint">游戏原声，点一下就放</p><div class="mml">${M.map((x,i)=>{const g=D.generals.find(y=>y.id===x.id);return `<button class="mm" data-m="${i}"${g?` style="--c:${facC(g.f)}"`:''}>${g?`<img loading="lazy" ${pAttr(g)} alt="">`:`<span class="mmn">${esc(x.n[0])}</span>`}<span class="mmt"><b>${esc(x.t)}</b><small>${esc(x.n)} · ${esc(x.m)}</small></span>${SPK}</button>`}).join('')}</div>`}
+function memeHtml(){const M=window.SGS_MEME||[];if(!M.length)return '';return `<h2 class="mmh">武将名台词</h2><p class="hint">游戏原声，点一下就放</p><div class="mml">${M.map((x,i)=>{const g=D.generals.find(y=>y.id===x.id);return `<div class="mmr"><button class="mm" data-m="${i}"${g?` style="--c:${facC(g.f)}"`:''}>${g?`<img loading="lazy" ${pAttr(g)} alt="">`:`<span class="mmn">${esc(x.n[0])}</span>`}<span class="mmt"><b>${esc(x.t)}</b><small>${esc(x.n)} · ${esc(x.m)}</small></span>${SPK}</button>${x.s?`<button class="mms" data-ms="${i}" aria-label="神赖版">神</button>`:''}</div>`}).join('')}</div>`}
 // ===== 选将助手：按人数、身份、主公武将，给手里的候选武将排序并说理由 =====
 const PICK=window.SGS_PICK||{};
 const pkName=g=>g.name.replace(/（界）$/,'');
@@ -771,6 +772,7 @@ main.addEventListener('click',e=>{
   else if(e.target.closest('[data-e]')){const eb=e.target.closest('[data-e]'),q=CI.equips[eb.dataset.e];const v=pickM(q);play(v?v[1]:(EQN[q.name]||EQ_SFX),v?q.name:'',[eb.parentNode.querySelector('.cb')]);openCardSheet(q.name,q.img,q.pts,q.type+(q.note?' · '+q.note:''),EV[q.name]?q:null)}
   else if(cb){const c=CARDS[cb.dataset.c],v=sex==='m'&&pickM(c);if(v)play(v[1],c.name,[cb]);else play(c[sex]||c.m||c.f||c.g,c.name,[cb])}
   else if(fx){const s=D.sfx[fx.dataset.s];play(s.src,s.name,[fx])}
+  else if(e.target.closest('[data-ms]')){const sb=e.target.closest('[data-ms]'),x=(window.SGS_MEME||[])[sb.dataset.ms];if(x&&x.s)play(x.s,x.t,[sb])}
   else if(e.target.closest('[data-m]')){const mb=e.target.closest('[data-m]'),x=(window.SGS_MEME||[])[mb.dataset.m];if(x)play(x.a,x.t,[mb])}
   else if(e.target.closest('[data-k]')){const kb=e.target.closest('[data-k]'),x=(window.SGS_FUN||[])[kb.dataset.k];if(x)play(x.audio,x.text,[kb])}
 });
