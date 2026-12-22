@@ -648,7 +648,8 @@ function skHtml(g){
     `<div class="sk" data-skp="jie"${v==='jie'?'':' hidden'}>${skList(g,g.skills,'')}</div><div class="sk" data-skp="std"${v==='std'?'':' hidden'}>${skList(g,g.skillsStd,'std|')}</div>`;
 }
 // 官网立绘（skins.js），横向滑动，点开放大
-function skinHtml(g){const u=skinUrls(g);if(!u.length)return '';
+function skinHtml(g){const u=g.id==='shen_lai'?['img/shen_lai.jpg',...skinUrls(g)]:skinUrls(g);// 神・赖：把头像那张也放进立绘栏（只加在这里，不影响头像随机抽取）
+  if(!u.length)return '';
   return `<details class="skins"><summary>${g.id==='shen_lai'?'立绘':'官网立绘'}（${u.length}）</summary><div class="skrow">${u.map(s=>`<img loading="lazy" referrerpolicy="no-referrer" data-zoom="${esc(s)}" src="${esc(s)}" alt="" onerror="this.remove()">`).join('')}</div></details>`}
 function openSheet(g,tileEl,quiet){
   if(g.lines[0])preload(g.lines[0].audio);{const m=g.lines.find(l=>/\/gvm\//.test(l.audio||''));if(m)preload(m.audio)}{const a=g.lines.map(l=>altOf(g,l)[0]).find(Boolean);if(a)preload(a)}
