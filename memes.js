@@ -109,42 +109,42 @@ window.SGS_MEME=[
 "n": "程普",
 "id": "wu_x_chengpu",
 "t": "和我同归于尽吧！",
-"a": "audio/meme/m2.mp3",
+"a": "audio/meme/m2b.mp3",
 "m": "疠火台词。"
 },
 {
 "n": "司马懿",
 "id": "wei_jie_simayi",
 "t": "因果循环，报应不爽。",
-"a": "audio/meme/m3.mp3",
+"a": "audio/meme/m3b.mp3",
 "m": "反馈台词，法正也有一模一样的一句。"
 },
 {
 "n": "华佗",
 "id": "qun_jie_huatuo",
 "t": "早睡早起，方能养生。",
-"a": "audio/meme/m4.mp3",
+"a": "audio/meme/m4b.mp3",
 "m": "青囊台词，熬夜打牌时放给队友听。"
 },
 {
 "n": "诸葛亮",
 "id": "shu_jie_zhugeliang",
 "t": "将星陨落，天命难违。",
-"a": "audio/meme/m5.mp3",
+"a": "audio/meme/m5b.mp3",
 "m": "标准版阵亡台词。"
 },
 {
 "n": "张角",
 "id": "qun_jie_zhangjiao",
 "t": "苍天已死，黄天当立！",
-"a": "audio/meme/m6.mp3",
+"a": "audio/meme/m6b.mp3",
 "m": "黄天台词。"
 },
 {
 "n": "于吉",
 "id": "qun_jie_yuji",
 "t": "猜猜看呐。",
-"a": "audio/meme/m7.mp3",
+"a": "audio/meme/m7b.mp3",
 "m": "蛊惑台词，真真假假。"
 },
 {
