@@ -187,7 +187,8 @@ async function sync() {
 
 // ---------- 界面 ----------
 const css = document.createElement('style');
-css.textContent = `#offBar{display:block;width:calc(100% - 24px);max-width:876px;margin:10px auto 0;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--mute);font:600 14px/1.4 system-ui,sans-serif;cursor:pointer}#offBar.ok{color:var(--wu);border-color:currentColor}
+css.textContent = `#offWrap{position:relative;width:calc(100% - 24px);max-width:876px;margin:10px auto 0}#offWrap[hidden]{display:none}#offHide{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--mute);font:22px/1 system-ui,sans-serif;cursor:pointer}
+#offBar{display:block;width:100%;min-height:40px;padding:6px 44px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--mute);font:600 14px/1.4 system-ui,sans-serif;cursor:pointer}#offBar.ok{color:var(--wu);border-color:currentColor}
 #off{position:fixed;inset:0;z-index:11;display:none;background:#000a;align-items:flex-end;justify-content:center}#off.on{display:flex}
 #off .bx{position:relative;background:var(--panel);color:var(--ink);width:100%;max-width:640px;max-height:88vh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;border-top:6px solid var(--gold);padding:16px 16px 0}
 #off h2{margin:0 48px 4px 0;font-size:20px}#off p{margin:4px 0 10px;font-size:14px;color:var(--mute)}#off .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;cursor:pointer}
@@ -202,6 +203,8 @@ css.textContent = `#offBar{display:block;width:calc(100% - 24px);max-width:876px
 .offep{display:inline-block;min-height:40px;margin:0 0 12px;padding:4px 14px;border:1px solid var(--line);border-radius:20px;background:none;color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer}.offep.ok{color:var(--wu);border-color:currentColor}`;
 document.head.appendChild(css);
 const bar = document.createElement('button'); bar.id = 'offBar'; bar.type = 'button';
+const wrap = document.createElement('div'), hideBtn = document.createElement('button'); wrap.id = 'offWrap';
+hideBtn.id = 'offHide'; hideBtn.type = 'button'; hideBtn.textContent = '×'; hideBtn.setAttribute('aria-label', '关闭离线下载提示'); wrap.append(bar, hideBtn);
 const box = document.createElement('div'); box.id = 'off'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '离线下载');
 const toastEl = document.createElement('div'); toastEl.id = 'offToast'; toastEl.setAttribute('role', 'status');
 let toastT = 0;
@@ -226,10 +229,22 @@ function row(id, name, sub) {
   const miss = missing(id), ok = full(id), part = !ok && miss.length < (packs[id] || []).length;
   return `<div class="row${ok ? ' ok' : ''}"><label><input type="checkbox" data-p="${id}"${ok || pick.has(id) ? ' checked' : ''}${ok || run ? ' disabled' : ''}><span>${name}${sub ? `<small>${sub}</small>` : ''}</span><em>${ok ? '✓ ' + mb(bytes(packs[id])) : (part ? '还差 ' : '') + mb(bytes(miss))}</em></label>${(ok || part) && !run ? `<button type="button" class="del${armed === id ? ' sure' : ''}" data-d="${id}">${armed === id ? '确认删除' : '删除'}</button>` : ''}</div>`;
 }
+// 关掉的提示条不再出现；情况变了（比如下载好了、有内容要补）才会再出现一次。入口在右上角音乐菜单最下面
+const barKind = () => run && !run.quiet ? 'run' : !on.size ? 'new' : !list ? 'wait' : [...on].some(i => missing(i).length) ? 'left' : 'ok';
+let leftHidden = false; // 「还差多少」只在这次打开期间关掉，免得上飞机才发现没下完
+function paintBar() {
+  const k = barKind(); bar.textContent = barText(); bar.classList.toggle('ok', k === 'ok');
+  hideBtn.hidden = k === 'run';
+  wrap.hidden = k === 'left' ? leftHidden : k !== 'run' && (ls.get('sgs-off-hide') || []).includes(k === 'wait' ? 'ok' : k);
+}
+hideBtn.addEventListener('click', () => {
+  const k = barKind();
+  if (k === 'left') leftHidden = true; else ls.set('sgs-off-hide', [...new Set([...(ls.get('sgs-off-hide') || []), k === 'wait' ? 'ok' : k])]);
+  paintBar(); toast('已关闭。以后从右上角音乐按钮的菜单最下面打开');
+});
 const want = () => [...pick].filter(i => packs[i] && !full(i));
 function paint() {
-  bar.textContent = barText();
-  bar.classList.toggle('ok', !run && on.size > 0 && !!list && ![...on].some(i => missing(i).length));
+  paintBar();
   document.querySelectorAll('[data-offep]').forEach(b => { b.textContent = epLabel(b.dataset.offep); b.classList.toggle('ok', full('yy' + b.dataset.offep)); });
   if (list) ls.set('sgs-off-done', [...new Set([...(ls.get('sgs-off-done') || []), ...[...on].filter(full)])].filter(i => on.has(i)));
   if (!box.classList.contains('on')) return;
@@ -284,6 +299,7 @@ box.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 document.addEventListener('click', async e => {
+  if (e.target.closest && e.target.closest('[data-offopen]')) { document.getElementById('bgmMenu').hidden = true; document.getElementById('bgmBtn').setAttribute('aria-expanded', false); open(); return; }
   const b = e.target.closest && e.target.closest('[data-offep]');
   if (b) { // 说书页「下载本集」
     const id = 'yy' + b.dataset.offep;
@@ -303,7 +319,7 @@ window.sgsOff = {
   epMark: n => full('yy' + n) ? ' · ✓ 已下载' : ''
 };
 document.addEventListener('DOMContentLoaded', async () => {
-  document.getElementById('main').before(bar); document.body.append(box, toastEl); paint();
+  document.getElementById('main').before(wrap); document.body.append(box, toastEl); paint();
   if (!OK) return;
   if (on.size) have = await readMeta('_have').catch(() => null) || {};
   if (on.size && !(await caches.has(MEDIA))) have = {};

@@ -980,7 +980,7 @@ function bgmRender(){
   const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
   bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep" aria-expanded="${sleepPick}">${sleepHtml()}</button>`+sleepPickHtml()+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
     return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}${/^st:(eq|wei|shu|wu|qun)$/.test(id)?'<span class="rnd">随机</span>':''}</button>`+(bgmOn&&id===bgmId&&id.startsWith('st:')?stlHtml(id):'')).join('')+'</details>'}).join('')
-  +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button>${rateHtml()}<label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label>`;
+  +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button>${rateHtml()}<label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label><button type="button" data-offopen>⬇ 离线下载</button>`;
   bgmMenu.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{bgmOpen[d.dataset.g]=!d.open}));
 }
 document.getElementById('bossBtn').addEventListener('click',()=>{try{bgmHalt=true;bgm.pause();document.querySelectorAll('audio').forEach(a=>a.pause())}catch(e){}});
