@@ -947,7 +947,8 @@ function shenNext(){
   bgm.src=shenCur;stlMark();duck(playing.length>0);
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
-bgm.addEventListener('ended',()=>{if(isShenId(bgmId)){clearTimeout(shenGap);shenGap=setTimeout(shenNext,bgmId.startsWith('st:')?1500:700)}});
+bgm.addEventListener('ended',()=>{if(isShenId(bgmId)){clearTimeout(shenGap);if(document.hidden){shenNext();return} // 在后台时手机会停掉计时器，直接接下一条
+  shenGap=setTimeout(shenNext,bgmId.startsWith('st:')?1500:700)}});
 bgm.addEventListener('error',()=>{if(isShenId(bgmId)&&bgmOn&&!bgmHalt){clearTimeout(shenGap);shenGap=setTimeout(shenNext,300)}});
 // ===== 与神共眠：点一下开始播神・赖的声音（默认接着听说书），20 分钟后自动暂停；最后 30 秒慢慢变小声 =====
 var sleepEnd=0,sleepIv=0,sleepPick=false,sleepMin=+store.get('sgs-sleep-min','20')||20;const SLEEP_OPTS=[10,15,20,30,45,60,90],sleepPill=$('sleepPill');
@@ -1001,7 +1002,8 @@ bgmMenu.addEventListener('input',e=>{if(e.target.id!=='bgmVol')return;bgmVol=+e.
 document.addEventListener('click',e=>{if(!bgmMenu.hidden&&!e.target.closest('#bgmMenu,#bgmBtn')){bgmMenu.hidden=true;bgmBtn.setAttribute('aria-expanded',false)}});
 // 打开页面不自动播放背景音乐（Jeffrey 12-22）：要在音乐菜单里选了才开始
 bgmOn=false;bgmMark();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(sleepEnd)return;clearTimeout(shenGap);bgm.pause()}else if(bgmOn)bgmStart()});
+// 切到别的 App 或锁屏时继续播放（Jeffrey 12-24）。回来时只有正好停在两条之间才接着播；自己在锁屏上按了暂停就保持暂停
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(bgmOn&&!bgmHalt&&bgm.ended&&(isShenId(bgmId)||bgmId.startsWith('yy'))){clearTimeout(shenGap);bgmStart()}bgmMark()});
 render();
 }
 const zoomEl=document.getElementById('zoom');function zoomImg(src){zoomEl.firstElementChild.src=src;zoomEl.classList.add('on')}
