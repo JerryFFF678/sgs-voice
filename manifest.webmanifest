@@ -1,0 +1,14 @@
+{
+  "name": "三国杀神音ASMR纯享版",
+  "short_name": "三国杀神音",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17110c",
+  "theme_color": "#1d140d",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

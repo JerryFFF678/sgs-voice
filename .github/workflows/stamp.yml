@@ -1,12 +1,13 @@
 # 每次有人改了文件并提交，这里自动做两件事：
 # 1. 检查所有 .js 文件有没有语法错误（比如少了引号、逗号），有错会显示红叉，网站内容不会出问题前就能发现。
 # 2. 给 index.html 里引用的 .js 加上新的版本号，让手机浏览器马上拿到新内容，而不是用旧缓存。
+# 3. 重新生成 offline-list.json（离线下载用的文件清单）。
 # 这个文件不用改。
 name: 检查并更新版本号
 on:
   push:
     branches: [main]
-    paths: ['**.js', 'index.html']
+    paths: ['**.js', 'index.html', 'audio/**', 'img/**']
 permissions:
   contents: write
 concurrency:
@@ -26,7 +27,9 @@ jobs:
       - name: 更新版本号
         run: |
           V=$(date +%s)
-          sed -i -E "s#<script src=\"([a-z-]+\.js)(\?v=[0-9a-z]*)?\"></script>#<script src=\"\1?v=$V\"></script>#" index.html
+          sed -i -E "s#<script src=\"([a-z-]+\.js)(\?v=[0-9a-z]*)?\"></script>#<script src=\"\1?v=$V\"></script>#g" index.html
+          # 离线下载用的清单：每个图片、声音文件的大小和指纹，手机靠它知道哪些要更新
+          python3 .github/offline_list.py
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
