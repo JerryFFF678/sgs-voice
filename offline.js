@@ -130,8 +130,9 @@ async function download(ids, quiet) {
   note = ''; paint();
   let lock = null;
   try {
+    // 先确认这个浏览器真的能离线，再记下选了什么
+    try { await startWorker(); } catch (e) { job.why = navigator.onLine ? 'sw' : 'net'; throw e; }
     ids.forEach(i => on.add(i)); ls.set('sgs-off-packs', [...on]);
-    await startWorker();
     await saveShell();
     await writeMeta('_list', list);
     try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
@@ -150,10 +151,11 @@ async function download(ids, quiet) {
       }
     }));
   } catch (e) { job.why = job.why || (e && e.name === 'QuotaExceededError' ? 'full' : 'net'); }
-  await saveHave().catch(() => {});
+  if (job.why !== 'sw') await saveHave().catch(() => {});
   try { if (lock) lock.release(); } catch (e) {}
   run = null;
   if (job.why === 'full') note = '手机空间不够了，已经下好的都还在。清理一些空间，或者少选几项再点下载。';
+  else if (job.why === 'sw') note = '这个浏览器不支持离线下载。请换手机自带的浏览器打开（苹果用 Safari，安卓用 Chrome），微信等 App 里打开的可能不行。';
   else if (job.why === 'net' || job.bad.length) note = '网络断了一下，已经下好的都还在。网络好了再点一次下载，会接着下。';
   else if (job.stop) note = '已暂停，再点下载会接着下。';
   if (quiet) note = '';
