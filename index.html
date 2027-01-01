@@ -133,6 +133,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .yyr{display:flex;gap:8px;margin:0 0 16px}
 .rate{display:flex;align-items:center;gap:10px;margin:-4px 0 16px;padding:0 4px;font-size:15px}.rate input{flex:1 1 0;width:0;accent-color:var(--shen);min-height:32px}.rate b{min-width:3.2em;text-align:right;font:700 15px system-ui,sans-serif;font-variant-numeric:tabular-nums}.rate button{flex:none;width:auto;min-height:36px;padding:4px 12px;border:1px solid currentColor;border-radius:18px;background:none;color:inherit;font:600 13px system-ui,sans-serif;cursor:pointer;opacity:.8}#bgmMenu .rate{margin:0;padding:8px 10px;color:#c9b391;font-size:14px;gap:8px}#bgmMenu .rate input{flex:1 1 0;width:0}#bgmMenu .rate b{min-width:2.6em}#bgmMenu .rate button{display:inline-block;width:auto;min-height:36px;padding:4px 12px;border:1px solid #6b5236;color:#c9b391}.yyr .yyc{margin:0;flex:1;width:auto;min-width:0}.yyr .yyre{flex:0 0 auto;padding:0 16px;background:none;border:2px solid var(--shen);color:var(--shen);letter-spacing:1px;font-size:15px}
 .yyc{display:block;width:100%;min-height:48px;margin:0 0 16px;border:0;border-radius:24px;background:var(--shen);color:#fff;font:700 17px/1 "Noto Serif SC",serif;letter-spacing:2px;cursor:pointer}
+.yyshelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px;margin:6px auto 24px}@media(min-width:700px){.yyshelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.yybk{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;background:#2c2015;aspect-ratio:2/3;cursor:pointer;box-shadow:0 6px 18px #0006;-webkit-tap-highlight-color:transparent}.yybk img{display:block;width:100%;height:100%;object-fit:cover}.yybk:active{transform:scale(.98)}.yybk:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.yybk b{position:absolute;left:0;right:0;top:8%;text-align:center;font:400 clamp(30px,9.4vw,46px)/1 "Ma Shan Zheng",serif;color:#fff3d2;text-shadow:0 2px 0 #3a1a08,0 0 10px #3a1a08cc,0 0 3px #3a1a08}@media(min-width:700px){.yybk b{font-size:clamp(34px,5vw,46px)}}
 .yyv h2{font:400 32px/1.2 "Ma Shan Zheng",serif;margin:2px 0 12px}.yyb{font:inherit;background:none;border:0;color:var(--shen);font-weight:700;padding:8px 0;cursor:pointer}
 .yyt img.yypic{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 14px;cursor:zoom-in;box-shadow:0 2px 10px rgba(0,0,0,.25)}.yyt{font-size:17px;line-height:1.95}.yyt h3{font:400 24px/1.3 "Ma Shan Zheng",serif;color:var(--shen);margin:26px 0 6px;clear:both}.yyt p{margin:0 0 14px;text-indent:2em}.yyt .gl{text-indent:0}
 .yyp{float:right;clear:right;width:clamp(96px,30vw,150px);margin:4px 0 10px 14px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center}.yyp img{width:100%;aspect-ratio:530/750;object-fit:cover;object-position:top;border-radius:10px;border:2px solid var(--c);display:block;box-shadow:0 4px 12px #0003}.yyp i{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
@@ -698,7 +701,7 @@ const yyNo=n=>n%100,yyBk=e=>YYB.find(b=>b[0]===e.book)||YYB[0];
 let yyPos={};try{yyPos=JSON.parse(store.get('sgs-yy-pos','{}'))||{}}catch(e){}
 if(!yyPos.sg&&+store.get('sgs-yy-ep','0')>0&&+store.get('sgs-yy-ep','0')<100)yyPos.sg=[+store.get('sgs-yy-ep','0'),+store.get('sgs-yy-t','0')||0];
 function yySave(n,t){const e=yyEp(n);if(!e)return;yyPos[e.book]=[n,t];store.set('sgs-yy-pos',JSON.stringify(yyPos));store.set('sgs-yy-ep',String(n));store.set('sgs-yy-t',String(t))}
-let yyView=+store.get('sgs-yy-view','0')||0;
+let yyView=+store.get('sgs-yy-view','0')||0,yyShelf=!yyView; // yyShelf：说书第一页（书架），只放各本书的封面和书名
 const yyEp=n=>YYE.find(e=>e.n===n);
 const yyAudioEps=()=>YYE.filter(e=>e.audio);
 function yyPortrait(g,name){
@@ -707,12 +710,13 @@ const yyF=()=>store.get('sgs-yy-f','0')==='1';
 function yyRender(){
   const e=yyView&&yyEp(yyView);
   if(!e||!e.text){yyView=0;
+    if(yyShelf&&YYB.length>1){main.innerHTML=`<div class="yyshelf">${YYB.map(b=>`<button class="yybk" data-yyb="${b[0]}"><img src="img/covers/yy_${b[0]}.webp" width="720" height="1080" alt=""><b>${b[2]}</b></button>`).join('')}</div>`;return}
     const last=(yyPos[yyBook]||[])[0],le=last&&yyEp(last),bk=YYB.find(b=>b[0]===yyBook),V=YY.filter(v=>(v.book||'sg')===yyBook),cnt=V.reduce((a,v)=>a+v.eps.length,0),rdy=V.reduce((a,v)=>a+v.eps.filter(x=>x.text).length,0);
-    main.innerHTML=(YYB.length>1?`<div class="chips" role="group" aria-label="选一本书">${YYB.map(b=>`<button class="chip" data-yyb="${b[0]}" aria-pressed="${b[0]===yyBook}" style="--c:var(--shen);padding:0 11px">${b[2]}</button>`).join('')}</div>`:'')+`<p class="hint">神・赖说书，把《${bk[1]}》讲成 ${cnt} 集${rdy<cnt?`，现在可以听 ${rdy} 集`:''}。点开一集看文字版，也可以一键播放；播放走右上角的背景音乐，播完自动接下一集。</p>`
+    main.innerHTML=(YYB.length>1?`<div class="yyv"><button class="yyb" data-yyshelf="1">‹ 全部书</button><h2>${bk[2]}</h2></div>`:'')+`<p class="hint">神・赖说书，把《${bk[1]}》讲成 ${cnt} 集${rdy<cnt?`，现在可以听 ${rdy} 集`:''}。点开一集看文字版，也可以一键播放；播放走右上角的背景音乐，播完自动接下一集。</p>`
     +(le&&le.audio?`<button class="yyc" data-yyplay="${le.n}">▶ 接着听 · 第${yyNo(le.n)}集 ${esc(le.title)}</button>`:'')
     +V.map(v=>`<h2>${esc(v.vol)}</h2><p class="hint">${esc(v.intro)}</p><div class="yyl">${v.eps.map(x=>x.text?`<button class="yyi" data-yy="${x.n}"><b>第${yyNo(x.n)}集 ${esc(x.title)}</b><small>原著${esc(x.hui)}${x.audio?' · 有说书音频':''}${window.sgsOff?sgsOff.epMark(x.n):''}</small><span>${esc(x.sum)}</span></button>`:`<div class="yyi off"><b>第${yyNo(x.n)}集 ${esc(x.title)}</b><small>原著${esc(x.hui)} · 待更新</small></div>`).join('')}</div>`).join('');
     return}
-  if(yyBook!==e.book){yyBook=e.book;store.set('sgs-yy-book',yyBook)}
+  yyShelf=false;if(yyBook!==e.book){yyBook=e.book;store.set('sgs-yy-book',yyBook)}
   const sg=e.book==='sg',fem=(window.SGS_YYPIC_F||{})[e.n]; // 武将立绘、武将和卡牌链接只用在三国里，别的书里同名的字不连
   const seen=new Set(),on=bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio||'#none');
   const body=e.text.map((t,ti)=>{
@@ -780,7 +784,8 @@ main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
   const yh=e.target.closest('.yyh');if(yh){yyHeroTip(yh);return}
   const yp=!e.target.closest('a,button,ruby,img')&&e.target.closest('.yyt p[data-i]');if(yp){const now=Date.now(),dbl=yyTapP===yp&&now-yyTapT<400;yyTapP=dbl?null:yp;yyTapT=dbl?0:now;if(dbl&&yySeekPara(yp))return}
-  const bc=e.target.closest('[data-yyb]');if(bc){yyBook=bc.dataset.yyb;store.set('sgs-yy-book',yyBook);yyRender();return}
+  const bc=e.target.closest('[data-yyb]');if(bc){yyShelf=false;yyBook=bc.dataset.yyb;store.set('sgs-yy-book',yyBook);yyRender();window.scrollTo(0,0);return}
+  if(e.target.closest('[data-yyshelf]')){yyShelf=true;yyRender();window.scrollTo(0,0);return}
   const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre],[data-yyf]');
   if(yb){if(yb.dataset.yyf){store.set('sgs-yy-f',yyF()?'0':'1');yyRender();return}if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
     yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
