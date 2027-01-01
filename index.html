@@ -235,7 +235,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <script src="story-voices.js?v=1798758502"></script>
 <script src="yanyi-pics.js?v=1798758502"></script>
 <script src="heroes.js?v=1798758502"></script><script src="heroes-info.js?v=1798758502"></script><script src="hero-skins.js?v=1798758502"></script>
-<script src="yanyi.js?v=1798758502"></script>
+<script src="yanyi.js?v=1798758502"></script><script src="shuihu.js?v=1798758502"></script><script src="xiyou.js?v=1798758502"></script><script src="honglou.js?v=1798758502"></script>
 <script src="lore.js?v=1798758502"></script>
 <script src="relations.js?v=1798758502"></script>
 <script src="custom.js?v=1798758502"></script>
@@ -688,8 +688,16 @@ function openCardSheet(name,img,pts,sub,voice){
 function closeSheet(){sheet.classList.remove('open');stop()}
 
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.id;query='';store.set('sgs-tab',cur);stop();render();window.scrollTo(0,0)});
-// ===== 演义：神・赖说书《三国演义》。目录 → 每集文字版（武将名可点、首次出场配立绘）+ 一键播放（走背景音乐播放器，播完自动下一集，记住进度） =====
-const YY=(window.SGS_YANYI||[]),YYE=YY.flatMap(v=>v.eps.map(e=>({...e,vol:v.vol})));
+// ===== 说书：四大名著。书的数据：yanyi.js（三国，集号 1 起）、shuihu.js（101 起）、xiyou.js（201 起）、honglou.js（301 起），显示时只看后两位。
+// 《三国演义》：神・赖说书。目录 → 每集文字版（武将名可点、首次出场配立绘）+ 一键播放（走背景音乐播放器，播完自动下一集，记住进度） =====
+const YY=(window.SGS_YANYI||[]),YYE=YY.flatMap(v=>v.eps.map(e=>({...e,vol:v.vol,book:v.book||'sg'})));
+const YYB=[['sg','三国演义','神说演义'],['shz','水浒传','神说水浒'],['xyj','西游记','神说西游'],['hlm','红楼梦','神说红楼']].filter(b=>YYE.some(e=>e.book===b[0]));
+let yyBook=store.get('sgs-yy-book','sg');if(!YYB.some(b=>b[0]===yyBook))yyBook='sg';
+const yyNo=n=>n%100,yyBk=e=>YYB.find(b=>b[0]===e.book)||YYB[0];
+// 每本书各记一个进度：{书:[集号,秒]}；三国沿用以前存的进度
+let yyPos={};try{yyPos=JSON.parse(store.get('sgs-yy-pos','{}'))||{}}catch(e){}
+if(!yyPos.sg&&+store.get('sgs-yy-ep','0')>0&&+store.get('sgs-yy-ep','0')<100)yyPos.sg=[+store.get('sgs-yy-ep','0'),+store.get('sgs-yy-t','0')||0];
+function yySave(n,t){const e=yyEp(n);if(!e)return;yyPos[e.book]=[n,t];store.set('sgs-yy-pos',JSON.stringify(yyPos));store.set('sgs-yy-ep',String(n));store.set('sgs-yy-t',String(t))}
 let yyView=+store.get('sgs-yy-view','0')||0;
 const yyEp=n=>YYE.find(e=>e.n===n);
 const yyAudioEps=()=>YYE.filter(e=>e.audio);
@@ -699,20 +707,22 @@ const yyF=()=>store.get('sgs-yy-f','0')==='1';
 function yyRender(){
   const e=yyView&&yyEp(yyView);
   if(!e||!e.text){yyView=0;
-    const last=+store.get('sgs-yy-ep','0'),le=last&&yyEp(last);
-    main.innerHTML=`<p class="hint">神・赖说书，把《三国演义》讲成 30 集。点开一集看文字版，也可以一键播放；播放走右上角的背景音乐，播完自动接下一集。</p>`
-    +(le&&le.audio?`<button class="yyc" data-yyplay="${le.n}">▶ 接着听 · 第${le.n}集 ${esc(le.title)}</button>`:'')
-    +YY.map(v=>`<h2>${esc(v.vol)}</h2><p class="hint">${esc(v.intro)}</p><div class="yyl">${v.eps.map(x=>x.text?`<button class="yyi" data-yy="${x.n}"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)}${x.audio?' · 有说书音频':''}${window.sgsOff?sgsOff.epMark(x.n):''}</small><span>${esc(x.sum)}</span></button>`:`<div class="yyi off"><b>第${x.n}集 ${esc(x.title)}</b><small>原著${esc(x.hui)} · 待更新</small></div>`).join('')}</div>`).join('');
+    const last=(yyPos[yyBook]||[])[0],le=last&&yyEp(last),bk=YYB.find(b=>b[0]===yyBook),V=YY.filter(v=>(v.book||'sg')===yyBook),cnt=V.reduce((a,v)=>a+v.eps.length,0),rdy=V.reduce((a,v)=>a+v.eps.filter(x=>x.text).length,0);
+    main.innerHTML=(YYB.length>1?`<div class="chips" role="group" aria-label="选一本书">${YYB.map(b=>`<button class="chip" data-yyb="${b[0]}" aria-pressed="${b[0]===yyBook}" style="--c:var(--shen);padding:0 11px">${b[2]}</button>`).join('')}</div>`:'')+`<p class="hint">神・赖说书，把《${bk[1]}》讲成 ${cnt} 集${rdy<cnt?`，现在可以听 ${rdy} 集`:''}。点开一集看文字版，也可以一键播放；播放走右上角的背景音乐，播完自动接下一集。</p>`
+    +(le&&le.audio?`<button class="yyc" data-yyplay="${le.n}">▶ 接着听 · 第${yyNo(le.n)}集 ${esc(le.title)}</button>`:'')
+    +V.map(v=>`<h2>${esc(v.vol)}</h2><p class="hint">${esc(v.intro)}</p><div class="yyl">${v.eps.map(x=>x.text?`<button class="yyi" data-yy="${x.n}"><b>第${yyNo(x.n)}集 ${esc(x.title)}</b><small>原著${esc(x.hui)}${x.audio?' · 有说书音频':''}${window.sgsOff?sgsOff.epMark(x.n):''}</small><span>${esc(x.sum)}</span></button>`:`<div class="yyi off"><b>第${yyNo(x.n)}集 ${esc(x.title)}</b><small>原著${esc(x.hui)} · 待更新</small></div>`).join('')}</div>`).join('');
     return}
+  if(yyBook!==e.book){yyBook=e.book;store.set('sgs-yy-book',yyBook)}
+  const sg=e.book==='sg',fem=(window.SGS_YYPIC_F||{})[e.n]; // 武将立绘、武将和卡牌链接只用在三国里，别的书里同名的字不连
   const seen=new Set(),on=bgmOn&&!bgmHalt&&!bgm.paused&&bgm.src.endsWith(e.audio||'#none');
   const body=e.text.map((t,ti)=>{
-    if(t.startsWith('## ')){const h=t.slice(3),pc=((yyF()&&window.SGS_YYPIC_F)||window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
-    const pics=[];t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
-    return pics.join('')+`<p data-i="${ti}">${yyNote(yyHero(gdLink(t)),e.notes)}</p>`}).join('');
-  const i=YYE.indexOf(e),pv=YYE[i-1],nx=YYE[i+1];
-  main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${e.n}集 ${esc(e.title)}</h2><button class="yyf${yyF()?' on':''}" data-yyf="1" aria-pressed="${yyF()}">✨ 惊喜版${yyF()?'：开':''}</button>`
+    if(t.startsWith('## ')){const h=t.slice(3),pc=(yyF()&&fem)||(window.SGS_YYPIC||{})[e.n],u=pc&&pc[h];return `<h3>${esc(h)}</h3>`+(u?`<img class="yypic" loading="lazy" src="${esc(u)}" alt="${esc(h)}插图，点击放大">`:'')}
+    const pics=[];if(sg)t.replace(gdRe,(m,card)=>{if(!card&&!seen.has(m)){seen.add(m);const g=gdNames.find(x=>x[0]===m)[1];pics.push(yyPortrait(g,m))}return m});
+    return pics.join('')+`<p data-i="${ti}">${yyNote(sg?yyHero(gdLink(t)):yyWho(esc(t),e.book),e.notes)}</p>`}).join('');
+  const BE=YYE.filter(x=>x.book===e.book),i=BE.indexOf(e),pv=BE[i-1],nx=BE[i+1];
+  main.innerHTML=`<div class="yyv"><button class="yyb" data-yyback="1">‹ 目录</button><p class="hint">${sg?'':esc(yyBk(e)[2])+' · '}${esc(e.vol)} · 原著${esc(e.hui)}</p><h2>第${yyNo(e.n)}集 ${esc(e.title)}</h2>${fem?`<button class="yyf${yyF()?' on':''}" data-yyf="1" aria-pressed="${yyF()}">✨ 惊喜版${yyF()?'：开':''}</button>`:''}`
   +(e.audio?`<div class="yyr"><button class="yyc" data-yyplay="${e.n}">${on?'❚❚ 暂停说书':'▶ 一键播放'}</button><button class="yyc yyre" data-yyre="${e.n}">⟲ 从头播放</button></div>`+(window.sgsOff?sgsOff.epBtn(e.n):'')+rateHtml():`<p class="hint">说书音频制作中，先看文字版。</p>`)
-  +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中<b>双击</b>任意一段，可以直接跳到那里听（单击不会跳，防误触）。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${pv.n}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${nx.n}集 ›</button>`:'<span></span>'}</div></div>`;
+  +(e.sync?`<p class="hint">播放时，正在讲的那段会高亮并自动滚到屏幕中间；播放中<b>双击</b>任意一段，可以直接跳到那里听（单击不会跳，防误触）。</p>`:'')+`<div class="yyt${e.sync?' yys':''}">${body}</div><div class="yyn">${pv&&pv.text?`<button data-yy="${pv.n}">‹ 第${yyNo(pv.n)}集</button>`:'<span></span>'}${nx&&nx.text?`<button data-yy="${nx.n}">第${yyNo(nx.n)}集 ›</button>`:'<span></span>'}</div></div>`;
   yyCurI=-1;setTimeout(()=>yyFollow(),0);
 }
 // 文字版：三国杀官网有、但本 App 没收录的武将，名字加点状下划线，点一下提示（名单在 heroes.js）
@@ -742,9 +752,12 @@ function yyNote(h,N){if(!N)return h;
   if(ri)h=txt(h,x=>x.replace(ri,m=>`<button class="yyid" data-idiom="${m}">${m}</button>`));
   if(rp)h=txt(h,x=>x.replace(rp,m=>`<ruby>${m}<rt>${N.py[m]}</rt></ruby>`));
   return h}
+// 点名字看人物关系（SGS_YYWHO，目前只有神说红楼）
+function yyWho(h,b){const L=Object.entries((window.SGS_YYWHO||{})[b]||{}).flatMap(([n,v])=>v[0].map(x=>[x,n])).sort((x,y)=>y[0].length-x[0].length);
+  if(!L.length)return h;const M=Object.fromEntries(L),S=new Set();return h.replace(new RegExp(L.map(x=>x[0]).join('|'),'g'),m=>S.has(M[m])?m:S.add(M[m])&&`<button class="yyid yyw" data-who="${M[m]}">${m}</button>`)}
 function yyIdiom(b){document.querySelectorAll('.yybub').forEach(x=>x.remove());
-  const e=yyEp(yyView),v=e&&e.notes&&e.notes.idioms[b.dataset.idiom];if(!v)return;
-  const d=document.createElement('div');d.className='yybub';d.innerHTML=`<b>${esc(b.dataset.idiom)}</b><small>${esc(v[0])}</small><p>${esc(v[1])}</p>`;
+  const e=yyEp(yyView),who=b.dataset.who,v=e&&(who?['人物',((window.SGS_YYWHO||{})[e.book]||{})[who][1]]:e.notes&&e.notes.idioms[b.dataset.idiom]);if(!v)return;
+  const d=document.createElement('div');d.className='yybub';d.innerHTML=`<b>${esc(who||b.dataset.idiom)}</b><small>${esc(v[0])}</small><p>${esc(v[1])}</p>`;
   document.body.appendChild(d);const r=b.getBoundingClientRect(),w=Math.min(300,innerWidth-24);d.style.width=w+'px';
   d.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
   const below=r.bottom+8+d.offsetHeight<innerHeight;d.style.top=(below?r.bottom+8:r.top-8-d.offsetHeight)+scrollY+'px'}
@@ -753,7 +766,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.yyid,.yyh,.yybub'))
 // 从头播放：这一集回到 0 秒重新开始
 function yyRestart(n){
   const e=yyEp(n);if(!e||!e.audio)return;
-  store.set('sgs-yy-ep',String(n));store.set('sgs-yy-t','0');
+  yySave(n,0);
   if(bgm.src.endsWith(e.audio))bgm.currentTime=0;
   bgmOn=true;bgmHalt=false;bgmId='yy:'+n;store.set('sgs-bgm',bgmId);store.set('sgs-bgm-on','1');bgmStart();
   if(bgm.src.endsWith(e.audio)){bgm.currentTime=0;bgm.play().catch(()=>{})}
@@ -767,6 +780,7 @@ main.addEventListener('click',e=>{
   const yi=e.target.closest('.yyid');if(yi){yyIdiom(yi);return}
   const yh=e.target.closest('.yyh');if(yh){yyHeroTip(yh);return}
   const yp=!e.target.closest('a,button,ruby,img')&&e.target.closest('.yyt p[data-i]');if(yp){const now=Date.now(),dbl=yyTapP===yp&&now-yyTapT<400;yyTapP=dbl?null:yp;yyTapT=dbl?0:now;if(dbl&&yySeekPara(yp))return}
+  const bc=e.target.closest('[data-yyb]');if(bc){yyBook=bc.dataset.yyb;store.set('sgs-yy-book',yyBook);yyRender();return}
   const yb=e.target.closest('[data-yy],[data-yyback],[data-yyplay],[data-yyre],[data-yyf]');
   if(yb){if(yb.dataset.yyf){store.set('sgs-yy-f',yyF()?'0':'1');yyRender();return}if(yb.dataset.yyre){yyRestart(+yb.dataset.yyre);return}if(yb.dataset.yyplay){yyPlay(+yb.dataset.yyplay);return}
     yyView=yb.dataset.yy?+yb.dataset.yy:0;store.set('sgs-yy-view',String(yyView));yyRender();window.scrollTo(0,0);return}
@@ -818,7 +832,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.con
 stopBtn.addEventListener('click',()=>{stop();bgmHalt=true;if(typeof sleepCancel==='function')sleepCancel();clearTimeout(shenGap);bgm.pause();bgmMark()});
 // ===== 背景音乐 =====
 const BGM=[['st:eq','神说装备'],['st:wei','神说魏将'],['st:shu','神说蜀将'],['st:wu','神说吴将'],['st:qun','神说群将'],['st:god','何为神'],['shen','神音纯享'],['01','经典'],['02','大厅'],['03','鏖战'],['04','七夕'],['05','游卡桌游（片头，只播一次）'],['06','无名曲一'],['07','无名曲二']];
-yyAudioEps().forEach(e=>BGM.push(['yy:'+e.n,`第${e.n}集 ${e.title}`]));if(yyAudioEps().length)BGM.push(['yy','接着听']);
+yyAudioEps().forEach(e=>BGM.push(['yy:'+e.n,`第${yyNo(e.n)}集 ${e.title}`]));if(yyAudioEps().length)BGM.push(['yy','接着听']);
 const bgmBtn=$('bgmBtn'),bgmMenu=$('bgmMenu'),bgm=new Audio();
 // 语速：说书、神说装备和各国武将、何为神、神音纯享可以 0.5x～2x 调速（音调不变）；游戏配乐保持原速
 var bgmRate=+store.get('sgs-rate','1')||1;
@@ -848,7 +862,7 @@ function bgmStart(){
     clearTimeout(shenGap);shenCur='';bgm.loop=false;duck(playing.length>0);
     let n=bgmId==='yy'?+store.get('sgs-yy-ep','0'):+bgmId.slice(3);const A=yyAudioEps();let e=A.find(x=>x.n===n)||A[0];
     if(!e){bgm.pause();bgmMark();return}
-    if(!bgm.src.endsWith(e.audio)){const t=+store.get('sgs-yy-ep','0')===e.n?+store.get('sgs-yy-t','0'):0;store.set('sgs-yy-ep',String(e.n));bgm.src=e.audio;
+    if(!bgm.src.endsWith(e.audio)){const P=yyPos[e.book],t=P&&P[0]===e.n?P[1]:0;yySave(e.n,t);bgm.src=e.audio;
       if(t>3)bgm.addEventListener('loadedmetadata',()=>{try{bgm.currentTime=t-2}catch(x){}},{once:true})}
   }else{
   clearTimeout(shenGap);shenCur='';
@@ -859,9 +873,9 @@ function bgmStart(){
   const p=bgm.play();if(p&&p.then)p.then(bgmMark).catch(bgmMark);
 }
 // 演义：记住听到哪儿；一集播完接下一集
-let yySaveT=0;bgm.addEventListener('timeupdate',()=>{if(bgmId.startsWith('yy')&&Date.now()-yySaveT>4000){yySaveT=Date.now();store.set('sgs-yy-t',String(Math.floor(bgm.currentTime)))}});
-bgm.addEventListener('ended',()=>{if(!bgmId.startsWith('yy'))return;const A=yyAudioEps(),i=A.findIndex(x=>bgm.src.endsWith(x.audio)),nx=A[i+1];
-  store.set('sgs-yy-t','0');if(nx){store.set('sgs-yy-ep',String(nx.n));bgmId='yy';store.set('sgs-bgm','yy');bgmStart()}else{bgmMark()}
+let yySaveT=0;bgm.addEventListener('timeupdate',()=>{if(bgmId.startsWith('yy')&&Date.now()-yySaveT>4000){yySaveT=Date.now();yySave(+store.get('sgs-yy-ep','0'),Math.floor(bgm.currentTime))}});
+bgm.addEventListener('ended',()=>{if(!bgmId.startsWith('yy'))return;const A=yyAudioEps(),i=A.findIndex(x=>bgm.src.endsWith(x.audio)),nx=A[i+1]&&A[i]&&A[i+1].book===A[i].book?A[i+1]:null; // 只在同一本书里往下接
+  if(i>=0)yySave(A[i].n,0);if(nx){yySave(nx.n,0);bgmId='yy:'+nx.n;store.set('sgs-bgm',bgmId);bgmStart()}else{bgmMark()}
   if(cur==='yanyi')yyRender()});
 // 跟读：按 e.sync（[秒, 文字版段落序号]）高亮正在讲的段落；手动滑动后 8 秒内不自动滚，期间底部出现“回到正在讲的地方”
 let yyCurI=-1,yyUserT=0;const yyBackBtn=document.createElement('button');yyBackBtn.id='yyBack';yyBackBtn.textContent='↓ 回到正在讲的地方';document.body.appendChild(yyBackBtn);
@@ -975,11 +989,12 @@ sleepPill.addEventListener('click',sleepCancel);
 bgm.addEventListener('timeupdate',sleepTick);
 bgm.addEventListener('play',()=>{if(sleepEnd&&Date.now()>=sleepEnd)sleepFire()});
 // 背景音乐菜单分组折叠（下拉式）；当前在播的那组默认展开，其余点组名再展开
-const BGM_GROUPS=[['神的宝库',['st:eq','st:wei','st:shu','st:wu','st:qun','st:god','shen']],['神说演义',yyAudioEps().length?['yy',...yyAudioEps().map(e=>'yy:'+e.n)]:[]],['游戏配乐',['01','02','03','04','05','06','07']]];
+const yyLastBook=()=>(yyEp(+store.get('sgs-yy-ep','0'))||{}).book||'sg'; // 「接着听」放在最近听的那本书里
+const bgmGroups=()=>[['神的宝库',['st:eq','st:wei','st:shu','st:wu','st:qun','st:god','shen']],...YYB.map(b=>[b[2],[...(yyLastBook()===b[0]?['yy']:[]),...yyAudioEps().filter(e=>e.book===b[0]).map(e=>'yy:'+e.n)]]).filter(g=>g[1].length),['游戏配乐',['01','02','03','04','05','06','07']]];
 const bgmOpen={};
 function bgmRender(){
   const nm=Object.fromEntries(BGM.map(b=>[b[0],b[1]]));
-  bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep" aria-expanded="${sleepPick}">${sleepHtml()}</button>`+sleepPickHtml()+BGM_GROUPS.map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
+  bgmMenu.innerHTML='<p>背景音乐</p>'+`<button type="button" class="sleep${sleepEnd?' on':''}" data-b="sleep" aria-expanded="${sleepPick}">${sleepHtml()}</button>`+sleepPickHtml()+bgmGroups().map(([t,ids],gi)=>{const has=bgmOn&&ids.includes(bgmId),open=bgmOpen[gi]??has;
     return `<details data-g="${gi}"${open?' open':''}><summary>${t}${has?`<em>${nm[bgmId]}</em>`:''}</summary>`+ids.filter(id=>nm[id]).map(id=>`<button data-b="${id}" aria-pressed="${bgmOn&&id===bgmId}">${nm[id]}${/^st:(eq|wei|shu|wu|qun)$/.test(id)?'<span class="rnd">随机</span>':''}</button>`+(bgmOn&&id===bgmId&&id.startsWith('st:')?stlHtml(id):'')).join('')+'</details>'}).join('')
   +`<button data-b="off" aria-pressed="${!bgmOn}">关闭音乐</button>${rateHtml()}<label>音量<input id="bgmVol" type="range" min="0" max="1" step="0.05" value="${bgmVol}"></label><button type="button" data-offopen>⬇ 离线下载</button>`;
   bgmMenu.querySelectorAll('details').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{bgmOpen[d.dataset.g]=!d.open}));

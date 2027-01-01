@@ -258,11 +258,13 @@ function paint() {
     if (IOS && !APP) h += '<p class="tip"><b>苹果手机请先加到主屏幕</b>点浏览器的“分享”按钮，选“添加到主屏幕”，再从桌面图标打开这个网页，在那里下载。桌面图标和浏览器各存各的，在浏览器里下载的，桌面图标里用不了，而且一段时间不打开可能会被系统清掉。</p>';
     h += GROUPS.map(g => row(g.id, g.name, g.sub)).join('');
     h += '<h2 style="margin-top:18px">说书</h2><p>选想听的卷，点“选集”可以只挑几集。插图也会一起存。</p>';
+    const BK = { sg: '神说演义', shz: '神说水浒', xyj: '神说西游', hlm: '神说红楼' }; let bk = '';
     (window.SGS_YANYI || []).forEach((v, i) => {
       const ids = v.eps.filter(e => e.audio).map(e => 'yy' + e.n); if (!ids.length) return;
+      if ((v.book || 'sg') !== bk) { bk = v.book || 'sg'; h += `<p style="margin-top:12px"><b>${BK[bk] || ''}</b></p>`; }
       const okN = ids.filter(full).length, all = okN === ids.length, ms = ids.flatMap(missing);
       h += `<div class="row${all ? ' ok' : ''}"><label><input type="checkbox" data-v="${i}"${ids.every(x => full(x) || pick.has(x)) ? ' checked' : ''}${all || run ? ' disabled' : ''}><span>${v.vol}<small>${ids.length} 集${okN && !all ? `，已下载 ${okN} 集` : ''}</small></span><em>${all ? '✓ ' + mb(bytes(ids.flatMap(x => packs[x]))) : mb(bytes(ms))}</em></label><button type="button" class="more" data-o="${i}" aria-expanded="${!!openVol[i]}">${openVol[i] ? '收起' : '选集'}</button></div>`;
-      if (openVol[i]) h += '<div class="eps">' + v.eps.filter(e => e.audio).map(e => row('yy' + e.n, `第${e.n}集 ${e.title}`)).join('') + '</div>';
+      if (openVol[i]) h += '<div class="eps">' + v.eps.filter(e => e.audio).map(e => row('yy' + e.n, `第${e.n % 100}集 ${e.title}`)).join('') + '</div>';
     });
     if (on.size && !run) h += `<div class="row"><span>已占用 ${mb(savedBytes())}</span><button type="button" class="del${armed === 'all' ? ' sure' : ''}" data-d="all">${armed === 'all' ? '确认全部删除' : '全部删除'}</button></div>`;
     const w = want();
