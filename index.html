@@ -43,7 +43,7 @@ h1{font:400 32px/1.05 "Ma Shan Zheng",serif;margin:0;flex:1;letter-spacing:2px}
 #bgmMenu .eqb{display:none;align-items:flex-end;gap:2px;height:12px}#bgmMenu .stl .on .eqb{display:inline-flex}#bgmMenu .eqb i{width:3px;height:100%;background:currentColor;border-radius:1px;animation:eqb .8s ease-in-out infinite;transform-origin:bottom}#bgmMenu .eqb i:nth-child(2){animation-delay:.2s}#bgmMenu .eqb i:nth-child(3){animation-delay:.4s}#bgmMenu .stl.pz .eqb i{animation-play-state:paused}@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){#bgmMenu .eqb i{animation:none}}
 #bgmMenu label{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px;color:#c9b391}#bgmMenu input{flex:1;accent-color:var(--gold)}
 h1 img{height:52px;width:auto;display:block;margin:-6px 0}
-.logo{position:relative;display:inline-block}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}
+.logo{position:relative;display:inline-block}.logo small{position:absolute;left:calc(100% + 4px);bottom:-3px;font:400 12px/1 system-ui,sans-serif;letter-spacing:.5px;color:#a39a8c;white-space:nowrap}#upd{display:block;margin-bottom:4px}#upd:empty{display:none}@media (max-width:370px){#stop,.top #bossBtn{padding:0 6px}.top #bgmBtn{width:38px;padding:0}}@media (max-width:350px){.top h1 img{height:28px}.top .logo small{font-size:10px}}
 nav{display:flex;gap:4px;max-width:900px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
 nav button{flex:1 0 auto;min-width:48px;height:46px;border:0;border-radius:10px 10px 0 0;font:700 17px "Noto Serif SC",serif;color:#f4e7cf;background:#3a2b1d;cursor:pointer;opacity:.75;padding:0 10px}
 nav button[aria-selected=true]{opacity:1;background:var(--c);box-shadow:inset 0 3px 0 #fff4}
@@ -258,7 +258,7 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 </head>
 <body>
 <header>
-  <div class="top"><h1><span class="logo"><img src="img/logo.png" alt="三国杀神音ASMR纯享版" width="560" height="257"><small>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button><a id="bossBtn" href="https://zhuanlan.zhihu.com/p/342495219" rel="noreferrer">老板键</a></div>
+  <div class="top"><h1><span class="logo"><img src="img/logo.png" alt="三国杀神音ASMR纯享版" width="560" height="257"><small><span id="upd"></span>by Agent赖神</small></span></h1><button id="bgmBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="背景音乐"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3v10.6A3.5 3.5 0 1 0 11 17V7h8v6.6A3.5 3.5 0 1 0 21 17V3z"/></svg></button><button id="stop" type="button">停止</button><a id="bossBtn" href="https://zhuanlan.zhihu.com/p/342495219" rel="noreferrer">老板键</a></div>
   <div id="bgmMenu" hidden></div><button id="sleepPill" type="button" hidden aria-label="与神共眠倒计时，点按取消"></button>
   <nav id="tabs" role="tablist"></nav>
 </header>
@@ -266,6 +266,10 @@ rt{font:400 .5em/1 system-ui,sans-serif;letter-spacing:0;opacity:.8;user-select:
 <div id="sheet" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 <div id="zoom" role="dialog" aria-label="放大的牌面，点任意处关闭"><img alt=""></div>
 <script>
+// 署名上方的「最后更新日期」：取自 .js 的版本号（每次发布由 GitHub 自动写入的时间），按墨尔本时间显示，不用手改
+try{const v=/\?v=(\d{10})\b/.exec(document.querySelector('script[src*="?v="]').src)[1],o={};
+  new Intl.DateTimeFormat('en-US',{timeZone:'Australia/Melbourne',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(v*1000).forEach(x=>o[x.type]=x.value);
+  document.getElementById('upd').textContent=`${o.year}.${o.month}.${o.day} 更新`}catch(e){}
 {
 const D=window.SGS||{generals:[],cards:[],sfx:[]};
 // 其他皮肤的更多台词（more-lines.js）并进各武将，按技能归到同一个按钮里
